@@ -1,25 +1,22 @@
-# GPU pricing snapshot — 2026-11-24
+# GPU pricing snapshot — 2026-12-01
 
-5,612 price points · 201 regions · 1066 SKUs across AWS / Azure / GCP.
+3,411 price points · 142 regions · 1008 SKUs across AWS / Azure / GCP.
 
 Cheapest on-demand **USD per GPU-hour** (across all regions):
 
-| GPU | AWS | Azure | GCP |
-|---|---|---|---|
-| GB200 | — | $27.04 | — |
-| B300 | $17.80 | — | — |
-| B200 | $14.24 | — | $16.11 |
-| H200 | $7.91 | $10.60 | $9.31 |
-| H100 | $6.88 | $6.98 | $9.80 |
-| MI300X | — | $6.00 | — |
-| A100-80GB | — | — | $3.93 |
-| A100 | $2.74 | $3.40 | $2.93 |
-| L40S | $1.86 | — | — |
-| L4 | $0.80 | — | $0.56 |
-| A10G | $1.01 | — | — |
-| A10 | — | $2.72 | — |
-| T4 | $0.53 | $0.34 | $0.35 |
-| V100 | $3.06 | $2.75 | $2.48 |
+| GPU | AWS | GCP |
+|---|---|---|
+| B300 | $17.80 | — |
+| B200 | $14.24 | $16.11 |
+| H200 | $7.91 | $9.31 |
+| H100 | $6.88 | $9.80 |
+| A100-80GB | — | $3.93 |
+| A100 | $2.74 | $2.93 |
+| L40S | $1.86 | — |
+| L4 | $0.80 | $0.56 |
+| A10G | $1.01 | — |
+| T4 | $0.53 | $0.35 |
+| V100 | $3.06 | $2.48 |
 
 Google's Dynamic Workload Scheduler (DWS) prices, capacity you queue for or book for a fixed window, are not on-demand and are left out of this table. Google's GPU SKUs also exclude the host VM, which AWS and Azure instance prices include.
 
