@@ -1,6 +1,6 @@
-# GPU pricing snapshot — 2026-12-15
+# GPU pricing snapshot — 2026-12-21
 
-5,697 price points · 206 regions · 1067 SKUs across AWS / Azure / GCP.
+5,755 price points · 206 regions · 1067 SKUs across AWS / Azure / GCP.
 
 Cheapest on-demand **USD per GPU-hour** (across all regions):
 
