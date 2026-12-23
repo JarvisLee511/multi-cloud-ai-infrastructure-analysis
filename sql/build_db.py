@@ -1,23 +1,46 @@
-"""Build cloud_market.db — a SQLite star schema over the project's datasets.
+"""Build cloud_market.db: a SQLite star schema over the project's datasets, cleaned by the same
+functions as the published pages, so a query here and a number on the site agree
+(tests/test_sql.py checks that they do).
 
-Dimensions: dim_provider, dim_region (geo-enriched), dim_gpu (vendor-tagged).
-Facts: fact_gpu_price (weekly tracker snapshots), and — once the market-history
-CSVs exist in data/market_history/ — fact_quarterly_financials, fact_market_share.
+Dimensions
+  dim_provider               AWS, Azure, GCP
+  dim_region                 every location in either price dataset, geo-enriched, with its
+                             market and type: a full region, or a local, wavelength, edge,
+                             extended or government zone. The pages compare full regions only.
+  dim_gpu                    accelerator models, vendor-tagged
+  dim_class                  the like-for-like machine classes (8x H100 node, 1x H100, ...)
+Facts
+  fact_gpu_price             every GPU price, one snapshot per provider and ISO week (week_of is
+                             the Monday). Kept whole, with flags for what the pages leave out:
+                             `excluded` (implausible prices) and `spot_at_par` (Azure spot meters
+                             listed at the pay-as-you-go price).
+  fact_class_price           the all-in price per GPU-hour of each class's machine per week,
+                             region and price type, host VM included (Google: GPUs + vCPUs + RAM)
+  fact_general_price         VM, object storage and egress prices and Google's host vCPU and RAM
+                             rates, with volume tiers
+  fact_quarterly_financials  cloud revenue and operating income, every row sourced
+  fact_market_share          Synergy / Canalys share estimates, every row sourced
 
-Usage:  py sql/build_db.py        (writes data/cloud_market.db)
-Query:  see sql/analysis_queries.sql
+Usage:  python sql/build_db.py      (writes data/cloud_market.db)
+Query:  sql/analysis_queries.sql    (SQLite 3.35+, for ln and exp)
 """
 from __future__ import annotations
 
 import sqlite3
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "pricing_tracker"))
+import classes  # noqa: E402
+import labels  # noqa: E402
+import regions  # noqa: E402
+from common import load_general, weekly  # noqa: E402
+
 DB_PATH = REPO / "data" / "cloud_market.db"
 PRICE_CSV = REPO / "data" / "gpu_price_history.csv"
-GEO_CSV = REPO / "pricing_tracker" / "region_geo.csv"
 MARKET_DIR = REPO / "data" / "market_history"
 
 GPU_VENDOR = {
@@ -34,8 +57,11 @@ GPU_VENDOR = {
 
 DDL = """
 DROP TABLE IF EXISTS fact_gpu_price;
+DROP TABLE IF EXISTS fact_class_price;
+DROP TABLE IF EXISTS fact_general_price;
 DROP TABLE IF EXISTS fact_quarterly_financials;
 DROP TABLE IF EXISTS fact_market_share;
+DROP TABLE IF EXISTS dim_class;
 DROP TABLE IF EXISTS dim_region;
 DROP TABLE IF EXISTS dim_gpu;
 DROP TABLE IF EXISTS dim_provider;
@@ -46,14 +72,17 @@ CREATE TABLE dim_provider (
 );
 
 CREATE TABLE dim_region (
-    region_id   INTEGER PRIMARY KEY,
-    provider_id INTEGER NOT NULL REFERENCES dim_provider(provider_id),
-    region_code TEXT NOT NULL,
-    city        TEXT,
-    country     TEXT,
-    continent   TEXT,
-    lat         REAL,
-    lon         REAL,
+    region_id      INTEGER PRIMARY KEY,
+    provider_id    INTEGER NOT NULL REFERENCES dim_provider(provider_id),
+    region_code    TEXT NOT NULL,
+    region_type    TEXT NOT NULL,    -- 'region' (a full region) or the kind of zone
+    is_full_region INTEGER NOT NULL, -- 1 for the full commercial regions the pages compare
+    market         TEXT,             -- the market a region competes in, e.g. 'US East'
+    city           TEXT,
+    country        TEXT,
+    continent      TEXT,
+    lat            REAL,
+    lon            REAL,
     UNIQUE (provider_id, region_code)
 );
 
@@ -63,8 +92,16 @@ CREATE TABLE dim_gpu (
     vendor TEXT
 );
 
+CREATE TABLE dim_class (
+    class_id  TEXT PRIMARY KEY,      -- e.g. '8x-h100'
+    label     TEXT NOT NULL,         -- e.g. '8x H100 training node'
+    gpu_model TEXT NOT NULL,
+    gpus      INTEGER NOT NULL
+);
+
 CREATE TABLE fact_gpu_price (
     price_id               INTEGER PRIMARY KEY,
+    week_of                TEXT NOT NULL,   -- Monday of the ISO week
     snapshot_date          TEXT NOT NULL,
     region_id              INTEGER NOT NULL REFERENCES dim_region(region_id),
     gpu_id                 INTEGER NOT NULL REFERENCES dim_gpu(gpu_id),
@@ -73,11 +110,40 @@ CREATE TABLE fact_gpu_price (
                            CHECK (price_type IN ('ondemand','spot','dws_duration','dws_calendar')),
     gpu_count              REAL,
     price_usd_hour         REAL NOT NULL,
-    price_usd_per_gpu_hour REAL
+    price_usd_per_gpu_hour REAL,
+    excluded               INTEGER NOT NULL,  -- implausible: under 5% of the week's median
+    spot_at_par            INTEGER NOT NULL   -- an Azure spot meter at the pay-as-you-go price
 );
-CREATE INDEX idx_price_date  ON fact_gpu_price(snapshot_date);
-CREATE INDEX idx_price_gpu   ON fact_gpu_price(gpu_id, price_type);
-CREATE INDEX idx_price_region ON fact_gpu_price(region_id);
+CREATE INDEX idx_price_week   ON fact_gpu_price(week_of);
+CREATE INDEX idx_price_gpu    ON fact_gpu_price(gpu_id, price_type);
+CREATE INDEX idx_price_item   ON fact_gpu_price(region_id, sku, price_type, week_of);
+
+CREATE TABLE fact_class_price (
+    week_of         TEXT NOT NULL,
+    class_id        TEXT NOT NULL REFERENCES dim_class(class_id),
+    region_id       INTEGER NOT NULL REFERENCES dim_region(region_id),
+    price_type      TEXT NOT NULL CHECK (price_type IN ('ondemand','spot')),
+    machine         TEXT NOT NULL,   -- instance type, VM size or machine type
+    price_per_gpu   REAL NOT NULL,   -- USD per GPU-hour, host included: gpu_part + host_part
+    gpu_part        REAL NOT NULL,
+    host_part       REAL NOT NULL,   -- Google's vCPUs and RAM; 0 where the price includes them
+    host_backfilled INTEGER NOT NULL, -- 1: a week before Google's host rates were first collected
+    PRIMARY KEY (week_of, class_id, region_id, price_type)
+);
+
+CREATE TABLE fact_general_price (
+    general_id INTEGER PRIMARY KEY,
+    week_of    TEXT NOT NULL,
+    region_id  INTEGER NOT NULL REFERENCES dim_region(region_id),
+    product    TEXT NOT NULL
+               CHECK (product IN ('vm','storage','egress','host_cpu','host_ram')),
+    sku        TEXT NOT NULL,        -- VM size, storage class, or Google machine family
+    price_type TEXT NOT NULL CHECK (price_type IN ('ondemand','spot')),
+    unit       TEXT NOT NULL,        -- hour, gb_month, gb, vcpu_hour, gib_hour
+    tier_start REAL NOT NULL,        -- monthly volume where this price starts (storage, egress)
+    price_usd  REAL NOT NULL
+);
+CREATE INDEX idx_general ON fact_general_price(product, region_id, week_of);
 
 CREATE TABLE fact_quarterly_financials (
     quarter               TEXT NOT NULL,           -- e.g. 2024Q3 (calendar)
@@ -101,81 +167,109 @@ CREATE TABLE fact_market_share (
 """
 
 
-def build() -> None:
-    prices = pd.read_csv(PRICE_CSV)
-    geo = pd.read_csv(GEO_CSV)
+def _rows(df: pd.DataFrame, cols: list[str]):
+    """Plain tuples for executemany, NaN as NULL."""
+    d = df[cols].astype(object)
+    return d.where(d.notna(), None).itertuples(index=False, name=None)
 
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH)
+
+def gpu_prices(raw: pd.DataFrame) -> pd.DataFrame:
+    """One snapshot per provider-week, every row kept, with the pages' exclusions as flags."""
+    df = weekly(raw.assign(excluded=labels.implausible(raw)))
+    kept = df[~df["excluded"]]
+    df["spot_at_par"] = labels.spot_at_par(kept).reindex(df.index, fill_value=False)
+    return df
+
+
+def build(db_path: Path = DB_PATH) -> None:
+    prices = gpu_prices(pd.read_csv(PRICE_CSV))
+    general = load_general()
+    clean = prices[~prices["excluded"]].drop(columns=["excluded", "spot_at_par"])
+    class_df = classes.class_prices(clean, general)
+
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(db_path)
     con.executescript(DDL)
 
-    providers = sorted(prices["provider"].unique())
-    con.executemany("INSERT INTO dim_provider(name) VALUES (?)",
-                    [(p,) for p in providers])
-    pid = {name: i for i, (name,) in enumerate(
-        con.execute("SELECT name FROM dim_provider ORDER BY provider_id"), start=1)}
+    providers = sorted(set(prices["provider"]) | set(general["provider"]))
+    con.executemany("INSERT INTO dim_provider(name) VALUES (?)", [(p,) for p in providers])
+    pid = {name: i for i, name in con.execute("SELECT provider_id, name FROM dim_provider")}
 
-    regions = (prices[["provider", "region"]].drop_duplicates()
-               .merge(geo, on=["provider", "region"], how="left"))
+    places = pd.concat([prices[["provider", "region"]], general[["provider", "region"]]])
+    places = regions.annotate(places.drop_duplicates())
+    places["provider_id"] = places["provider"].map(pid)
+    places["is_full_region"] = (places["region_type"] == regions.PRIMARY).astype(int)
     con.executemany(
-        "INSERT INTO dim_region(provider_id, region_code, city, country, continent, lat, lon)"
-        " VALUES (?,?,?,?,?,?,?)",
-        [(pid[r.provider], r.region,
-          None if pd.isna(r.city) else r.city,
-          None if pd.isna(r.country) else r.country,
-          None if pd.isna(r.continent) else r.continent,
-          None if pd.isna(r.lat) else r.lat,
-          None if pd.isna(r.lon) else r.lon)
-         for r in regions.itertuples()])
+        "INSERT INTO dim_region(provider_id, region_code, region_type, is_full_region, market,"
+        " city, country, continent, lat, lon) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        _rows(places, ["provider_id", "region", "region_type", "is_full_region", "market",
+                       "city", "country", "continent", "lat", "lon"]))
     rid = {(prov, code): i for i, prov, code in con.execute(
         "SELECT region_id, p.name, region_code FROM dim_region r"
-        " JOIN dim_provider p USING(provider_id)")}
+        " JOIN dim_provider p USING (provider_id)")}
 
     gpus = sorted(prices["gpu_model"].unique())
     con.executemany("INSERT INTO dim_gpu(model, vendor) VALUES (?,?)",
                     [(g, GPU_VENDOR.get(g, "unknown")) for g in gpus])
     gid = {model: i for i, model in con.execute("SELECT gpu_id, model FROM dim_gpu")}
 
+    con.executemany("INSERT INTO dim_class VALUES (?,?,?,?)",
+                    [(c.id, c.label, c.model, next(iter(c.machines.values())).gpus)
+                     for c in classes.CLASSES])
+
+    prices["region_id"] = [rid[k] for k in zip(prices["provider"], prices["region"])]
+    prices["gpu_id"] = prices["gpu_model"].map(gid)
+    prices[["excluded", "spot_at_par"]] = prices[["excluded", "spot_at_par"]].astype(int)
     con.executemany(
-        "INSERT INTO fact_gpu_price(snapshot_date, region_id, gpu_id, sku, price_type,"
-        " gpu_count, price_usd_hour, price_usd_per_gpu_hour) VALUES (?,?,?,?,?,?,?,?)",
-        [(r.snapshot_date, rid[(r.provider, r.region)], gid[r.gpu_model], r.sku,
-          r.price_type,
-          None if pd.isna(r.gpu_count) else r.gpu_count,
-          r.price_usd_hour,
-          None if pd.isna(r.price_usd_per_gpu_hour) else r.price_usd_per_gpu_hour)
-         for r in prices.itertuples()])
+        "INSERT INTO fact_gpu_price(week_of, snapshot_date, region_id, gpu_id, sku, price_type,"
+        " gpu_count, price_usd_hour, price_usd_per_gpu_hour, excluded, spot_at_par)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        _rows(prices, ["week_of", "snapshot_date", "region_id", "gpu_id", "sku", "price_type",
+                       "gpu_count", "price_usd_hour", "price_usd_per_gpu_hour", "excluded",
+                       "spot_at_par"]))
+
+    class_df["region_id"] = [rid[k] for k in zip(class_df["provider"], class_df["region"])]
+    class_df["host_backfilled"] = class_df["host_backfilled"].astype(int)
+    con.executemany(
+        "INSERT INTO fact_class_price VALUES (?,?,?,?,?,?,?,?,?)",
+        _rows(class_df, ["week_of", "class_id", "region_id", "price_type", "machine",
+                         "price_per_gpu", "gpu_part", "host_part", "host_backfilled"]))
+
+    if not general.empty:
+        general = general.assign(
+            region_id=[rid[k] for k in zip(general["provider"], general["region"])])
+        con.executemany(
+            "INSERT INTO fact_general_price(week_of, region_id, product, sku, price_type, unit,"
+            " tier_start, price_usd) VALUES (?,?,?,?,?,?,?,?)",
+            _rows(general, ["week_of", "region_id", "product", "sku", "price_type", "unit",
+                            "tier_start", "price_usd"]))
 
     fin_csv = MARKET_DIR / "quarterly_financials.csv"
     if fin_csv.exists():
         fin = pd.read_csv(fin_csv)
+        fin["provider_id"] = fin["provider"].map(pid)
         con.executemany(
             "INSERT OR REPLACE INTO fact_quarterly_financials VALUES (?,?,?,?,?,?)",
-            [(r.quarter, pid[r.provider],
-              None if pd.isna(r.revenue_musd) else r.revenue_musd,
-              None if pd.isna(r.operating_income_musd) else r.operating_income_musd,
-              None if pd.isna(getattr(r, "note", None)) else r.note,
-              None if pd.isna(getattr(r, "source_url", None)) else r.source_url)
-             for r in fin.itertuples()])
+            _rows(fin, ["quarter", "provider_id", "revenue_musd", "operating_income_musd",
+                        "note", "source_url"]))
 
     share_csv = MARKET_DIR / "market_share.csv"
     if share_csv.exists():
         share = pd.read_csv(share_csv)
+        share["provider_id"] = share["provider"].map(pid)
         con.executemany(
             "INSERT OR REPLACE INTO fact_market_share VALUES (?,?,?,?,?,?)",
-            [(r.quarter, r.firm, pid[r.provider],
-              None if pd.isna(r.share_pct) else r.share_pct,
-              None if pd.isna(r.market_size_busd) else r.market_size_busd,
-              None if pd.isna(getattr(r, "source_url", None)) else r.source_url)
-             for r in share.itertuples()])
+            _rows(share, ["quarter", "firm", "provider_id", "share_pct", "market_size_busd",
+                          "source_url"]))
 
     con.commit()
-    for table in ("dim_provider", "dim_region", "dim_gpu", "fact_gpu_price",
-                  "fact_quarterly_financials", "fact_market_share"):
+    for table in ("dim_provider", "dim_region", "dim_gpu", "dim_class", "fact_gpu_price",
+                  "fact_class_price", "fact_general_price", "fact_quarterly_financials",
+                  "fact_market_share"):
         n = con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
         print(f"{table}: {n:,} rows")
     con.close()
-    print(f"\ndatabase -> {DB_PATH}")
+    print(f"\ndatabase -> {db_path}")
 
 
 if __name__ == "__main__":

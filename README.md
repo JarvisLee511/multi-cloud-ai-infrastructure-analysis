@@ -1,24 +1,32 @@
 # Multi-Cloud AI Infrastructure Market Analysis
 
-> Head-to-head market intelligence on **AWS vs. Azure vs. GCP** — a weekly automated
-> GPU price tracker, ten years of market history rebuilt from filings, and five live
-> analysis pages.
+> Head-to-head market intelligence on **AWS vs. Azure vs. GCP** — an automated GPU and
+> cloud price tracker, ten years of market history rebuilt from filings, and seven
+> interactive dashboard pages.
 
-`Python` · `pandas` · `Plotly` · `SQLite` · `Tableau` · `GitHub Actions` · public APIs · web scraping · BI dashboards
+`Python` · `pandas` · `Plotly` · `JavaScript` · `SQLite` · `Tableau` · `GitHub Actions` · public APIs · web scraping · BI dashboards
 
 **Che-Wei Lee** — M.S. in Data Analytics Engineering, Northeastern University
 
 ## Highlights
 
-- **A live longitudinal dataset, not a one-off pull.** A weekly GitHub Actions run
-  snapshots GPU/accelerator list prices from all three clouds' public APIs —
-  **114,748 price points across 22 weekly snapshots** (2026-06-10 to 2026-11-02), and
-  still growing.
+- **A live longitudinal dataset, not a one-off pull.** A scheduled GitHub Actions job
+  snapshots GPU/accelerator list prices from all three clouds' public APIs every week —
+  <!-- fact:history -->**144,589 price points across 28 weekly snapshots** (weeks of 2026-06-08 to 2026-12-21)<!-- /fact -->,
+  and still growing. The price-tracker figures in this README are refreshed from the data on
+  every run.
+- **Region by region, like for like.** The same machine (a whole 8x H100 node, say, host VM
+  included) priced in every market all three clouds sell it in, with regional premiums,
+  spot discounts, a chained price index and a launch timeline; plus general cloud costs
+  (VMs, object storage, egress tiers) and a workload calculator for any market.
 - **Ten years of market share, revenue, growth and operating margin** compiled
   quarter-by-quarter from SEC filings and analyst releases, with a source URL on
   every data point.
-- **Five interactive pages** — pricing tracker, market history, regional deep-dive,
-  event study, and forecast — all generated from the repository's own data.
+- **Seven interactive dashboard pages** — GPU prices by region, price trends, cloud costs,
+  market history, regional deep-dive, event study, and forecast — with linked filters and a
+  table view behind every chart. The event study, A/B test sizing, forecast window and
+  momentum weights recompute in the browser; everything is built from the repository's own
+  data.
 - **Benchmarked the three clouds** on service ecosystems (460 native services,
   17 AI services), global footprint (134 regions), GPU availability and pricing.
 - **Key result:** AWS leads the ecosystem, Azure has the broadest global reach, and
@@ -30,12 +38,12 @@
   +103% YoY, AWS +39%, Azure +48% in 2026 Q3).
 - **Caught and corrected its own headline bug.** For five months the tracker counted
   Google's discounted Dynamic Workload Scheduler prices as on-demand, which made Google look
-  like the cheapest H100 cloud ($4.20/GPU-hr). Like for like it is the most expensive
-  ($9.80 vs $6.88 at AWS and $6.98 at Azure). Labels are now re-derived from SKU text for
-  the whole history, and new validation gates fail the weekly run if it happens again
-  (see [Data quality and corrections](#data-quality-and-corrections)).
-- Plus a **SQLite star schema** and 8 window-function analyses over the tracker data,
-  and three Tableau dashboards from the original study.
+  like the cheapest H100 cloud ($4.20/GPU-hr). Priced like for like, a whole 8x H100 node
+  with its host costs <!-- fact:h100 -->$6.88 per GPU-hour at AWS, $10.98 at Google Cloud and $12.29 at Azure (week of 2026-12-21)<!-- /fact -->.
+  Labels are now re-derived from SKU text for the whole history, and new validation gates
+  fail the run if it happens again (see [Data quality and corrections](#data-quality-and-corrections)).
+- Plus a **SQLite star schema** with 10 window-function analyses that reproduce the pages'
+  numbers (tested), and three Tableau dashboards from the original study.
 
 ## Overview
 
@@ -50,19 +58,21 @@ grew a live pipeline that keeps collecting. Full write-up of the original study:
 
 ## 🔴 Live: AI Cloud GPU Pricing Tracker
 
-**Dashboard: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/>** · latest numbers: [`docs/LATEST.md`](docs/LATEST.md)
-**Market History 2016–2026: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/market.html>** — ten years of cloud market share, revenue, growth, and operating margin, compiled quarter-by-quarter from SEC filings and analyst press releases ([data + methodology](data/market_history/)). Every data point carries its source URL.
-**Regional Deep-Dive: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/regional.html>** — who wins where, and why: developer adoption by country/region (Stack Overflow survey microdata), the China market structure (Canalys/IDC), and Europe's 29%→15% local-provider story (Synergy).
-**Event Study & Experiments: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/analysis.html>** — did ChatGPT bend the revenue curve? Interrupted time-series with two counterfactuals, the capex supercycle from SEC XBRL, and a fully designed A/B experiment (power analysis, SRM check, z-test — simulated data, clearly labeled).
-**Outlook & Pulse: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/outlook.html>** — 12-quarter revenue forecast with stated assumptions, a documented AI Momentum Index built from the project's own datasets, and an auto-generated market brief that refreshes with every weekly run.
+- **GPU Prices by Region: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/>** — pick a machine class (a whole 8x H100 node, a single H100, 8x B200 and more) and every pane follows: the price in each market at all three clouds, a map of the regions that sell it, regional premiums and spot discounts. Latest numbers: [`docs/LATEST.md`](docs/LATEST.md)
+- **Price Trends: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/trends.html>** — a chained matched-item price index (so a new region or SKU entering the list cannot pass for a price move), the cheapest machine of each class week by week, how often list prices change, and a timeline of launches and exits.
+- **Cloud Costs: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/cloud.html>** — a general-purpose VM, object storage and internet egress priced in every region, and a workload calculator that prices a month of GPU hours, VMs, storage and egress with each provider's volume tiers.
+- **Market History 2016–2026: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/market.html>** — ten years of cloud market share, revenue, growth, and operating margin, compiled quarter-by-quarter from SEC filings and analyst press releases ([data + methodology](data/market_history/)). Every data point carries its source URL.
+- **Regional Deep-Dive: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/regional.html>** — who wins where, and why: developer adoption by country/region (Stack Overflow survey microdata), the China market structure (Canalys/IDC), and Europe's 29%→15% local-provider story (Synergy).
+- **Event Study & Experiments: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/analysis.html>** — did ChatGPT bend the revenue curve? An interrupted time series you can re-fit by provider and pre-period, the capex supercycle from SEC XBRL, and a fully designed A/B experiment with a live sample-size calculator (power analysis, SRM check, z-test — simulated data, clearly labeled).
+- **Outlook & Pulse: <https://jarvislee511.github.io/multi-cloud-ai-infrastructure-analysis/outlook.html>** — 12-quarter revenue forecast with stated assumptions and an adjustable fit window, a documented AI Momentum Index whose weights you can change, and an auto-generated market brief that refreshes with every run.
 
-An automated pipeline (GitHub Actions, weekly) snapshots **GPU/accelerator list prices across all three clouds** and rebuilds an interactive Plotly report:
+An automated pipeline (GitHub Actions) snapshots **GPU/accelerator list prices across all three clouds** every week, and **general cloud prices** (VM, object storage, egress) since 2026-12-23, then rebuilds the pages. It runs daily and collects whatever the current week is still missing, so a failed run is retried the next day:
 
-- **Azure** — public Retail Prices API (pay-as-you-go + Spot, Linux, all N-series GPU families)
-- **AWS** — Vantage mirror of the official AWS Price List (on-demand + spot, Linux)
-- **GCP** — Cloud Billing Catalog API (on-demand + preemptible, per-GPU SKUs)
+- **Azure** — public Retail Prices API (pay-as-you-go + Spot, Linux, all N-series GPU families; VMs, Blob Storage, bandwidth)
+- **AWS** — Vantage mirror of the official AWS Price List (on-demand + spot, Linux) and AWS's public price files (S3, data transfer)
+- **GCP** — Cloud Billing Catalog API (on-demand + spot, per-GPU SKUs plus the host vCPU and RAM a GPU VM is billed with; Cloud Storage, egress)
 
-Each weekly run appends ~5,000+ price points (≈200 regions; H100 / H200 / B200 / A100 / MI300X and more) to a growing longitudinal dataset in [`data/pricing_history/`](data/pricing_history/) — tracking the AI-compute price war as it happens. Collection started **2026-06-10**. The report includes a **world map of every GPU-equipped cloud region** (dot size = SKU breadth, hover = cheapest H100/A100) plus per-continent distribution, price floors, spot discounts, and the accumulating price-history series.
+Each weekly snapshot adds <!-- fact:week -->5,755 price points in 131 full regions<!-- /fact --> (H100 / H200 / B200 / A100 / MI300X and more) to a growing longitudinal dataset in [`data/pricing_history/`](data/pricing_history/) — tracking the AI-compute price war as it happens. Collection started **2026-06-10**.
 
 Code: [`pricing_tracker/`](pricing_tracker/) · Workflow: [`.github/workflows/pricing-tracker.yml`](.github/workflows/pricing-tracker.yml)
 
@@ -71,7 +81,7 @@ Code: [`pricing_tracker/`](pricing_tracker/) · Workflow: [`.github/workflows/pr
 Raw snapshots in `data/pricing_history/` are kept exactly as collected. Price types, model
 names and GPU counts are re-derived from the SKU text every time the history is consolidated
 ([`pricing_tracker/labels.py`](pricing_tracker/labels.py)), so a labelling fix reaches every
-week without editing raw files. Problems found and fixed in a November 2026 audit:
+week without editing raw files. Problems found and fixed in audits in November and December 2026:
 
 | Problem | Effect | Fix |
 |---|---|---|
@@ -80,19 +90,34 @@ week without editing raw files. Problems found and fixed in a November 2026 audi
 | Upstream AWS dataset labelled Trainium as "AWS Inferentia", then blanked it, then set GPU = 0 from 2026-07-13 | AWS's own chips dropped out of the tracker for 16 weeks | chips identified from the instance family with per-size chip counts; a gate fails the run when a common model disappears |
 | 690 of 2,204 Azure rows in the latest week (GB200, MI300X, several H100 variants among them) had no GPU count | no per-GPU price, so they were missing from every floor | counts added for 604; the remaining 86 (NC A10 v4, NGads V620, ND40s_v2) have no documented count and stay out of per-GPU comparisons; a gate fails the run if a frontier GPU lacks one |
 | Azure published $0.0005–$0.06 per GPU-hour for A10s in ukwest and T4s in spaincentral (2026-08-03 to 08-17) | 60 false lows in the history | prices under 5% of the week's median for that provider, GPU and price type are excluded from analysis (kept in the raw files) |
-| No snapshot for the week of 2026-10-05 (the scheduled runner never started) | a permanent gap: prices are point-in-time | a Wednesday retry runs whenever Monday's snapshot is missing |
+| No snapshot for the week of 2026-10-05 (the scheduled runner never started) | a permanent gap: prices are point-in-time | the job runs daily and collects whatever the current week is still missing ([`collection_plan.py`](pricing_tracker/collection_plan.py)) |
+| Azure's price API rate-limited the run (HTTP 429) in the weeks of 2026-11-30 and 2026-12-07, and nothing retried | two weeks of Azure prices lost | the fetchers wait out rate limits, and the daily run collects any provider still missing for the week |
+| Region counts included 67 AWS edge zones; Google files spot prices under different SKU names; Google's GPU prices left out the host VM that AWS and Azure prices include | AWS's footprint overstated, no Google spot prices, Google compared on a cheaper basis | full regions only ([`regions.py`](pricing_tracker/regions.py)); Google's spot SKUs matched; machines compared whole, Google's priced as GPUs + vCPUs + RAM ([`classes.py`](pricing_tracker/classes.py)) |
 
 `tests/` covers each of these with the real SKU strings (`python -m pytest tests`).
 
 ### SQL layer
 
-The tracker data also ships as a **SQLite star schema** — `dim_provider` / `dim_region` (geo-enriched) / `dim_gpu` (vendor-tagged) × `fact_gpu_price` (+ quarterly financials & market-share facts as they land):
+The tracker data also ships as a **SQLite star schema**, cleaned by the same functions as the
+pages, so a query and a number on the site agree ([`tests/test_sql.py`](tests/test_sql.py)
+checks that they do):
+
+- **dimensions** — `dim_provider` · `dim_region` (geo-enriched; full region vs. edge, local or
+  government zone; market) · `dim_gpu` (vendor-tagged) · `dim_class` (like-for-like machines)
+- **facts** — `fact_gpu_price` (weekly, with flags for the prices the pages leave out) ·
+  `fact_class_price` (whole machines, host VM included) · `fact_general_price` (VM, storage
+  and egress, with volume tiers) · `fact_quarterly_financials` · `fact_market_share`
 
 ```bash
-py sql/build_db.py          # builds data/cloud_market.db
+python sql/build_db.py      # builds data/cloud_market.db
 ```
 
-[`sql/analysis_queries.sql`](sql/analysis_queries.sql) contains 8 ready-to-run analyses (window functions, self-joins, YoY growth via LAG): cheapest H100 per provider, week-over-week price moves, spot discounts on matched SKUs, regional dispersion, NVIDIA/AMD/custom-silicon mix, and more.
+[`sql/analysis_queries.sql`](sql/analysis_queries.sql) contains 10 ready-to-run analyses built on
+window functions (`ROW_NUMBER`, `DENSE_RANK`, `LAG`, `LEAD`, `FIRST_VALUE` / `LAST_VALUE`),
+self-joins and conditional aggregation: like-for-like price floors, a chained matched-item
+price index that reproduces the Trends page, spot discounts, regional premiums, the cheapest
+places to rent each machine, vendor mix, revenue growth, tiered egress costs, and a
+VM-by-market comparison.
 
 ---
 
@@ -113,32 +138,45 @@ py sql/build_db.py          # builds data/cloud_market.db
 ```
 multi-cloud-ai-infrastructure-analysis/
 ├── README.md                ← this file
+├── design.md                ← the site's design system: tokens, type, chart rules
 ├── Project_Report.pdf       ← full 16-page written report on the original study
 ├── Tableau.twb              ← Tableau workbook (the three dashboards)
 │
 ├── pricing_tracker/         ← the live pipeline
-│   ├── fetch_aws.py / fetch_azure.py / fetch_gcp.py
-│   ├── build_report.py      ← the pricing dashboard (docs/index.html)
+│   ├── fetch_aws.py / fetch_azure.py / fetch_gcp.py / fetch_general.py
+│   ├── collection_plan.py   ← which datasets the current week still needs
+│   ├── labels.py            ← price types, model names, GPU counts derived from SKU text
+│   ├── regions.py           ← full regions vs. edge zones, and the market each one is in
+│   ├── classes.py           ← like-for-like machine classes, host VM included
+│   ├── general.py           ← VM, storage and egress prices by region
+│   ├── insights.py          ← price index, regional premiums, launches and exits
+│   ├── export_data.py       ← docs/data/*.json, the data the pricing pages draw
+│   ├── build_report.py      ← the three pricing pages, LATEST.md, the README's live numbers
 │   ├── build_market_report.py / build_regional_report.py
 │   ├── build_analysis_report.py / build_outlook.py
 │   ├── ab_experiment.py     ← the designed A/B experiment (simulated data, labelled)
-│   ├── theme.py             ← shared design system for all five pages
+│   ├── theme.py             ← page shell and chart theme shared by all seven pages
 │   ├── common.py            ← shared IO + region/GPU enrichment
-│   ├── labels.py            ← price types, model names, GPU counts derived from SKU text
-│   └── run_all.py           ← what the weekly workflow calls
+│   └── run_all.py           ← what the scheduled workflow calls
 │
-├── docs/                    ← the five published pages (GitHub Pages)
-│   ├── index.html           ← GPU pricing tracker
+├── docs/                    ← the seven published pages (GitHub Pages)
+│   ├── index.html           ← GPU prices by region
+│   ├── trends.html          ← price index + launch timeline
+│   ├── cloud.html           ← general cloud costs + workload calculator
 │   ├── market.html          ← market history 2016–2026
 │   ├── regional.html        ← regional deep-dive
 │   ├── analysis.html        ← event study + experiments
 │   ├── outlook.html         ← forecast + AI Momentum Index
+│   ├── assets/              ← the shared stylesheet and scripts
+│   ├── data/                ← gpu.json + cloud.json, rebuilt each run
 │   └── LATEST.md            ← latest numbers, refreshed each run
 │
-├── sql/                     ← SQLite star schema + 8 analysis queries
+├── sql/                     ← SQLite star schema + 10 analysis queries
 ├── data/
 │   ├── pricing_history/     ← weekly GPU price snapshots (the longitudinal set)
-│   └── market_history/      ← quarterly financials, every row sourced
+│   ├── general_history/     ← weekly VM, storage and egress prices (since 2026-12-23)
+│   ├── market_history/      ← quarterly financials, every row sourced
+│   └── regional/            ← developer adoption by country (Stack Overflow survey) + analyst shares
 ├── notebooks/               ← the original study: collection → cleaning → analysis (01–13)
 ├── cleaned_data/            ← analysis-ready CSV outputs (see data dictionary)
 ├── msft_data/ · secdata/    ← raw filings pulled for the market-history series
@@ -266,6 +304,8 @@ pip install pandas numpy requests beautifulsoup4 plotly
 
 The live tracker pins its own versions: `pip install -r pricing_tracker/requirements.txt`,
 then `python pricing_tracker/run_all.py` (fetch + rebuild) and `python -m pytest tests`.
+The pages load `docs/data/*.json`, so serve the folder instead of opening the files directly:
+`python -m http.server -d docs`, then open <http://localhost:8000>.
 
 Open the notebooks in `notebooks/` with Jupyter / VS Code and run a notebook's cells top-to-bottom. Dashboards were built in **Tableau** (`Tableau.twb`) from the exported `cleaned_data/` CSVs.
 
@@ -278,12 +318,12 @@ Open the notebooks in `notebooks/` with Jupyter / VS Code and run a notebook's c
 - **Public data only** — proprietary enterprise agreements, private pricing, and internal metrics are not reflected.
 - **Snapshot in time** — the cloud market evolves rapidly; findings reflect the point of data collection.
 - **Service-classification assumptions** — cross-provider categories require some subjective grouping; services may span categories.
-- **Limited pricing scope** — actual costs vary by region, workload, reserved pricing, and contracts.
+- **List prices only** — reserved instances, savings plans, committed-use discounts and negotiated contracts are not covered.
 - **Provider scope** — limited to AWS, Azure, and GCP (excludes OCI, Alibaba Cloud, IBM Cloud).
 - **Manually entered market share** — cross-check against the cited source and quarter before reuse.
 - Some intermediate datasets are not committed; full reproduction requires re-running upstream notebooks. See `data_quality_report.csv` for known missing-value / duplicate rates.
 
-**Future enhancements:** additional providers · real-time pricing pipelines · automated data-collection workflows · GPU performance benchmarking · longitudinal trend analysis · cloud-adoption forecasting.
+**Future enhancements:** additional providers (OCI, CoreWeave) · reserved and committed-use prices · price per unit of GPU throughput, not per GPU-hour.
 
 ---
 
@@ -293,6 +333,7 @@ Open the notebooks in `notebooks/` with Jupyter / VS Code and run a notebook's c
 |---|---|
 | Data collection | Public APIs, cloud catalog data, `requests` + `BeautifulSoup` |
 | Data processing | Python, pandas, NumPy |
-| Data storage | CSV files |
-| Data visualization | Tableau, Plotly |
-| Data validation | Microsoft Excel |
+| Data storage | CSV, JSON, SQLite |
+| Data visualization | Plotly (Python and Plotly.js), JavaScript dashboards, Tableau |
+| Data validation | validation gates that fail the scheduled run, pytest, Microsoft Excel |
+| Automation | GitHub Actions (scheduled collection, tests), GitHub Pages |

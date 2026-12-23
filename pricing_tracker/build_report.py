@@ -3,13 +3,17 @@
 The dashboards are drawn in the browser from docs/data/gpu.json and cloud.json, which
 export_data.py writes from the same functions the tests pin down; this module writes those
 files, then the page around them: the filter row, the panes, and the methodology notes that
-say how each comparison is made. LATEST.md is the plain-text summary for the repository.
+say how each comparison is made. LATEST.md is the plain-text summary for the repository, and
+the README's few live numbers are refreshed in place from the same data.
 """
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 import pandas as pd
 
-from common import DOCS_DIR, latest as latest_by_provider, load_general, weekly
+from common import DOCS_DIR, REPO_ROOT, latest as latest_by_provider, load_general, weekly
 import classes
 import export_data
 import insights
@@ -332,6 +336,44 @@ def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0,
     return "\n".join(lines)
 
 
+# --------------------------------------------------------------------------- README.md
+
+_FACT = re.compile(r"(<!-- fact:(\w+) -->)(.*?)(<!-- /fact -->)", re.S)
+
+
+def readme_facts(g: dict) -> dict[str, str]:
+    """The README's live numbers, from the payload the pages render, so the two always agree."""
+    full = sum(p["full_regions"] for p in g["providers"].values())
+    facts = {
+        "history": (f"**{g['history_points']:,} price points across {g['weeks']} weekly "
+                    f"snapshots** (weeks of {g['first_week']} to {g['newest_week']})"),
+        "week": f"{g['latest_points']:,} price points in {full} full regions",
+    }
+    cp = pd.DataFrame(g["class_prices"]["rows"], columns=g["class_prices"]["cols"])
+    node = (cp[(cp["class_id"] == "8x-h100") & (cp["price_type"] == "ondemand")]
+            .groupby("provider")["price_per_gpu"].min().sort_values())
+    if len(node):
+        name = {"AWS": "AWS", "Azure": "Azure", "GCP": "Google Cloud"}
+        parts = [f"${v:,.2f} at {name.get(str(p), str(p))}" for p, v in node.items()]
+        parts[0] = parts[0].replace(" at ", " per GPU-hour at ", 1)
+        listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+        facts["h100"] = f"{listed} (week of {g['newest_week']})"
+    return facts
+
+
+def update_readme(path: Path, facts: dict[str, str]) -> bool:
+    """Rewrite the text between each <!-- fact:key --> and <!-- /fact --> pair and nothing else,
+    line endings included. Returns whether the file changed."""
+    if not path.exists():
+        return False
+    text = path.read_bytes().decode("utf-8")
+    new = _FACT.sub(lambda m: m[1] + facts.get(m[2], m[3]) + m[4], text)
+    if new == text:
+        return False
+    path.write_bytes(new.encode("utf-8"))
+    return True
+
+
 def build(history: pd.DataFrame) -> None:
     general_df = load_general()
     g = export_data.export(history, general_df)
@@ -350,6 +392,8 @@ def build(history: pd.DataFrame) -> None:
         latest_md(latest, clean["week_of"].max(), n_excluded_latest, class_latest),
         encoding="utf-8")
     print(f"summary -> {DOCS_DIR / 'LATEST.md'}")
+    if update_readme(REPO_ROOT / "README.md", readme_facts(g)):
+        print("live numbers -> README.md")
 
 
 if __name__ == "__main__":

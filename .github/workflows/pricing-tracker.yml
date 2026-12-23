@@ -67,7 +67,7 @@ jobs:
         run: |
           git config user.name "Che-Wei Lee"
           git config user.email "lee.chew@northeastern.edu"
-          git add data docs
+          git add data docs README.md   # README: only its marked live numbers change
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0
