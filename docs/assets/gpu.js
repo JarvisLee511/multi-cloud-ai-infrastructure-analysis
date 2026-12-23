@@ -5,10 +5,11 @@
 (function () {
   "use strict";
   const S = window.Site;
-  const { h, fmt, dot } = S;
+  const { h, fmt, dot, L, geo } = S;
   const P = S.PROVIDERS;
   const NAME = { AWS: "AWS", Azure: "Azure", GCP: "Google" };
-  const TYPE = { ondemand: "on-demand", spot: "spot" };
+  const typeName = (t) => (t === "spot" ? L("spot", "Spot") : L("on-demand", "隨需"));
+  const PER_HOUR = () => L(" per GPU-hour", " 每 GPU 小時");
   const MODEL_ORDER = ["GB300", "GB200", "B300", "B200", "H200", "H100", "MI300X", "A100-80GB",
     "A100", "RTX PRO 6000", "L40S", "L4", "A10G", "A10", "T4", "V100"];
   const US_ORDER = { "US East": 0, "US Central": 1, "US West": 2 };
@@ -37,8 +38,8 @@
   function prepare(raw) {
     const regions = new Map();
     for (const r of S.objects(raw.regions)) regions.set(r.provider + "|" + r.region, r);
-    const geo = (p, r) => regions.get(p + "|" + r) || {};
-    const withGeo = (rows) => rows.map((r) => ({ ...geo(r.provider, r.region), ...r }));
+    const info = (p, r) => regions.get(p + "|" + r) || {};
+    const withGeo = (rows) => rows.map((r) => ({ ...info(r.provider, r.region), ...r }));
     const classes = raw.classes;
     return {
       raw, regions, classes,
@@ -56,7 +57,8 @@
     for (const w of c.label.split(" ")) { if (/^[a-z]+$/.test(w)) break; out.push(w); }
     return out.join(" ");
   };
-  const place = (r) => [r.city, r.country].filter(Boolean).join(", ") || r.region;
+  const place = S.place;
+  const classLabel = (c) => L(c.label, c.label_zh);
 
   function current() {
     return D.prices.filter((r) => r.class_id === st.cls && r.price_type === st.type && inCont(r));
@@ -100,7 +102,7 @@
     const c = D.cls.get(st.cls);
     const m = c && c.machines[p];
     if (!m) return null;
-    const parts = [m.name, m.gpus === 1 ? "1 GPU" : m.gpus + " GPUs"];
+    const parts = [m.name, L(m.gpus === 1 ? "1 GPU" : m.gpus + " GPUs", m.gpus + " 張 GPU")];
     if (m.vcpus) parts.push(m.vcpus + " vCPU");
     if (m.ram_gib) parts.push(m.ram_gib + " GiB");
     return parts.join(" · ");
@@ -113,20 +115,24 @@
     const f = floors(rows);
     const all = Object.values(f);
     const best = all.length ? all.reduce((a, b) => (a.price_per_gpu <= b.price_per_gpu ? a : b)) : null;
-    const scope = st.cont ? " in " + st.cont : "";
+    const type = typeName(st.type);
     el.kpis.append(h("div", { class: "stat" },
-      h("p", { class: "stat__label", text: "Cheapest " + shortLabel(c) + ", " + TYPE[st.type] + scope }),
+      h("p", { class: "stat__label", text: L("Cheapest " + shortLabel(c) + ", " + type + (st.cont ? " in " + st.cont : ""),
+        shortLabel(c) + " 最低價，" + type + (st.cont ? "(" + geo(st.cont) + ")" : "")) }),
       h("p", { class: "stat__value stat__value--hero" }, best ? fmt.usd(best.price_per_gpu) : "—",
-        h("span", { class: "stat__unit", text: " /GPU-hr" })),
-      h("p", { class: "stat__sub", text: best ? NAME[best.provider] + " · " + best.region + " · " + place(best) : "Not sold here at this price type" })));
+        h("span", { class: "stat__unit", text: L(" /GPU-hr", " /GPU 小時") })),
+      h("p", { class: "stat__sub", text: best ? NAME[best.provider] + " · " + best.region + " · " + place(best)
+        : L("Not sold here at this price type", "這個價格類型在此沒有販售") })));
     for (const p of P) {
       const r = f[p];
       const n = rows.filter((x) => x.provider === p).length;
       el.kpis.append(h("div", { class: "stat" },
-        h("p", { class: "stat__label" }, dot(p), NAME[p] + " floor"),
+        h("p", { class: "stat__label" }, dot(p), NAME[p] + L(" floor", " 最低價")),
         h("p", { class: "stat__value" }, r ? fmt.usd(r.price_per_gpu) : "—"),
-        h("p", { class: "stat__sub", text: r ? r.region + " · " + n + " region" + (n === 1 ? "" : "s") + " sell it" : "Not sold" + scope + " at " + TYPE[st.type] }),
-        h("p", { class: "stat__sub", text: machine(p) || "No equivalent machine" })));
+        h("p", { class: "stat__sub", text: r
+          ? r.region + " · " + L(n + " region" + (n === 1 ? "" : "s") + " sell it", n + " 個區域有販售")
+          : L("Not sold" + (st.cont ? " in " + st.cont : "") + " at " + type, (st.cont ? geo(st.cont) : "") + "沒有以" + type + "販售") }),
+        h("p", { class: "stat__sub", text: machine(p) || L("No equivalent machine", "沒有對應的機型") })));
     }
   }
 
@@ -136,7 +142,7 @@
       const r = row.best[p];
       if (!r) return h("span", { class: "dash", text: "—" });
       return h("span", {}, fmt.usd(r.price_per_gpu),
-        row.cheapest === p && row.providers > 1 ? h("span", { class: "tag", text: "LOW" }) : null,
+        row.cheapest === p && row.providers > 1 ? h("span", { class: "tag", text: L("LOW", "最低") }) : null,
         h("span", { class: "sub", text: r.region + (row.n[p] > 1 ? " +" + (row.n[p] - 1) : "") }));
     };
   }
@@ -145,25 +151,26 @@
     const shared = ms.filter((m) => m.providers === 3);
     const gap = median(shared.map((m) => m.spread));
     el.marketSub.textContent = ms.length
-      ? `${ms.length} markets · all three sell it in ${shared.length}` + (gap != null ? ` · median gap between cheapest and dearest there: ${fmt.pct(gap)}` : "")
-      : "No market sells this machine at this price type.";
+      ? L(`${ms.length} markets · all three sell it in ${shared.length}` + (gap != null ? ` · median gap between cheapest and dearest there: ${fmt.pct(gap)}` : ""),
+        `${ms.length} 個市場 · 三家都有販售的有 ${shared.length} 個` + (gap != null ? ` · 這些市場裡最便宜與最貴的價差中位數：${fmt.pct(gap)}` : ""))
+      : L("No market sells this machine at this price type.", "沒有任何市場以這個價格類型販售這款機器。");
     if (st.market && !ms.some((m) => m.market === st.market)) st.market = null;
     S.table(el.marketTable, {
-      caption: "Cheapest region per provider in each market",
+      caption: L("Cheapest region per provider in each market", "各市場中各供應商最便宜的區域"),
       rows: ms,
       sort: { key: "lo", dir: 1 },
-      empty: "Nothing sold here: try another continent or price type.",
+      empty: L("Nothing sold here: try another continent or price type.", "這裡沒有販售：試試其他洲別或價格類型。"),
       rowAttrs: (m) => ({
-        class: "is-clickable", tabindex: "0", "aria-selected": String(m.market === st.market),
+        class: "is-clickable", tabindex: "0", "data-market": m.market, "aria-selected": String(m.market === st.market),
         onclick: () => selectMarket(m.market),
         onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectMarket(m.market); } },
       }),
       cols: [
-        { key: "market", label: "Market", sort: (m) => (m.market in US_ORDER ? "US " + US_ORDER[m.market] : m.market),
-          fmt: (v, m) => h("span", {}, v, h("span", { class: "sub", text: m.continent || "" })) },
+        { key: "market", label: L("Market", "市場"), sort: (m) => (m.market in US_ORDER ? "US " + US_ORDER[m.market] : m.market),
+          fmt: (v, m) => h("span", {}, geo(v), h("span", { class: "sub", text: geo(m.continent) || "" })) },
         ...P.map((p) => ({ key: p, num: true, head: h("span", { class: "th-prov" }, dot(p), NAME[p]),
           label: NAME[p], fmt: priceCell(p), cls: (m) => (m.cheapest === p && m.providers > 1 ? "is-low" : "") })),
-        { key: "spread", label: "Gap", num: true, fmt: (v) => (v == null ? h("span", { class: "dash", text: "—" }) : "+" + fmt.pct(v)) },
+        { key: "spread", label: L("Gap", "價差"), num: true, fmt: (v) => (v == null ? h("span", { class: "dash", text: "—" }) : "+" + fmt.pct(v)) },
       ],
     });
   }
@@ -171,8 +178,7 @@
     st.market = st.market === m ? null : m;
     S.state.set({ market: st.market });
     for (const tr of el.marketTable.querySelectorAll("tbody tr")) {
-      const name = tr.firstChild && tr.firstChild.firstChild ? tr.firstChild.firstChild.textContent : "";
-      tr.setAttribute("aria-selected", String(name === st.market));
+      tr.setAttribute("aria-selected", String(tr.dataset.market === st.market));
     }
     drawMap();
     drawPremium();
@@ -188,8 +194,10 @@
         return {
           type: "scattergeo", mode: "markers", name: NAME[p], meta: { provider: p },
           lat: rs.map((r) => r.lat + JITTER[p][0]), lon: rs.map((r) => r.lon + JITTER[p][1]),
-          customdata: rs.map((r) => [fmt.usd(r.price_per_gpu), r.region, place(r), r.premium ? "+" + fmt.pct(r.premium) + " vs " + NAME[p] + "'s cheapest region" : NAME[p] + "'s cheapest region"]),
-          hovertemplate: "<b>%{customdata[0]}</b> per GPU-hour<br>" + NAME[p] + " · %{customdata[1]}<br>%{customdata[2]}<br>%{customdata[3]}<extra></extra>",
+          customdata: rs.map((r) => [fmt.usd(r.price_per_gpu), r.region, place(r), r.premium
+            ? L("+" + fmt.pct(r.premium) + " vs " + NAME[p] + "'s cheapest region", "比 " + NAME[p] + " 最便宜的區域高 " + fmt.pct(r.premium))
+            : L(NAME[p] + "'s cheapest region", NAME[p] + " 最便宜的區域")]),
+          hovertemplate: "<b>%{customdata[0]}</b>" + PER_HOUR() + "<br>" + NAME[p] + " · %{customdata[1]}<br>%{customdata[2]}<br>%{customdata[3]}<extra></extra>",
           marker: {
             color: S.PROVIDER_TOKEN[p], size: rs.map((r) => (sel(r) ? 15 : 10)),
             opacity: rs.map((r) => (st.market && !sel(r) ? 0.35 : 1)),
@@ -219,8 +227,9 @@
   function drawPremium() {
     const rows = withPremium(current());
     const med = P.map((p) => [p, median(rows.filter((r) => r.provider === p).map((r) => r.premium))]);
-    el.premiumSub.textContent = "Median region costs " + med.filter(([, m]) => m != null)
-      .map(([p, m]) => NAME[p] + " +" + fmt.pct(m)).join(" · ") + " over that cloud's cheapest region";
+    const list = med.filter(([, m]) => m != null).map(([p, m]) => NAME[p] + " +" + fmt.pct(m)).join(" · ");
+    el.premiumSub.textContent = L("Median region costs " + list + " over that cloud's cheapest region",
+      "區域價格的中位數比該雲端最便宜的區域高：" + list);
     S.plot(el.premium, () => {
       const data = P.map((p, i) => {
         const rs = rows.filter((r) => r.provider === p).sort((a, b) => a.premium - b.premium);
@@ -230,7 +239,7 @@
           x: rs.map((r) => r.premium * 100),
           y: rs.map((r, k) => i + ((k % 5) - 2) * 0.09),
           customdata: rs.map((r) => [fmt.usd(r.price_per_gpu), r.region, place(r)]),
-          hovertemplate: "<b>+%{x:.0f}%</b> · %{customdata[0]} per GPU-hour<br>" + NAME[p] + " · %{customdata[1]}<br>%{customdata[2]}<extra></extra>",
+          hovertemplate: "<b>+%{x:.0f}%</b> · %{customdata[0]}" + PER_HOUR() + "<br>" + NAME[p] + " · %{customdata[1]}<br>%{customdata[2]}<extra></extra>",
           marker: { color: S.PROVIDER_TOKEN[p], size: rs.map((r) => (sel(r) ? 14 : 9)),
             opacity: rs.map((r) => (st.market && !sel(r) ? 0.35 : 1)), line: { color: "@panel", width: 2 } },
         };
@@ -239,7 +248,7 @@
         data,
         layout: {
           margin: { l: 8, r: 16, t: 8, b: 8 },
-          xaxis: { title: { text: "above that cloud's cheapest full region" }, ticksuffix: "%", zeroline: true,
+          xaxis: { title: { text: L("above that cloud's cheapest full region", "高於該雲端最便宜正式區域的幅度") }, ticksuffix: "%", zeroline: true,
             range: [-6, Math.max(20, ...rows.map((r) => (r.premium || 0) * 100)) * 1.06] },
           yaxis: { tickvals: [0, 1, 2], ticktext: P.map((p) => NAME[p]), range: [-0.6, 2.6], showgrid: false, tickfont: { family: S.tok("font-sans"), size: 12 } },
           hovermode: "closest",
@@ -270,7 +279,7 @@
         type: "bar", name: NAME[p], meta: { provider: p }, x,
         y: fl.map((o) => (o.f[p] ? o.f[p].price_per_gpu : null)),
         customdata: fl.map((o) => (o.f[p] ? [o.c.machines[p] ? o.c.machines[p].name : "", o.f[p].region] : ["", ""])),
-        hovertemplate: "<b>$%{y:.2f}</b> per GPU-hour<br>" + NAME[p] + " %{customdata[0]} in %{customdata[1]}<extra></extra>",
+        hovertemplate: "<b>$%{y:.2f}</b>" + PER_HOUR() + "<br>" + NAME[p] + L(" %{customdata[0]} in %{customdata[1]}", " %{customdata[0]}，位於 %{customdata[1]}") + "<extra></extra>",
         marker: { color: S.PROVIDER_TOKEN[p], cornerradius: 4,
           opacity: fl.map((o) => (o.c.id === st.cls ? 1 : 0.45)) },
       }));
@@ -279,7 +288,7 @@
         layout: {
           barmode: "group", bargap: 0.3, bargroupgap: 0.12,
           margin: { l: 8, r: 8, t: 28, b: 8 },
-          yaxis: { title: { text: "per GPU-hour" }, tickprefix: "$", rangemode: "tozero" },
+          yaxis: { title: { text: L("per GPU-hour", "每 GPU 小時") }, tickprefix: "$", rangemode: "tozero" },
           xaxis: { showgrid: false, tickangle: 0, tickfont: { family: S.tok("font-mono"), size: 11 } },
           hovermode: "x unified",
         },
@@ -296,9 +305,11 @@
     const rows = spotRows();
     const c = D.cls.get(st.cls);
     const med = P.map((p) => [p, median(rows.filter((r) => r.provider === p).map((r) => r.discount)), rows.filter((r) => r.provider === p).length]);
+    const list = med.filter(([, m]) => m != null).map(([p, m]) => NAME[p] + " " + fmt.pct(m)).join(" · ");
     el.spotSub.textContent = rows.length
-      ? "Median " + c.model + " spot discount: " + med.filter(([, m]) => m != null).map(([p, m]) => NAME[p] + " " + fmt.pct(m)).join(" · ")
-      : "No " + c.model + " spot prices" + (st.cont ? " in " + st.cont : "") + ".";
+      ? L("Median " + c.model + " spot discount: " + list, c.model + " Spot 折扣的中位數：" + list)
+      : L("No " + c.model + " spot prices" + (st.cont ? " in " + st.cont : "") + ".",
+        (st.cont ? geo(st.cont) : "") + "沒有 " + c.model + " 的 Spot 價格。");
     S.plot(el.spot, () => ({
       data: P.map((p) => {
         const rs = rows.filter((r) => r.provider === p);
@@ -309,13 +320,14 @@
           marker: { color: S.PROVIDER_TOKEN[p], size: 5, opacity: 0.55 },
           line: { color: S.PROVIDER_TOKEN[p], width: 2 }, fillcolor: "rgba(0,0,0,0)",
           customdata: rs.map((r) => [r.region, r.sku, fmt.usd(r.price_usd_hour_od), fmt.usd(r.price_usd_hour_sp)]),
-          hovertemplate: "<b>%{x:.0f}% off</b><br>" + NAME[p] + " %{customdata[1]}<br>%{customdata[0]}: %{customdata[3]}/hr spot vs %{customdata[2]}/hr<extra></extra>",
+          hovertemplate: L("<b>%{x:.0f}% off</b>", "<b>便宜 %{x:.0f}%</b>") + "<br>" + NAME[p] + " %{customdata[1]}<br>"
+            + L("%{customdata[0]}: %{customdata[3]}/hr spot vs %{customdata[2]}/hr", "%{customdata[0]}：Spot 每小時 %{customdata[3]}，隨需 %{customdata[2]}") + "<extra></extra>",
           hoveron: "points",
         };
       }),
       layout: {
         margin: { l: 8, r: 16, t: 8, b: 8 },
-        xaxis: { title: { text: "spot discount vs the same machine on demand (%)" }, ticksuffix: "%", range: [0, 100] },
+        xaxis: { title: { text: L("spot discount vs the same machine on demand (%)", "Spot 相對同一機器隨需價格的折扣（%）") }, ticksuffix: "%", range: [0, 100] },
         yaxis: { showgrid: false, categoryorder: "array", categoryarray: P.map((p) => NAME[p]).reverse(), tickfont: { family: S.tok("font-sans"), size: 12 } },
       },
     }));
@@ -340,13 +352,13 @@
           type: "bar", name: NAME[p], meta: { provider: p }, x: models,
           y: models.map((m) => (best[m + "|" + p] ? best[m + "|" + p].price_usd_per_gpu_hour : null)),
           customdata: models.map((m) => (best[m + "|" + p] ? [best[m + "|" + p].sku, best[m + "|" + p].region] : ["", ""])),
-          hovertemplate: "<b>$%{y:.2f}</b> per GPU-hour<br>" + NAME[p] + " %{customdata[0]}<br>%{customdata[1]}<extra></extra>",
+          hovertemplate: "<b>$%{y:.2f}</b>" + PER_HOUR() + "<br>" + NAME[p] + " %{customdata[0]}<br>%{customdata[1]}<extra></extra>",
           marker: { color: S.PROVIDER_TOKEN[p], cornerradius: 4 },
         })),
         layout: {
           barmode: "group", bargap: 0.3, bargroupgap: 0.12,
           margin: { l: 8, r: 8, t: 28, b: 8 },
-          yaxis: { title: { text: "per GPU-hour" }, tickprefix: "$", rangemode: "tozero" },
+          yaxis: { title: { text: L("per GPU-hour", "每 GPU 小時") }, tickprefix: "$", rangemode: "tozero" },
           xaxis: { showgrid: false },
           hovermode: "x unified",
         },
@@ -356,19 +368,21 @@
 
   /* ---------------------------------------------------------------- table views */
   function bindTables() {
-    const regionCols = [
-      { key: "provider", label: "Provider", fmt: (v) => h("span", { class: "th-prov" }, dot(v), NAME[v]) },
-      { key: "region", label: "Region" },
-      { key: "place", label: "Location" },
-      { key: "price_per_gpu", label: "Per GPU-hour", num: true, fmt: (v) => fmt.usd(v) },
-      { key: "premium", label: "Premium", num: true, fmt: (v) => (v == null ? "—" : "+" + fmt.pct(v)) },
+    /* Column labels are read each time a table is filled, so they follow the language. */
+    const provider = () => ({ key: "provider", label: L("Provider", "供應商"), fmt: (v) => h("span", { class: "th-prov" }, dot(v), NAME[v]) });
+    const regionCols = () => [
+      provider(),
+      { key: "region", label: L("Region", "區域") },
+      { key: "place", label: L("Location", "地點") },
+      { key: "price_per_gpu", label: L("Per GPU-hour", "每 GPU 小時"), num: true, fmt: (v) => fmt.usd(v) },
+      { key: "premium", label: L("Premium", "溢價"), num: true, fmt: (v) => (v == null ? "—" : "+" + fmt.pct(v)) },
     ];
     const regionRows = () => withPremium(current()).map((r) => ({ ...r, place: place(r) }));
-    S.tableView($("p-map"), () => ({ cols: regionCols, rows: regionRows(), sort: { key: "price_per_gpu", dir: 1 } }));
-    S.tableView($("p-premium"), () => ({ cols: regionCols, rows: regionRows(), sort: { key: "premium", dir: 1 } }));
+    S.tableView($("p-map"), () => ({ cols: regionCols(), rows: regionRows(), sort: { key: "price_per_gpu", dir: 1 } }));
+    S.tableView($("p-premium"), () => ({ cols: regionCols(), rows: regionRows(), sort: { key: "premium", dir: 1 } }));
     S.tableView($("p-classes"), () => ({
-      rows: classFloors().map((o) => ({ label: o.c.label, ...Object.fromEntries(P.map((p) => [p, o.f[p] || null])) })),
-      cols: [{ key: "label", label: "Machine class" }].concat(P.map((p) => ({
+      rows: classFloors().map((o) => ({ label: classLabel(o.c), ...Object.fromEntries(P.map((p) => [p, o.f[p] || null])) })),
+      cols: [{ key: "label", label: L("Machine class", "機型") }].concat(P.map((p) => ({
         key: p, label: NAME[p], num: true, sort: (r) => (r[p] ? r[p].price_per_gpu : null),
         fmt: (v) => (v ? h("span", {}, fmt.usd(v.price_per_gpu), h("span", { class: "sub", text: v.region })) : "—"),
       }))),
@@ -377,18 +391,18 @@
       rows: spotRows(),
       sort: { key: "discount", dir: -1 },
       cols: [
-        { key: "provider", label: "Provider", fmt: (v) => h("span", { class: "th-prov" }, dot(v), NAME[v]) },
-        { key: "region", label: "Region" }, { key: "sku", label: "SKU" },
-        { key: "price_usd_hour_od", label: "On demand /hr", num: true, fmt: (v) => fmt.usd(v) },
-        { key: "price_usd_hour_sp", label: "Spot /hr", num: true, fmt: (v) => fmt.usd(v) },
-        { key: "discount", label: "Discount", num: true, fmt: (v) => fmt.pct(v) },
+        provider(),
+        { key: "region", label: L("Region", "區域") }, { key: "sku", label: "SKU" },
+        { key: "price_usd_hour_od", label: L("On demand /hr", "隨需/小時"), num: true, fmt: (v) => fmt.usd(v) },
+        { key: "price_usd_hour_sp", label: L("Spot /hr", "Spot/小時"), num: true, fmt: (v) => fmt.usd(v) },
+        { key: "discount", label: L("Discount", "折扣"), num: true, fmt: (v) => fmt.pct(v) },
       ],
     }));
     S.tableView($("p-catalog"), () => {
       const { models, best } = catalog();
       return {
         rows: models.map((m) => ({ model: m, ...Object.fromEntries(P.map((p) => [p, best[m + "|" + p] || null])) })),
-        cols: [{ key: "model", label: "Accelerator" }].concat(P.map((p) => ({
+        cols: [{ key: "model", label: L("Accelerator", "加速器") }].concat(P.map((p) => ({
           key: p, label: NAME[p], num: true, sort: (r) => (r[p] ? r[p].price_usd_per_gpu_hour : null),
           fmt: (v) => (v ? h("span", {}, fmt.usd(v.price_usd_per_gpu_hour), h("span", { class: "sub", text: v.sku + " · " + v.region })) : "—"),
         }))),
@@ -411,15 +425,25 @@
   }
 
   async function start() {
+    let raw;
     try {
-      D = prepare(await S.load("gpu"));
+      raw = await S.load("gpu");
+      D = prepare(raw);
     } catch (e) {
       el.kpis.textContent = "";
-      el.kpis.append(h("p", { class: "empty", text: "The price data did not load (" + e.message + "). Reload to try again." }));
+      el.kpis.append(h("p", { class: "empty", text: L("The price data did not load (" + e.message + "). Reload to try again.",
+        "價格資料載入失敗（" + e.message + "）。請重新整理再試一次。") }));
       return;
     }
-    if (!el.cls.options.length) for (const c of D.classes) el.cls.append(h("option", { value: c.id, text: c.label }));
-    if (el.cont.options.length < 2) for (const c of D.continents) el.cont.append(h("option", { value: c, text: c }));
+    S.setGeo(raw.geo_zh);
+    if (!el.cls.options.length) {
+      for (const c of D.classes) el.cls.append(h("option", { value: c.id, text: c.label, "data-zh-text": c.label_zh }));
+    }
+    if (el.cont.options.length < 2) {
+      for (const c of D.continents) el.cont.append(h("option", { value: c, text: c, "data-zh-text": S.geoZh(c) }));
+    }
+    S.translateAttrs(el.cls);
+    S.translateAttrs(el.cont);
     st.cls = D.cls.has(S.state.get("class")) ? S.state.get("class") : D.classes[0].id;
     st.type = S.state.get("type") === "spot" ? "spot" : "ondemand";
     st.cont = D.continents.includes(S.state.get("cont")) ? S.state.get("cont") : "";
@@ -432,6 +456,7 @@
     S.seg(el.type, (v) => { st.type = v; render(); });
     bindTables();
     render();
+    S.onLang(render);
   }
   start();
 })();

@@ -36,8 +36,9 @@
   --status-warning:  #fbb315;
   --status-critical: #dc3c3d;
 
-  --font-sans: "IBM Plex Sans", "Microsoft JhengHei", "微軟正黑體", sans-serif;
-  --font-mono: "IBM Plex Mono", "Microsoft JhengHei", "微軟正黑體", ui-monospace, monospace;
+  /* Chinese falls through to 微軟正黑體, then the Traditional Chinese sans of macOS and Android */
+  --font-sans: "IBM Plex Sans", "Microsoft JhengHei", "微軟正黑體", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-mono: "IBM Plex Mono", "Microsoft JhengHei", "微軟正黑體", "PingFang TC", "Noto Sans TC", ui-monospace, monospace;
 
   --text-2xs: 0.6875rem;  --text-xs: 0.75rem;   --text-sm: 0.8125rem;
   --text-md:  0.875rem;   --text-lg: 1rem;      --text-xl: 1.25rem;
@@ -146,7 +147,21 @@ p, li { text-wrap: pretty; }
   background: var(--status-good); }
 .status__dot[data-state="stale"] { background: var(--status-warning); }
 .status__label { font-weight: 600; color: var(--color-ink); text-transform: uppercase;
-  letter-spacing: 0.08em; }
+  letter-spacing: 0.08em; white-space: nowrap; flex: none; }
+/* The language switch and the theme button wrap as one group, never one without the other. */
+.bar__controls { display: flex; align-items: center; gap: var(--space-xs); flex: none; }
+.seg--lang { flex: none; }
+.seg--lang button { padding: 0 var(--space-2xs); min-width: 2.75rem; justify-content: center; }
+
+/* ------------------------------------------------------------------ two languages
+ * The builders write each text twice; html[lang] is the reader's choice, the other copy hides. */
+html[lang|="zh"] [lang="en"], html:not([lang|="zh"]) [lang|="zh"] { display: none !important; }
+/* CJK stays legible down to 12px, not 11, and long Chinese text wants looser leading. */
+:root[lang|="zh"] { --text-2xs: 0.75rem; }
+:root[lang|="zh"] .pagehead h1 { letter-spacing: 0; line-height: 1.25; }
+:root[lang|="zh"] .lede { line-height: 1.7; }
+:root[lang|="zh"] .doc p, :root[lang|="zh"] .doc li { line-height: 1.85; }
+:root[lang|="zh"] .note p, :root[lang|="zh"] .panel__sub, :root[lang|="zh"] .panel__foot { line-height: 1.7; }
 
 .tabs {
   max-width: var(--shell); margin-inline: auto;
@@ -530,6 +545,7 @@ th[aria-sort] { color: var(--color-ink); }
 @media (max-width: 48rem) {
   .bar__top { padding-inline: var(--space-sm); flex-wrap: wrap; }
   .status { order: 3; flex-basis: 100%; margin-inline-start: 0; }
+  .bar__controls { margin-inline-start: auto; }
   .tabs { padding-inline: var(--space-sm); }
   .shell { padding-inline: var(--space-sm); }
   .pagehead h1 { font-size: var(--text-2xl); }

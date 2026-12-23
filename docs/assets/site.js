@@ -1,12 +1,20 @@
-/* Shared runtime for every page: theme, chart theming, table views, keyboard tabs.
+/* Shared runtime for every page: theme, language, chart theming, table views, keyboard tabs.
  *
  * Charts never carry a literal colour. A figure names a token ("@aws", "@ink2/0.12") and this
  * file swaps in the current theme's value, so switching between the dark and light theme
- * re-draws every chart in its own palette instead of inverting one. */
+ * re-draws every chart in its own palette instead of inverting one.
+ *
+ * Every page reads in English or in Traditional Chinese as written in Taiwan. The builders write
+ * each text twice (lang="en" / lang="zh-Hant-TW"; the stylesheet hides the other one), put an
+ * attribute's Chinese in data-zh-*, and ship a figure's Chinese texts beside it. Text drawn in
+ * the browser goes through L(english, chinese). Switching fires "langchange", which each page
+ * script answers by drawing itself again. */
 (function () {
   "use strict";
   const root = document.documentElement;
   const THEME_KEY = "mcai-theme";
+  const LANG_KEY = "mcai-lang";
+  const ZH = "zh-Hant-TW";
   const PROVIDERS = ["AWS", "Azure", "GCP"];
   const NAMES = { AWS: "AWS", Azure: "Azure", GCP: "Google Cloud" };
   const TOKENS = {
@@ -17,6 +25,65 @@
     good: "status-good", warning: "status-warning", critical: "status-critical",
   };
   const PROVIDER_TOKEN = { AWS: "@aws", Azure: "@azure", GCP: "@gcp" };
+
+  /* ---------------------------------------------------------------- language */
+  const zh = () => /^zh/i.test(root.lang);
+  /* Taiwan's convention puts a space between Chinese and Latin letters or digits ("8 張 GPU",
+   * "Spot 折扣"); text built from pieces gets it here rather than at every join. */
+  const CJK = "\u3400-\u9fff\uf900-\ufaff";
+  const GAP_AFTER = new RegExp("([" + CJK + "])([A-Za-z0-9$])", "g");
+  const GAP_BEFORE = new RegExp("([A-Za-z0-9%])([" + CJK + "])", "g");
+  function spaced(s) { return s.replace(GAP_AFTER, "$1 $2").replace(GAP_BEFORE, "$1 $2"); }
+  /* The text for the language on screen. Called while drawing, so a redraw re-translates. */
+  function L(en, zhText) { return zh() && zhText != null ? spaced(String(zhText)) : en; }
+  /* Place names come with the data (gpu.json geo_zh): a page script hands them over on load. */
+  let GEO = {};
+  function setGeo(map) { GEO = map || {}; }
+  function geoZh(name) { return (name && GEO[name]) || name; }
+  function geo(name) { return zh() ? geoZh(name) : name; }
+  /* "Ashburn, United States" in English, "美國 Ashburn" in Chinese: cities keep their names. */
+  function place(r) {
+    const parts = zh() ? [geo(r.country), r.city] : [r.city, r.country];
+    return parts.filter(Boolean).join(zh() ? " " : ", ") || r.region;
+  }
+  /* Attributes the builders give a Chinese twin: data-zh-aria-label and so on; "text" is an
+   * element's own text (an <option>, the <title>). The English is kept in data-en-*. */
+  const I18N_ATTRS = ["aria-label", "title", "placeholder", "content", "label", "text"];
+  function translateAttrs(scope) {
+    const sel = I18N_ATTRS.map((a) => "[data-zh-" + a + "]").join(",");
+    const els = Array.from((scope || document).querySelectorAll(sel));
+    if (scope && scope.matches && scope.matches(sel)) els.push(scope);
+    for (const el of els) {
+      for (const a of I18N_ATTRS) {
+        const z = el.getAttribute("data-zh-" + a);
+        if (z == null) continue;
+        const keep = "data-en-" + a;
+        if (!el.hasAttribute(keep)) el.setAttribute(keep, a === "text" ? el.textContent : el.getAttribute(a) || "");
+        const v = zh() ? z : el.getAttribute(keep);
+        if (a === "text") { if (el.textContent !== v) el.textContent = v; } else el.setAttribute(a, v);
+      }
+    }
+  }
+  /* Plotly's dates in Chinese: months as 1月-12月， ticks as 2026年12月 or 12月21日. */
+  const ZH_LOCALE = {
+    moduleType: "locale", name: "zh-TW", dictionary: {},
+    format: {
+      days: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+      shortDays: ["週日", "週一", "週二", "週三", "週四", "週五", "週六"],
+      months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+      shortMonths: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+      periods: ["上午", "下午"], date: "%Y/%m/%d", decimal: ".", thousands: ",",
+      year: "%Y", month: "%Y年%-m月", dayMonth: "%-m月%-d日", dayMonthYear: "%Y年%-m月%-d日",
+    },
+  };
+  let localeReady = false;
+  function plotLocale() {
+    if (!localeReady && window.Plotly && window.Plotly.register) {
+      window.Plotly.register(ZH_LOCALE);
+      localeReady = true;
+    }
+    return zh() ? "zh-TW" : "en";
+  }
 
   /* ---------------------------------------------------------------- tokens */
   function tok(name) { return getComputedStyle(root).getPropertyValue("--" + name).trim(); }
@@ -84,18 +151,22 @@
 
   const charts = new Map();
   const observed = new WeakSet();
+  const drawn = new WeakMap(); // chart -> the language pass it was last drawn in
+  let pass = 0;
   /* A builder with nothing to draw returns null (or {empty: "why"}): the chart keeps its frame
    * and says so. It is never purged, since purging under a pending auto-margin redraw throws. */
   function emptySpec(text) {
     return { data: [], layout: {
       xaxis: { visible: false }, yaxis: { visible: false },
-      annotations: [{ text: text || "No data for this selection.", xref: "paper", yref: "paper", x: 0.5, y: 0.5,
+      annotations: [{ text: text || L("No data for this selection.", "這個條件下沒有資料。"), xref: "paper", yref: "paper", x: 0.5, y: 0.5,
         showarrow: false, font: { family: tok("font-mono"), size: 12, color: tok("color-muted") } }],
     } };
   }
   function draw(el) {
     const build = charts.get(el);
     if (!build || !window.Plotly) return;
+    if (!el.isConnected) { charts.delete(el); return; } // a small multiple drawn over by a new filter
+    drawn.set(el, pass);
     let spec = build();
     if (!spec || spec.empty) spec = emptySpec(spec && spec.empty);
     const ax = axisStyle();
@@ -105,7 +176,7 @@
     }
     if (!layout.xaxis) layout.xaxis = ax;
     if (!layout.yaxis) layout.yaxis = ax;
-    const config = { displayModeBar: false, responsive: true, scrollZoom: false, ...(spec.config || {}) };
+    const config = { displayModeBar: false, responsive: true, scrollZoom: false, locale: plotLocale(), ...(spec.config || {}) };
     window.Plotly.react(el, resolve(spec.data), layout, config);
     if (!observed.has(el) && "ResizeObserver" in window) {
       observed.add(el);
@@ -127,6 +198,28 @@
     if (btn) btn.setAttribute("aria-pressed", String(t === "light"));
     redrawAll();
   }
+
+  /* ---------------------------------------------------------------- language switch
+   * The page scripts redraw what they own on "langchange"; whatever chart none of them redrew
+   * (the figures built in Python) is drawn again here, once. */
+  function syncLangButtons() {
+    for (const b of document.querySelectorAll("[data-set-lang]")) {
+      b.setAttribute("aria-pressed", String((b.dataset.setLang === "zh") === zh()));
+    }
+  }
+  function setLang(l) {
+    if ((l === "zh") === zh()) return;
+    root.lang = l === "zh" ? ZH : "en";
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* private mode */ }
+    if (new URLSearchParams(location.search).has("lang")) state.set({ lang: null });
+    syncLangButtons();
+    translateAttrs();
+    pass += 1;
+    document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: l } }));
+    for (const el of charts.keys()) if (drawn.get(el) !== pass) draw(el);
+    refreshTables();
+  }
+  function onLang(fn) { document.addEventListener("langchange", () => fn()); }
 
   /* ---------------------------------------------------------------- formatting */
   const fmt = {
@@ -271,7 +364,7 @@
         tbody.append(r);
       }
       if (!rows.length) {
-        tbody.append(h("tr", {}, h("td", { colspan: String(spec.cols.length), class: "dash", text: spec.empty || "No rows for this selection." })));
+        tbody.append(h("tr", {}, h("td", { colspan: String(spec.cols.length), class: "dash", text: spec.empty || L("No rows for this selection.", "這個條件下沒有資料。") })));
       }
     }
     render();
@@ -330,7 +423,7 @@
       });
     }
     const quarterly = fig.layout && fig.layout.meta && fig.layout.meta.xformat === "quarter";
-    const label = (fig.layout && fig.layout.meta && fig.layout.meta.xlabel) || (horizontal ? "Category" : "Date");
+    const label = (fig.layout && fig.layout.meta && fig.layout.meta.xlabel) || (horizontal ? L("Category", "類別") : L("Date", "日期"));
     const cols = [{ key: "_x", label, sort: (r) => r._x, fmt: (v) => {
       const s = String(v);
       if (!/^\d{4}-\d{2}-\d{2}/.test(s)) return s;
@@ -343,14 +436,39 @@
    * <div class="chart" id="f1"></div><script type="application/json" data-fig-for="f1">…</script>
    * Pages with a [data-page-filter] row can hide providers and narrow the date range. */
   const pageFilter = { providers: new Set(PROVIDERS), from: null, meta: {} };
+  /* A figure in the language on screen: in Chinese, every text found in its "zh" map (trace
+   * names, axis titles, hover templates, category labels) is swapped, once, and kept. Plotly's
+   * own keywords and a trace's meta (what the page filter matches on) are never touched. */
+  const KEEP = new Set(["type", "mode", "orientation", "hovermode", "barmode", "fill", "xref", "yref",
+    "xanchor", "yanchor", "anchor", "side", "layer", "dash", "symbol", "textposition", "hoverinfo",
+    "stackgroup", "legendgroup", "xaxis", "yaxis", "geo", "locationmode", "matches", "overlaying"]);
+  function swapText(v, map, key) {
+    if (typeof v === "string") {
+      return !KEEP.has(key) && Object.prototype.hasOwnProperty.call(map, v) ? map[v] : v;
+    }
+    if (Array.isArray(v)) return v.map((x) => swapText(x, map, key));
+    if (v && typeof v === "object") {
+      const o = {};
+      for (const k of Object.keys(v)) {
+        o[k] = k === "meta" && key !== "layout" ? v[k] : swapText(v[k], map, k);
+      }
+      return o;
+    }
+    return v;
+  }
+  function localize(fig) {
+    if (!zh() || !fig.zh) return fig;
+    if (!fig.chinese) fig.chinese = { data: swapText(fig.data, fig.zh, "data"), layout: swapText(fig.layout || {}, fig.zh, "layout") };
+    return fig.chinese;
+  }
   function hydrateFigures() {
     for (const s of document.querySelectorAll("script[data-fig-for]")) {
       const el = document.getElementById(s.dataset.figFor);
       if (!el) continue;
       const fig = JSON.parse(s.textContent);
-      plot(el, () => applyPageFilter(fig));
+      plot(el, () => applyPageFilter(localize(fig)));
       const panel = el.closest(".panel");
-      if (panel) tableView(panel, () => figureTable(applyPageFilter(fig)));
+      if (panel) tableView(panel, () => figureTable(applyPageFilter(localize(fig))));
     }
   }
   function hiddenByFilter(t) {
@@ -427,6 +545,11 @@
       btn.setAttribute("aria-pressed", String(root.dataset.theme === "light"));
       btn.addEventListener("click", () => setTheme(root.dataset.theme === "light" ? "dark" : "light"));
     }
+    syncLangButtons();
+    if (zh()) translateAttrs();
+    for (const b of document.querySelectorAll("[data-set-lang]")) {
+      b.addEventListener("click", () => setLang(b.dataset.setLang));
+    }
     bindKeys();
     bindPageFilter();
     hydrateFigures();
@@ -435,6 +558,7 @@
   window.Site = {
     PROVIDERS, NAMES, PROVIDER_TOKEN, tok, color, plot, redrawAll, fmt, h, dot, objects, load,
     seg, segValue, segSet, state, table, tableView, refreshTables, figureTable,
+    L, zh, geo, geoZh, setGeo, place, onLang, translateAttrs,
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

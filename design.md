@@ -64,6 +64,31 @@ Every text pair clears WCAG 4.5:1 in both themes (lowest: muted on raised, light
 - Motion is silent: 80ms colour changes only. The price ticker scrolls at 90s a loop, pauses on
   hover and focus, and becomes a static scroller under `prefers-reduced-motion`.
 
+## Language
+- Two languages: English (default) and Traditional Chinese as written in Taiwan (`zh-Hant-TW`).
+  The top-bar switch (EN | 中文) swaps text, charts, tables and the tab title in place, keeping
+  every filter. Choice order: a `?lang=en|zh` link (then remembered), the saved choice
+  (`localStorage` `mcai-lang`), a `zh*` browser language, English.
+- Mechanics: `theme.bi(en, zh)` writes both spans and CSS hides the other one; `theme.attr()`
+  pairs attributes (`data-zh-*`); `theme.tr()` registers chart text, shipped as each figure's
+  `zh` map; scripts draw text through `Site.L(en, zh)` and redraw on `langchange`.
+- Kept in English: company, product and SKU names, region codes, cities, model names (H100),
+  `Spot`, `pp`, `$B` on axes. Translated: countries, continents, markets, every sentence.
+  Money in Chinese prose is 億美元 (`theme.yi_usd`).
+- Taiwan usage only: 資料 not 數據, 迴歸, 變異數, 信賴區間, 市占率, 澳洲, 義大利, 沙烏地阿拉伯.
+  Full-width ，：；（）！？ and 「」 in Chinese text, 、 between list items; half-width stays in
+  numbers (1,000, 12:30), formulas (z = 3.17, p = 0.0015) and an English aside such as a name.
+  One space between Chinese and Latin letters or digits, none beside full-width punctuation.
+- Glossary: on-demand 隨需 · instance 執行個體 · full region 正式區域 · market 市場 · premium 溢價 ·
+  floor 最低價 · gap 價差 · list price 牌價 · egress 對外流量 · object storage 物件儲存 · volume
+  tiers 用量級距 · machine class 機型 · chained index 連鎖指數 · naive 單純 · launch / exit 上架 /
+  下架 · capex 資本支出 · YoY 年增率 · operating margin 營業利益率 · analyst firms 研調機構 · SEC
+  filings SEC 申報文件 · restated 追溯重編 · ITS 中斷時間序列 · counterfactual 反事實 · pre-trend
+  事前趨勢 · confounders 干擾因子 · power 檢定力 · CI 信賴區間 · per arm 每組 · backtest 回測 ·
+  rolling-origin 滾動起點 · momentum index 動能指數 · frontier GPU 頂級 GPU · weights 權重.
+- `tests/test_i18n.py` holds the line: paired spans, no untranslated English sentence, no
+  mainland terms or simplified characters, full-width punctuation in Chinese text.
+
 ## Exports
 `docs/assets/site.css` is the source of truth. Ask for Tailwind, DTCG or shadcn exports if
 another project needs this system.

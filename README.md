@@ -26,7 +26,9 @@
   market history, regional deep-dive, event study, and forecast — with linked filters and a
   table view behind every chart. The event study, A/B test sizing, forecast window and
   momentum weights recompute in the browser; everything is built from the repository's own
-  data.
+  data. Every page reads in English or Traditional Chinese (繁體中文, Taiwan usage): the
+  switch in the top bar changes text, charts and tables in place, and `?lang=zh` links
+  straight to the Chinese.
 - **Benchmarked the three clouds** on service ecosystems (460 native services,
   17 AI services), global footprint (134 regions), GPU availability and pricing.
 - **Key result:** AWS leads the ecosystem, Azure has the broadest global reach, and

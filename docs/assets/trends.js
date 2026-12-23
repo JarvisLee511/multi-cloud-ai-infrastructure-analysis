@@ -5,10 +5,16 @@
 (function () {
   "use strict";
   const S = window.Site;
-  const { h, fmt, dot } = S;
+  const { h, fmt, dot, L } = S;
   const P = S.PROVIDERS;
   const NAME = { AWS: "AWS", Azure: "Azure", GCP: "Google" };
   const LAUNCH = new Set(["model launch", "region launch", "model reaches region"]);
+  const KIND_ZH = {
+    "model launch": "型號上架", "model exit": "型號下架",
+    "region launch": "區域開始販售", "region exit": "區域停止販售",
+    "model reaches region": "型號進駐區域", "model leaves region": "型號撤出區域",
+  };
+  const WEEK = () => L("week of %Y-%m-%d", "%Y-%m-%d 當週");
   const $ = (id) => document.getElementById(id);
   const el = {
     model: $("f-model"), ptype: $("f-ptype"), kpis: $("t-kpis"), index: $("c-index"),
@@ -54,19 +60,28 @@
       if (r.matched) { changed += r.changed; matched += r.matched; }
       if (!week || r.week_of > week) week = r.week_of;
     }
-    const what = (st.model === "all" ? "GPU" : st.model) + " " + (st.type === "spot" ? "spot" : "on-demand");
+    const gpu = st.model === "all" ? "GPU" : st.model;
+    const what = gpu + " " + (st.type === "spot" ? L("spot", "Spot") : L("on-demand", "隨需"));
     el.kpis.append(h("div", { class: "stat" },
-      h("p", { class: "stat__label", text: what + " list prices that changed in each cloud's latest week" }),
-      h("p", { class: "stat__value stat__value--hero" }, fmt.num(changed), h("span", { class: "stat__unit", text: " of " + fmt.num(matched) })),
-      h("p", { class: "stat__sub", text: matched ? fmt.pct(changed / matched, 1) + " of the prices listed in both that week and the one before" : "No price was listed in two weeks running" })));
+      h("p", { class: "stat__label", text: L(what + " list prices that changed in each cloud's latest week",
+        "各雲端最新一週有變動的 " + what + "牌價") }), // spaced() adds the gap after "Spot"
+      h("p", { class: "stat__value stat__value--hero" }, fmt.num(changed),
+        h("span", { class: "stat__unit", text: L(" of " + fmt.num(matched), " / " + fmt.num(matched)) })),
+      h("p", { class: "stat__sub", text: matched
+        ? L(fmt.pct(changed / matched, 1) + " of the prices listed in both that week and the one before",
+          "占該週與前一週都有列出的價格的 " + fmt.pct(changed / matched, 1))
+        : L("No price was listed in two weeks running", "沒有連續兩週都有列出的價格") })));
     for (const p of P) {
       const o = last[p];
       const step = o && o.prev ? (o.r.index / o.prev.index - 1) * 100 : null;
       el.kpis.append(h("div", { class: "stat" },
-        h("p", { class: "stat__label" }, dot(p), NAME[p] + " index"),
+        h("p", { class: "stat__label" }, dot(p), NAME[p] + L(" index", " 指數")),
         h("p", { class: "stat__value" }, o ? fmt.num(o.r.index, 2) : "—"),
-        h("p", { class: "stat__sub", text: !o ? "Not sold at this price type" : step == null ? "first week of data" : fmt.signed(step, 2) + "% vs week of " + o.prev.week_of }),
-        h("p", { class: "stat__sub", text: o ? "naive median: " + fmt.num(o.r.naive_index, 1) + " · week of " + o.r.week_of : "" })));
+        h("p", { class: "stat__sub", text: !o ? L("Not sold at this price type", "這個價格類型沒有販售")
+          : step == null ? L("first week of data", "資料的第一週")
+          : L(fmt.signed(step, 2) + "% vs week of " + o.prev.week_of, "與 " + o.prev.week_of + " 當週相比 " + fmt.signed(step, 2) + "%") }),
+        h("p", { class: "stat__sub", text: o ? L("naive median: " + fmt.num(o.r.naive_index, 1) + " · week of " + o.r.week_of,
+          "單純中位數：" + fmt.num(o.r.naive_index, 1) + " · " + o.r.week_of + " 當週") : "" })));
     }
   }
 
@@ -87,7 +102,8 @@
         return {
           type: "scatter", mode: "lines", name: NAME[p], meta: { provider: p },
           x: s.map((r) => r.week_of), y: s.map((r) => r.index),
-          customdata: s.map((r) => [r.matched == null ? "first week" : fmt.num(r.changed) + " of " + fmt.num(r.matched) + " changed"]),
+          customdata: s.map((r) => [r.matched == null ? L("first week", "第一週")
+            : L(fmt.num(r.changed) + " of " + fmt.num(r.matched) + " changed", fmt.num(r.matched) + " 筆中 " + fmt.num(r.changed) + " 筆變動")]),
           line: { color: S.PROVIDER_TOKEN[p], width: 2 },
           hovertemplate: NAME[p] + " <b>%{y:.2f}</b> · %{customdata[0]}<extra></extra>",
         };
@@ -96,8 +112,8 @@
         data,
         layout: {
           hovermode: "x unified", margin: { l: 8, r: 16, t: 28, b: 8 },
-          xaxis: { type: "date", showgrid: false, hoverformat: "week of %Y-%m-%d" },
-          yaxis: { title: { text: "index, first week = 100" }, range: indexRange(data.flatMap((t) => t.y)) },
+          xaxis: { type: "date", showgrid: false, hoverformat: WEEK() },
+          yaxis: { title: { text: L("index, first week = 100", "指數（第一週 = 100）") }, range: indexRange(data.flatMap((t) => t.y)) },
           shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 100, y1: 100, line: { color: "@ink2", width: 1.5, dash: "dash" } }],
         },
       };
@@ -114,13 +130,14 @@
         const top = 1 - i / 3, bottom = top - 1 / 3 + 0.07;
         layout["yaxis" + ax] = { domain: [bottom, top - 0.02], anchor: "x" + ax, nticks: 4,
           range: indexRange(s.map((r) => r.index).concat(s.map((r) => r.naive_index))) };
-        layout["xaxis" + ax] = { anchor: "y" + ax, type: "date", showticklabels: i === 2, showgrid: false, matches: i ? "x" : undefined };
-        data.push({ type: "scatter", mode: "lines", name: NAME[p] + " chained", xaxis: "x" + ax, yaxis: "y" + ax, connectgaps: false,
+        layout["xaxis" + ax] = { anchor: "y" + ax, type: "date", showticklabels: i === 2, showgrid: false,
+          matches: i ? "x" : undefined, hoverformat: WEEK() };
+        data.push({ type: "scatter", mode: "lines", name: NAME[p] + L(" chained", " 連鎖"), xaxis: "x" + ax, yaxis: "y" + ax, connectgaps: false,
           x: s.map((r) => r.week_of), y: s.map((r) => r.index), line: { color: S.PROVIDER_TOKEN[p], width: 2 },
-          hovertemplate: "chained %{y:.1f}<extra>" + NAME[p] + "</extra>" });
-        data.push({ type: "scatter", mode: "lines", name: NAME[p] + " naive median", xaxis: "x" + ax, yaxis: "y" + ax, connectgaps: false,
+          hovertemplate: L("chained", "連鎖") + " %{y:.1f}<extra>" + NAME[p] + "</extra>" });
+        data.push({ type: "scatter", mode: "lines", name: NAME[p] + L(" naive median", " 單純中位數"), xaxis: "x" + ax, yaxis: "y" + ax, connectgaps: false,
           x: s.map((r) => r.week_of), y: s.map((r) => r.naive_index), line: { color: "@ink2", width: 1.5 },
-          hovertemplate: "naive %{y:.1f}<extra>" + NAME[p] + "</extra>" });
+          hovertemplate: L("naive", "單純") + " %{y:.1f}<extra>" + NAME[p] + "</extra>" });
         annotations.push({ text: NAME[p], xref: "paper", yref: "y" + ax + " domain", x: 0, y: 1.02, xanchor: "left", yanchor: "bottom",
           showarrow: false, font: { family: S.tok("font-mono"), size: 11, color: "@ink" } });
       });
@@ -135,8 +152,9 @@
       return { p, weeks: s.length, moved: s.filter((r) => r.changed > 0).length };
     }).filter((c) => c.weeks);
     el.changedSub.textContent = counts.length
-      ? "Weeks with any change: " + counts.map((c) => NAME[c.p] + " " + c.moved + " of " + c.weeks).join(" · ") + "."
-      : "No price was listed in two weeks running.";
+      ? L("Weeks with any change: " + counts.map((c) => NAME[c.p] + " " + c.moved + " of " + c.weeks).join(" · ") + ".",
+        "有任何變動的週數：" + counts.map((c) => NAME[c.p] + " " + c.weeks + " 週中 " + c.moved + " 週").join(" · ") + "。")
+      : L("No price was listed in two weeks running.", "沒有連續兩週都有列出的價格。");
     S.plot(el.changed, () => ({
       data: P.map((p) => {
         const s = series(p).filter((r) => r.matched);
@@ -145,14 +163,15 @@
           y: s.map((r) => (r.matched ? (r.changed / r.matched) * 100 : null)),
           customdata: s.map((r) => [fmt.num(r.changed), fmt.num(r.matched)]),
           marker: { color: S.PROVIDER_TOKEN[p], cornerradius: 2 },
-          hovertemplate: NAME[p] + " <b>%{y:.1f}%</b> · %{customdata[0]} of %{customdata[1]}<extra></extra>",
+          hovertemplate: NAME[p] + " <b>%{y:.1f}%</b> · "
+            + L("%{customdata[0]} of %{customdata[1]}", "%{customdata[1]} 筆中 %{customdata[0]} 筆") + "<extra></extra>",
         };
       }),
       layout: {
         barmode: "group", bargap: 0.25, bargroupgap: 0.1, hovermode: "x unified",
         margin: { l: 8, r: 12, t: 28, b: 8 },
-        xaxis: { type: "date", showgrid: false, hoverformat: "week of %Y-%m-%d" },
-        yaxis: { ticksuffix: "%", rangemode: "tozero", title: { text: "changed" } },
+        xaxis: { type: "date", showgrid: false, hoverformat: WEEK() },
+        yaxis: { ticksuffix: "%", rangemode: "tozero", title: { text: L("changed", "變動比例") } },
       },
     }));
   }
@@ -165,7 +184,8 @@
     for (const c of list) {
       const box = h("div", { class: "multiple" });
       const title = h("p", { class: "multiple__title", text: shortLabel(c) });
-      const chart = h("div", { class: "chart chart--mini", role: "img", "aria-label": "Cheapest " + c.label + " per GPU-hour by week and cloud" });
+      const chart = h("div", { class: "chart chart--mini", role: "img", "aria-label": L("Cheapest " + c.label + " per GPU-hour by week and cloud",
+        "各雲端每週 " + c.label_zh + " 的每 GPU 小時最低價") });
       box.append(title, chart);
       grid.append(box);
       S.plot(chart, () => ({
@@ -180,12 +200,12 @@
         }),
         layout: {
           hovermode: "x unified", margin: { l: 4, r: 8, t: 4, b: 4 },
-          xaxis: { type: "date", showgrid: false, nticks: 3, hoverformat: "week of %Y-%m-%d" },
+          xaxis: { type: "date", showgrid: false, nticks: 3, hoverformat: WEEK() },
           yaxis: { tickprefix: "$", nticks: 4, rangemode: "tozero" },
         },
       }));
     }
-    if (!list.length) el.floors.append(h("p", { class: "empty", text: "No machine class uses this accelerator." }));
+    if (!list.length) el.floors.append(h("p", { class: "empty", text: L("No machine class uses this accelerator.", "沒有機型使用這款加速器。") }));
   }
 
   /* ---------------------------------------------------------------- timeline */
@@ -196,9 +216,11 @@
   function drawTimeline() {
     const ev = events();
     const launches = ev.filter((e) => LAUNCH.has(e.kind)).length;
+    const none = L("No events for this selection.", "這個條件下沒有事件。");
     el.tlSub.textContent = ev.length
-      ? `${ev.length} events: ${launches} launches, ${ev.length - launches} exits, since ${D.weeks[0]}`
-      : "No events for this selection.";
+      ? L(`${ev.length} events: ${launches} launches, ${ev.length - launches} exits, since ${D.weeks[0]}`,
+        `自 ${D.weeks[0]} 起共 ${ev.length} 個事件：上架 ${launches} 個、下架 ${ev.length - launches} 個`)
+      : none;
     S.plot(el.timeline, () => {
       const groups = new Map();
       for (const e of ev) {
@@ -219,15 +241,16 @@
               size: rows.map((g) => Math.min(26, 12 + 3 * Math.sqrt(g.items.length - 1))),
               line: { color: "@panel", width: 2 },
             },
-            customdata: rows.map((g) => [g.items.length, g.items.length === 1 ? "event" : "events",
-              g.items.slice(0, 8).join("<br>") + (g.items.length > 8 ? "<br>+" + (g.items.length - 8) + " more" : "")]),
+            customdata: rows.map((g) => [g.items.length, L(g.items.length === 1 ? "event" : "events", "個事件"),
+              g.items.slice(0, 8).join("<br>") + (g.items.length > 8
+                ? "<br>" + L("+" + (g.items.length - 8) + " more", "另有 " + (g.items.length - 8) + " 項") : "")]),
             hovertemplate: NAME[p] + " · %{customdata[0]} " + "%{customdata[1]}<br>%{customdata[2]}<extra></extra>",
             showlegend: false,
           };
         }),
         layout: {
           margin: { l: 8, r: 16, t: 8, b: 8 },
-          xaxis: { type: "date", range: [shift(D.weeks[0], -6), shift(D.weeks[D.weeks.length - 1], 6)], hoverformat: "week of %Y-%m-%d" },
+          xaxis: { type: "date", range: [shift(D.weeks[0], -6), shift(D.weeks[D.weeks.length - 1], 6)], hoverformat: WEEK() },
           yaxis: { tickvals: [0, 1, 2], ticktext: P.map((p) => NAME[p]), range: [-0.6, 2.6], zeroline: false,
             tickfont: { family: S.tok("font-sans"), size: 12 } },
         },
@@ -241,7 +264,7 @@
         h("span", { class: "th-prov" }, dot(e.provider), NAME[e.provider]),
         h("span", {}, h("span", { class: "kind", "aria-hidden": "true", text: LAUNCH.has(e.kind) ? "▲ " : "▼ " }), h("b", { text: what }), rest)));
     }
-    if (!ev.length) el.tlList.append(h("li", { class: "dash", text: "No events for this selection." }));
+    if (!ev.length) el.tlList.append(h("li", { class: "dash", text: none }));
   }
   function shift(day, days) {
     const d = new Date(day + "T00:00:00Z");
@@ -252,28 +275,30 @@
   function describe(e) {
     const [a, b] = e.subject.split(" @ ");
     switch (e.kind) {
-      case "model launch": return [a, " first listed"];
-      case "model exit": return [a, " last listed"];
-      case "region launch": return [a, " starts selling GPUs"];
-      case "region exit": return [a, " last sold GPUs"];
-      case "model reaches region": return [a, " reaches " + b];
-      case "model leaves region": return [a, " last listed in " + b];
-      default: return [e.subject, " " + e.kind];
+      case "model launch": return [a, L(" first listed", " 首次上架")];
+      case "model exit": return [a, L(" last listed", " 下架")];
+      case "region launch": return [a, L(" starts selling GPUs", " 開始販售 GPU")];
+      case "region exit": return [a, L(" last sold GPUs", " 停止販售 GPU")];
+      case "model reaches region": return [a, L(" reaches " + b, " 進駐 " + b)];
+      case "model leaves region": return [a, L(" last listed in " + b, " 撤出 " + b)];
+      default: return [e.subject, " " + L(e.kind, KIND_ZH[e.kind])];
     }
   }
 
-  /* ---------------------------------------------------------------- tables */
+  /* ---------------------------------------------------------------- tables
+   * Column labels are read each time a table is filled, so they follow the language. */
   function bindTables() {
-    const weekCol = { key: "week_of", label: "Week of" };
-    const provCols = (key, f) => P.map((p) => ({ key: p, label: NAME[p], num: true, fmt: (v) => (v == null ? "—" : f(v)) }));
+    const weekCol = () => ({ key: "week_of", label: L("Week of", "週次") });
+    const cloudCol = () => ({ key: "provider", label: L("Cloud", "雲端"), fmt: (v) => h("span", { class: "th-prov" }, dot(v), NAME[v]) });
+    const provCols = (f) => P.map((p) => ({ key: p, label: NAME[p], num: true, fmt: (v) => (v == null ? "—" : f(v)) }));
     const wide = (pick) => D.weeks.map((w) => {
       const row = { week_of: w };
       for (const p of P) { const r = series(p).find((x) => x.week_of === w); row[p] = r ? pick(r) : null; }
       return row;
     });
-    S.tableView($("p-index"), () => ({ cols: [weekCol].concat(provCols("index", (v) => fmt.num(v, 2))), rows: wide((r) => r.index), sort: { key: "week_of", dir: -1 } }));
-    S.tableView($("p-naive"), () => ({ cols: [weekCol].concat(provCols("naive", (v) => fmt.num(v, 2))), rows: wide((r) => r.naive_index), sort: { key: "week_of", dir: -1 } }));
-    S.tableView($("p-changed"), () => ({ cols: [weekCol].concat(provCols("changed", (v) => v)),
+    S.tableView($("p-index"), () => ({ cols: [weekCol()].concat(provCols((v) => fmt.num(v, 2))), rows: wide((r) => r.index), sort: { key: "week_of", dir: -1 } }));
+    S.tableView($("p-naive"), () => ({ cols: [weekCol()].concat(provCols((v) => fmt.num(v, 2))), rows: wide((r) => r.naive_index), sort: { key: "week_of", dir: -1 } }));
+    S.tableView($("p-changed"), () => ({ cols: [weekCol()].concat(provCols((v) => v)),
       rows: wide((r) => (r.matched ? fmt.num(r.changed) + " / " + fmt.num(r.matched) : null)), sort: { key: "week_of", dir: -1 } }));
     S.tableView($("p-floors"), () => {
       const list = D.classes.filter((c) => st.model === "all" || c.model === st.model);
@@ -281,17 +306,16 @@
         .map((r) => ({ ...r, label: shortLabel(list.find((c) => c.id === r.class_id)) }));
       return {
         rows, sort: { key: "week_of", dir: -1 },
-        cols: [weekCol, { key: "label", label: "Class" },
-          { key: "provider", label: "Cloud", fmt: (v) => h("span", { class: "th-prov" }, dot(v), NAME[v]) },
-          { key: "floor", label: "Floor", num: true, fmt: (v) => fmt.usd(v) },
-          { key: "median", label: "Median", num: true, fmt: (v) => fmt.usd(v) },
-          { key: "regions", label: "Regions", num: true }],
+        cols: [weekCol(), { key: "label", label: L("Class", "機型") }, cloudCol(),
+          { key: "floor", label: L("Floor", "最低價"), num: true, fmt: (v) => fmt.usd(v) },
+          { key: "median", label: L("Median", "中位數"), num: true, fmt: (v) => fmt.usd(v) },
+          { key: "regions", label: L("Regions", "區域數"), num: true }],
       };
     });
     S.tableView($("p-timeline"), () => ({
       rows: events(), sort: { key: "week_of", dir: -1 },
-      cols: [weekCol, { key: "provider", label: "Cloud", fmt: (v) => h("span", { class: "th-prov" }, dot(v), NAME[v]) },
-        { key: "kind", label: "Event" }, { key: "subject", label: "What" }],
+      cols: [weekCol(), cloudCol(),
+        { key: "kind", label: L("Event", "事件"), fmt: (v) => L(v, KIND_ZH[v]) }, { key: "subject", label: L("What", "內容") }],
     }));
   }
 
@@ -311,9 +335,11 @@
     try {
       D = prepare(await S.load("gpu"));
     } catch (e) {
-      el.kpis.append(h("p", { class: "empty", text: "The price data did not load (" + e.message + "). Reload to try again." }));
+      el.kpis.append(h("p", { class: "empty", text: L("The price data did not load (" + e.message + "). Reload to try again.",
+        "價格資料載入失敗（" + e.message + "）。請重新整理再試一次。") }));
       return;
     }
+    S.setGeo(D.raw.geo_zh);
     const models = Array.from(el.model.options).map((o) => o.value);
     st.model = models.includes(S.state.get("model")) ? S.state.get("model") : "all";
     st.type = S.state.get("type") === "spot" ? "spot" : "ondemand";
@@ -330,6 +356,7 @@
     bindTables();
     renderIndex();
     renderTimeline();
+    S.onLang(() => { renderIndex(); renderTimeline(); });
   }
   start();
 })();

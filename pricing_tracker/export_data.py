@@ -15,6 +15,7 @@ import pandas as pd
 
 import classes
 import general
+import i18n
 import insights
 import labels
 import regions
@@ -76,7 +77,7 @@ def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame) -> dict:
     cp = classes.class_prices(hist, general_df)
     cp_latest = insights.latest_primary(cp)
     class_meta = [{
-        "id": c.id, "label": c.label, "model": c.model,
+        "id": c.id, "label": c.label, "label_zh": i18n.class_label_zh(c.label), "model": c.model,
         "machines": {p: {"name": m.name, "gpus": m.gpus, "vcpus": m.vcpus,
                          "ram_gib": m.ram_gib, "gpu": m.gpu}
                      for p, m in c.machines.items()},
@@ -144,6 +145,8 @@ def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame) -> dict:
                                                "floor", "median", "regions", "backfilled"],
                                {"floor": 4, "median": 4}),
         "timeline": table(tl, ["week_of", "provider", "kind", "subject"]),
+        # Chinese names of continents, countries and markets, for this file and cloud.json.
+        "geo_zh": i18n.GEO_ZH,
     }
 
 
