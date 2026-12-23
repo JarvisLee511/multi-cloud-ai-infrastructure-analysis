@@ -1,306 +1,110 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud Outlook and Pulse — a twelve-quarter forecast with its assumptions</title>
-<meta name="description" content="A twelve-quarter revenue forecast with its assumptions stated and backtested, an AI momentum index built from this project's own datasets, and a market brief regenerated on every weekly run.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23FCFCFB%22/><rect x=%2214%22 y=%2244%22 width=%2272%22 height=%2212%22 fill=%22%23C00019%22/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Newspaper-style layout for five data pages: a three-deck headline hierarchy, a byline
- * block, serif body at a real reading size, and captions that carry the caveats instead of
- * hiding them in a tooltip. Ground #FCFCFB rather than pure white; secondary text #5F5F5E and
- * red #C00019 are darkened for contrast on both surfaces.
- */
-:root {
-  --color-ground:  #FCFCFB;
-  --color-section: #F4F3F1;
-  --color-ink:     #121212;
-  --color-second:  #5F5F5E;
-  --color-rule:    #E2E1DE;
-  --color-accent:  #C00019;
-  --color-aws:     #C27400;
-  --color-azure:   #0078D4;
-  --color-gcp:     #2E9749;
-
-  --font-serif: "Source Serif 4", "Microsoft JhengHei", "微軟正黑體", Georgia, serif;
-  --font-sans:  "Libre Franklin", "Microsoft JhengHei", "微軟正黑體", system-ui, sans-serif;
-
-  --text-2xs: 0.6875rem; --text-xs: 0.8125rem; --text-s: 0.9375rem;
-  --text-m:   1.125rem;  --text-l:  1.5rem;    --text-xl: 2.25rem;
-  --text-2xl: 3rem;
-
-  --space-2xs: 0.25rem; --space-xs: 0.5rem; --space-s: 1rem;
-  --space-m: 1.5rem; --space-l: 2rem; --space-xl: 3rem; --space-2xl: 6rem;
-
-  --rule: 1px;
-  --measure: 68ch;
-  --shell: 74rem;
-}
-*, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; padding: 0; }
-html, body { overflow-x: clip; }
-body {
-  background: var(--color-ground);
-  color: var(--color-ink);
-  font-family: var(--font-serif);
-  font-size: var(--text-m);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-.shell { max-width: var(--shell); margin-inline: auto; padding: 0 var(--space-s) var(--space-2xl); }
-
-/* --- the rail of surfaces: this is the navigation and the site map at once --- */
-.rail { border-block-end: 2px solid var(--color-ink); padding-block: var(--space-s); }
-.rail__mast {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-second);
-}
-.rail__list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-s);
-  margin-block-start: var(--space-xs);
-  list-style: none;
-}
-.rail__item { border-block-start: var(--rule) solid var(--color-rule); padding-block-start: var(--space-2xs); }
-.rail__item a {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-ink);
-  text-decoration: none;
-  white-space: nowrap;          /* gate 49 */
-}
-.rail__item a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
-.rail__item a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.rail__item a:active { color: var(--color-accent); }
-.rail__item[aria-current="page"] { border-block-start-color: var(--color-accent); border-block-start-width: 2px; }
-.rail__item[aria-current="page"] a { color: var(--color-accent); }
-.rail__dek { display: block; font-size: var(--text-xs); color: var(--color-second); line-height: 1.35; margin-block-start: 2px; }
-
-/* --- three-deck headline block --- */
-.head { padding-block: var(--space-l) var(--space-m); max-width: var(--measure); }
-.kicker {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-/* Kicker and headline stack in one column — gate 54 */
-.head h1 {
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  margin-block-start: var(--space-xs);
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.standfirst { font-size: var(--text-l); font-style: italic; line-height: 1.35; margin-block-start: var(--space-s); }
-.byline {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  color: var(--color-second);
-  margin-block-start: var(--space-s);
-  padding-block-start: var(--space-xs);
-  border-block-start: var(--rule) solid var(--color-rule);
-}
-.byline a { color: var(--color-second); }
-
-/* --- figures + their captions; the caption carries the caveat --- */
-.figure { margin-block-start: var(--space-l); }
-.figure > .plotly-graph-div { width: 100% !important; }
-.caption {
-  font-size: var(--text-s);
-  color: var(--color-second);
-  max-width: var(--measure);
-  margin-block-start: var(--space-xs);
-  padding-block-start: var(--space-xs);
-  border-block-start: var(--rule) solid var(--color-rule);
-}
-.caption b { color: var(--color-ink); font-weight: 600; }
-
-/* --- the numbers strip: tabular, not a card grid (the recipe forbids those) --- */
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: var(--rule);
-  background: var(--color-rule);
-  margin-block-start: var(--space-m);
-}
-.figures > div { background: var(--color-ground); padding: var(--space-xs) var(--space-s) var(--space-s); }
-.figures dt, .figures h3 {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-second);
-}
-.figures .big { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; margin-block-start: var(--space-2xs); }
-.figures .sub { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--color-second); }
-.figures .is-aws { color: var(--color-aws); }
-.figures .is-azure { color: var(--color-azure); }
-.figures .is-gcp { color: var(--color-gcp); }
-
-/* Semantic blocks the longer pages already use. A `.note` on those pages is a
-   caveat that belongs with the figure above it, so it gets the caption treatment
-   with a rule down its start edge rather than a coloured box. */
-.note, .caption { }
-.note {
-  font-size: var(--text-s);
-  color: var(--color-second);
-  max-width: var(--measure);
-  margin-block-start: var(--space-m);
-  padding: var(--space-xs) 0 var(--space-xs) var(--space-s);
-  border-inline-start: 2px solid var(--color-rule);
-}
-.note b { color: var(--color-ink); font-weight: 600; }
-.small { font-size: var(--text-s); color: var(--color-second); max-width: var(--measure); }
-.chart { margin-block-start: var(--space-m); }
-.chart > .plotly-graph-div { width: 100% !important; }
-.pulse, .guide { max-width: var(--measure); margin-block-start: var(--space-s); }
-.pulse > * + *, .guide > * + * { margin-block-start: var(--space-xs); }
-p { max-width: var(--measure); }
-p + p, h2 + p, h3 + p { margin-block-start: var(--space-s); }
-
-.prose { max-width: var(--measure); }
-.prose > * + * { margin-block-start: var(--space-s); }
-h2 {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  margin-block-start: var(--space-xl);
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-h3 { font-size: var(--text-l); font-weight: 600; margin-block-start: var(--space-m); }
-
-table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: var(--text-xs); }
-.table-wrap { overflow-x: auto; margin-block-start: var(--space-s); }
-th, td { padding: var(--space-2xs) var(--space-xs); text-align: left; border-block-end: var(--rule) solid var(--color-rule); white-space: nowrap; }
-th { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-second); font-size: var(--text-2xs); }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-
-footer {
-  border-block-start: 2px solid var(--color-ink);
-  margin-block-start: var(--space-xl);
-  padding-block: var(--space-s);
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  line-height: 1.6;
-  color: var(--color-second);
-  max-width: var(--measure);
-}
-a { color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-a:active { color: var(--color-ink); }
-
-@media (max-width: 60rem) {
-  .rail__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 40rem) {
-  .rail__list { grid-template-columns: minmax(0, 1fr); }
-  :root { --text-2xl: 2rem; --text-xl: 1.5rem; --text-l: 1.1875rem; --text-m: 1.0625rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-</style></head><body>
-<div class="shell">
-<nav class="rail" aria-label="Sections"><p class="rail__mast">Multi-Cloud AI Infrastructure &middot; five surfaces</p><ul class="rail__list"><li class="rail__item"><a href="index.html">Live pricing</a><span class="rail__dek">GPU list prices, refreshed weekly</span></li><li class="rail__item"><a href="market.html">Market history</a><span class="rail__dek">Ten years of filings, 2016–2026</span></li><li class="rail__item"><a href="regional.html">Regional</a><span class="rail__dek">Who wins where, and why</span></li><li class="rail__item"><a href="analysis.html">Event study</a><span class="rail__dek">Did ChatGPT bend the curve?</span></li><li class="rail__item" aria-current="page"><a href="outlook.html">Outlook</a><span class="rail__dek">Forecast, momentum, weekly brief</span></li></ul></nav>
-<header class="head">
-  <p class="kicker">Outlook</p>
-  <h1>Twelve quarters ahead, with the assumptions on the page</h1>
-  <p class="standfirst">A forecast is worth exactly what its assumptions are worth, so they are printed beside the lines they produce and scored against a naive baseline on quarters we already know the answer to.</p>
-  <p class="byline">Forecast, backtest and momentum index, rebuilt weekly &middot; rebuilt 2026-12-23 07:47 UTC &middot;
-     <a href="https://github.com/JarvisLee511/multi-cloud-ai-infrastructure-analysis">method</a></p>
+<title>Cloud Outlook: a twelve-quarter forecast with its assumptions</title>
+<meta name="description" content="A twelve-quarter revenue forecast you can refit, backtested and scored against what happened, an AI momentum index you can re-weight, and a market brief regenerated on every run.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%230a0e15%22/><rect x=%226%22 y=%229%22 width=%2220%22 height=%223%22 fill=%22%23e9ebef%22/><rect x=%226%22 y=%2215%22 width=%2214%22 height=%223%22 fill=%22%23e9ebef%22/><rect x=%226%22 y=%2221%22 width=%229%22 height=%223%22 fill=%22%23e9ebef%22/></svg>">
+<script>try{if(localStorage.getItem("mcai-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=de43d2c2f8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar__top">
+    <a class="wordmark" href="index.html">Multi-Cloud AI Infrastructure</a>
+    <p class="status"><span class="status__dot" data-state="good" aria-hidden="true"></span><span class="status__label">Live</span><span class="status__text">week of 2026-12-21 · AWS, Azure, Google current · 5,755 GPU prices</span></p>
+    <button type="button" class="btn" data-theme-toggle aria-pressed="false">Light</button>
+  </div>
+  <nav class="tabs" aria-label="Pages"><a class="tab" href="index.html" data-key="1"><kbd aria-hidden="true">1</kbd>GPU prices</a><a class="tab" href="trends.html" data-key="2"><kbd aria-hidden="true">2</kbd>Trends</a><a class="tab" href="cloud.html" data-key="3"><kbd aria-hidden="true">3</kbd>Cloud costs</a><a class="tab" href="market.html" data-key="4"><kbd aria-hidden="true">4</kbd>Market</a><a class="tab" href="regional.html" data-key="5"><kbd aria-hidden="true">5</kbd>Regional</a><a class="tab" href="analysis.html" data-key="6"><kbd aria-hidden="true">6</kbd>Event study</a><a class="tab" href="outlook.html" data-key="7" aria-current="page"><kbd aria-hidden="true">7</kbd>Outlook</a></nav>
+  <div class="ticker" role="region" aria-label="Cheapest on-demand price per GPU-hour by machine class, host included" tabindex="0"><div class="ticker__track"><ul class="ticker__list"><li class="ticker__item"><span>8x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>1x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>8x H200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$7.91</b><span>us-east-1</span></li><li class="ticker__item"><span>8x B200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$14.24</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 80GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.43</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 40GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$2.74</b><span>us-east-1</span></li><li class="ticker__item"><span>1x RTX PRO 6000</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.36</b><span>us-east-1</span></li><li class="ticker__item"><span>1x L4</span><span class="pdot pdot--GCP" aria-hidden="true"></span><span>Google</span><b>$0.70</b><span>us-east4</span></li><li class="ticker__item"><span>1x T4</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$0.53</b><span>us-east-1</span></li></ul><ul class="ticker__list" aria-hidden="true"><li class="ticker__item"><span>8x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>1x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>8x H200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$7.91</b><span>us-east-1</span></li><li class="ticker__item"><span>8x B200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$14.24</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 80GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.43</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 40GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$2.74</b><span>us-east-1</span></li><li class="ticker__item"><span>1x RTX PRO 6000</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.36</b><span>us-east-1</span></li><li class="ticker__item"><span>1x L4</span><span class="pdot pdot--GCP" aria-hidden="true"></span><span>Google</span><b>$0.70</b><span>us-east4</span></li><li class="ticker__item"><span>1x T4</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$0.53</b><span>us-east-1</span></li></ul></div></div>
 </header>
-<h2>Market Pulse <span class="small">(auto-generated 2026-12-23 07:47 UTC)</span></h2>
-<div class="pulse">
-<ul>
-<li>Cheapest 8x H100 node per GPU-hour right now, host VM included:
-<b style='color:#C27400'>AWS $6.88</b> · <b style='color:#0078D4'>Azure $12.29</b> · <b style='color:#2E9749'>GCP $10.98</b>.</li>
-<li>Week-over-week, same SKU in the same region: Azure on-demand +0.0% (0 of 1184 prices changed); Azure spot +0.0% (0 of 1021 prices changed); AWS spot +0.6% (809 of 1075 prices changed); AWS on-demand +0.0% (0 of 1386 prices changed); GCP on-demand +0.0% (0 of 307 prices changed); GCP spot +5.9% (260 of 351 prices changed).</li>
-<li>New in the week of 2026-12-21: AWS H100 @ af-south-1; AWS H100 @ eu-central-2; AWS H100 @ eu-south-1; AWS H100 @ eu-west-3.</li>
-
-<li>2026Q3 cloud revenue: AWS $46.0B (+39% YoY) · Azure $33.2B (+48% YoY) · Google Cloud $30.7B (+103% YoY); Google Cloud is growing 2.6× as fast as AWS.</li>
-<li>Combined parent capex hit <b>$168B</b> in 2026Q3 —
-the AI buildout is still accelerating, not peaking.</li>
-<li>If the last-8-quarter trends simply continued, Google Cloud's run-rate would cross AWS's around <b>2028Q1</b> — treat as an illustration of the growth gap, not a prediction.</li>
-</ul></div>
-
-<h2>If you are buying GPU compute today</h2>
-<div class="why"><ul>
-<li><b>Bursty training, price-sensitive:</b> AWS has the lowest list price for an
-8x H100 node, $6.88 per GPU-hour with the host VM included (like for like:
-Azure $12.29, GCP $10.98). Combine with
-Azure's spot tier, which carries the deepest median discount on frontier GPUs
-(82% off on-demand) if your jobs checkpoint well.</li>
-<li><b>Latency / data-residency constrained:</b> Azure sells GPU compute in the most full
-regions (55, edge zones not counted): the widest footprint for
-compliance-bound workloads (see the <a href="regional.html">regional deep-dive</a> for the
-China exception).</li>
-<li><b>Negotiating leverage:</b> regional price dispersion is real — the same GPU lists at
-materially different prices across regions (tracker, dispersion chart). If your workload is
-region-flexible, quote the cheapest region's floor in negotiations; list prices are ceilings,
-not floors, at committed volume.</li>
-</ul></div>
-<p class="small">Generated from the latest weekly snapshot — every number above recomputes
-automatically as prices move.</p>
-
-<h2>Revenue outlook</h2>
-<div class="chart"><div style="height:520px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="3a4bb961-e4ad-454f-a566-936720ddb692" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("3a4bb961-e4ad-454f-a566-936720ddb692")) {                    Plotly.newPlot(                        "3a4bb961-e4ad-454f-a566-936720ddb692",                        [{"hovertemplate":"%{x|%Y Q%q}: $%{y:,.0f}M\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#C27400","width":2.5},"mode":"lines","name":"AWS","x":["2022-10-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-10-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-10-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-10-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-07-01T00:00:00.000000"],"y":{"dtype":"i4","bdata":"glMAAGpTAAB8VgAAE1oAAIxeAADNYQAAqWYAADxrAABycAAAU3IAAJl4AADugAAA+4oAANOSAAD4pAAAoLMAAA=="},"type":"scatter"},{"hovertemplate":"%{x|%Y Q%q}: $%{y:,.0f}M (forecast)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#C27400","dash":"dash","width":2},"mode":"lines","showlegend":false,"x":["2026-10-01T00:00:00.000000","2027-01-01T00:00:00.000000","2027-04-01T00:00:00.000000","2027-07-01T00:00:00.000000","2027-10-01T00:00:00.000000","2028-01-01T00:00:00.000000","2028-04-01T00:00:00.000000","2028-07-01T00:00:00.000000","2028-10-01T00:00:00.000000","2029-01-01T00:00:00.000000","2029-04-01T00:00:00.000000","2029-07-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"oIdGmLlC50AqQg4OuuroQF612FfrsOpADDD6yHOX7EDAVUXkoKDuQFwNKhN1Z\u002fBAynhWAXqS8UDOobGLydLyQDAnis3nKfRAZhy0hHSZ9UCceEUJLSP3QOrEMGnuyPhA"},"type":"scatter"},{"fill":"toself","fillcolor":"rgba(194,116,0,0.13)","hoverinfo":"skip","line":{"width":0},"showlegend":false,"x":["2026-10-01T00:00:00","2027-01-01T00:00:00","2027-04-01T00:00:00","2027-07-01T00:00:00","2027-10-01T00:00:00","2028-01-01T00:00:00","2028-04-01T00:00:00","2028-07-01T00:00:00","2028-10-01T00:00:00","2029-01-01T00:00:00","2029-04-01T00:00:00","2029-07-01T00:00:00","2029-07-01T00:00:00","2029-04-01T00:00:00","2029-01-01T00:00:00","2028-10-01T00:00:00","2028-07-01T00:00:00","2028-04-01T00:00:00","2028-01-01T00:00:00","2027-10-01T00:00:00","2027-07-01T00:00:00","2027-04-01T00:00:00","2027-01-01T00:00:00","2026-10-01T00:00:00"],"y":[50630.98343759244,54236.12524406483,58097.96851202067,62234.79147956142,66666.17387324157,71413.08957959406,76498.0059152621,81944.98996558804,87779.82249496285,94030.11996807794,100725.46525961036,107897.5476709938,95517.3441657867,89168.18907504813,83241.07011521653,77707.93402672528,72542.59228459922,67720.59714725836,63219.12594450919,59016.87305705509,55093.94907626157,51431.786666895285,48013.05268728298,44821.56615095031],"type":"scatter"},{"hovertemplate":"%{x|%Y Q%q}: $%{y:,.0f}M\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#0078D4","width":2.5},"mode":"lines","name":"Azure (Azure revenue, as disclosed)","x":["2024-07-01T00:00:00.000000","2024-10-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-10-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-07-01T00:00:00.000000"],"y":{"dtype":"i4","bdata":"lT4AALlDAABsSAAA6FAAAHBXAABBXgAAmGUAAOlyAACNgQAA"},"type":"scatter"},{"hovertemplate":"%{x|%Y Q%q}: $%{y:,.0f}M (forecast)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#0078D4","dash":"dash","width":2},"mode":"lines","showlegend":false,"x":["2026-10-01T00:00:00.000000","2027-01-01T00:00:00.000000","2027-04-01T00:00:00.000000","2027-07-01T00:00:00.000000","2027-10-01T00:00:00.000000","2028-01-01T00:00:00.000000","2028-04-01T00:00:00.000000","2028-07-01T00:00:00.000000","2028-10-01T00:00:00.000000","2029-01-01T00:00:00.000000","2029-04-01T00:00:00.000000","2029-07-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"7keiiqc04UAuD+n3JtbiQOJOSAY5n+RAwJuW8p2T5kBWU\u002fD9cLfoQJtMPw4xD+tA\u002f8AYIMqf7UBWguTOTzfwQEwNo9jLwPFA+qVo1JNv80ApgCjEMEf1QLfp8XGBS\u002fdA"},"type":"scatter"},{"fill":"toself","fillcolor":"rgba(0,120,212,0.13)","hoverinfo":"skip","line":{"width":0},"showlegend":false,"x":["2026-10-01T00:00:00","2027-01-01T00:00:00","2027-04-01T00:00:00","2027-07-01T00:00:00","2027-10-01T00:00:00","2028-01-01T00:00:00","2028-04-01T00:00:00","2028-07-01T00:00:00","2028-10-01T00:00:00","2029-01-01T00:00:00","2029-04-01T00:00:00","2029-07-01T00:00:00","2029-07-01T00:00:00","2029-04-01T00:00:00","2029-01-01T00:00:00","2028-10-01T00:00:00","2028-07-01T00:00:00","2028-04-01T00:00:00","2028-01-01T00:00:00","2027-10-01T00:00:00","2027-07-01T00:00:00","2027-04-01T00:00:00","2027-01-01T00:00:00","2026-10-01T00:00:00"],"y":[36715.34369169293,40195.42911821784,44005.37648686727,48176.4519556594,52742.885263772434,57742.15063632737,63215.274314893366,69207.17123745455,75767.01363078553,82948.63454006954,90810.96960731148,99418.54072397547,91574.7729285577,83646.30843154433,76404.2835212221,69789.26685292706,63746.97259632323,58227.81494123064,53186.50117395136,48581.65998469704,44375.50195583544,40533.50944477052,37024.153316495656,33818.63420119498],"type":"scatter"},{"hovertemplate":"%{x|%Y Q%q}: $%{y:,.0f}M\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2E9749","width":2.5},"mode":"lines","name":"Google Cloud","x":["2022-10-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-10-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-10-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-10-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-07-01T00:00:00.000000"],"y":{"dtype":"i2","bdata":"kxweHV8f2yDoI2YlayhZLLMu5C84NTU7AEU8TsBg9Xc="},"type":"scatter"},{"hovertemplate":"%{x|%Y Q%q}: $%{y:,.0f}M (forecast)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2E9749","dash":"dash","width":2},"mode":"lines","showlegend":false,"x":["2026-10-01T00:00:00.000000","2027-01-01T00:00:00.000000","2027-04-01T00:00:00.000000","2027-07-01T00:00:00.000000","2027-10-01T00:00:00.000000","2028-01-01T00:00:00.000000","2028-04-01T00:00:00.000000","2028-07-01T00:00:00.000000","2028-10-01T00:00:00.000000","2029-01-01T00:00:00.000000","2029-04-01T00:00:00.000000","2029-07-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"v+MtwMA430DyUohG1+LhQMuHC9AyfuRATEV0etJ650DogoZr4+bqQLVyDbqj0u5Admu8wleo8UC1G\u002fSkLDv0QHf274kHLvdAdR7\u002fOeeO+kC2bISs1G3+QL1TuJGXbgFB"},"type":"scatter"},{"fill":"toself","fillcolor":"rgba(46,151,73,0.13)","hoverinfo":"skip","line":{"width":0},"showlegend":false,"x":["2026-10-01T00:00:00","2027-01-01T00:00:00","2027-04-01T00:00:00","2027-07-01T00:00:00","2027-10-01T00:00:00","2028-01-01T00:00:00","2028-04-01T00:00:00","2028-07-01T00:00:00","2028-10-01T00:00:00","2029-01-01T00:00:00","2029-04-01T00:00:00","2029-07-01T00:00:00","2029-07-01T00:00:00","2029-04-01T00:00:00","2029-01-01T00:00:00","2028-10-01T00:00:00","2028-07-01T00:00:00","2028-04-01T00:00:00","2028-01-01T00:00:00","2027-10-01T00:00:00","2027-07-01T00:00:00","2027-04-01T00:00:00","2027-01-01T00:00:00","2026-10-01T00:00:00"],"y":[36902.13768843204,42280.55577634607,48442.868319715155,55503.32648073037,63592.83331645336,72861.37076159257,83480.78033951533,95647.9491567295,109588.46025014797,125560.77496569385,143861.0249108261,164828.50232525243,123720.60136512454,107982.37115477177,94246.167182742,82257.31601972553,71793.5406927402,62660.839601964675,54689.889671651064,47732.907048433255,41660.907143416815,36361.31321839044,31735.869178614863,27698.817874728556],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"legend":{"orientation":"h","y":1.1},"title":{"text":"Revenue forecast \u2014 log-linear trend on the last 8 quarters, 12-quarter horizon (shaded = 95% interval)"},"yaxis":{"title":{"text":"revenue $M \u002f quarter"}},"height":520,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div></div>
-<div class="note"><b>Assumptions, stated plainly.</b> Log-linear extrapolation of the last
-8 quarters: constant growth, no saturation, no competitive or macro response — useful for sizing
-the growth gap, not for betting. Azure is Microsoft's directly disclosed Azure revenue (from
-fiscal 2027, restated back to 2024Q3), so it is Azure alone rather than the Intelligent Cloud
-segment it replaced; all three are therefore closer to like for like than before, though Google
-Cloud still includes Workspace.
-On these trends Google Cloud's quarterly revenue would cross AWS's around <b>2028Q1</b>.</div>
-<h3>How good is this forecaster? (rolling-origin backtest)</h3>
-<p>Before trusting any extrapolation, test it on quarters we already know the answer to:
-re-fit the model at six past origins and score out-of-sample errors against a naive
-last-value baseline.</p>
-<div class='table-wrap'><table class='tbl'><tr><th>Provider</th><th>Horizon</th><th>Log-linear MAPE</th><th>Naive (last value) MAPE</th></tr><tr><td>AWS</td><td>1 quarter ahead</td><td><b>4.3%</b></td><td>7.2%</td></tr><tr><td>AWS</td><td>4 quarters ahead</td><td><b>8.1%</b></td><td>21.3%</td></tr><tr><td>Google Cloud</td><td>1 quarter ahead</td><td><b>10.3%</b></td><td>14.1%</td></tr><tr><td>Google Cloud</td><td>4 quarters ahead</td><td><b>17.8%</b></td><td>36.0%</td></tr></table></div>
-<p class="small">MAPE = mean absolute percentage error across 6 rolling origins.
-The model needs to beat naive convincingly at 4 quarters out to justify the fan chart above;
-1-quarter-ahead is nearly unbeatable by anything (revenue is highly persistent).</p>
+<main id="main" class="shell">
+<header class="pagehead">
+  <h1>Twelve quarters ahead, with the assumptions on the page</h1>
+  <p class="lede">A forecast is worth what its assumptions are worth, so they sit beside the lines they produce, and the model is scored against a naive baseline on quarters whose answer is known.</p>
+  <p class="meta">Forecast, backtest and momentum index · rebuilt on every run</p>
+</header>
+<section class="bento" aria-label="Headline figures"><div class="stats span-12"><div class="stat"><p class="stat__label"><span class="pdot pdot--AWS" aria-hidden="true"></span>AWS revenue, 2026Q3</p><p class="stat__value">$46.0B</p><p class="stat__sub">+39% on a year before</p></div><div class="stat"><p class="stat__label"><span class="pdot pdot--Azure" aria-hidden="true"></span>Azure revenue, 2026Q3</p><p class="stat__value">$33.2B</p><p class="stat__sub">+48% on a year before</p></div><div class="stat"><p class="stat__label"><span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud revenue, 2026Q3</p><p class="stat__value">$30.7B</p><p class="stat__sub">+103% on a year before</p></div></div>
+  <article class="panel span-7 " id="p21" data-view="chart" aria-labelledby="p21-h"><header class="panel__head"><h2 class="panel__title" id="p21-h">Market pulse</h2><p class="panel__sub">Rewritten from the data on every run.</p></header><div class="panel__body"><ul class="brief"><li><span class="brief__key">8x H100</span><span>Cheapest node per GPU-hour, host included: <span class="pdot pdot--AWS" aria-hidden="true"></span>AWS <b>$6.88</b> · <span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud <b>$10.98</b> · <span class="pdot pdot--Azure" aria-hidden="true"></span>Azure <b>$12.29</b>.</span></li><li><span class="brief__key">Index</span><span>Same SKU, same region, on the week before: <span class="pdot pdot--AWS" aria-hidden="true"></span>AWS on-demand <b>+0.0%</b> (0 of 1,386 prices changed); <span class="pdot pdot--Azure" aria-hidden="true"></span>Azure on-demand <b>+0.0%</b> (0 of 1,184 prices changed); <span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud on-demand <b>+0.0%</b> (0 of 307 prices changed); <span class="pdot pdot--AWS" aria-hidden="true"></span>AWS spot <b>+0.6%</b> (809 of 1,075 prices changed); <span class="pdot pdot--Azure" aria-hidden="true"></span>Azure spot <b>+0.0%</b> (0 of 1,021 prices changed); <span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud spot <b>+5.9%</b> (260 of 351 prices changed). <a href="trends.html">Chained index</a>.</span></li><li><span class="brief__key">Launches</span><span>Week of 2026-12-21: AWS H100 @ af-south-1; AWS H100 @ eu-central-2; AWS H100 @ eu-south-1; AWS H100 @ eu-west-3. <a href="trends.html">Timeline</a>.</span></li><li><span class="brief__key">Revenue</span><span>2026Q3: <span class="pdot pdot--AWS" aria-hidden="true"></span>AWS <b>$46.0B</b> (+39% YoY) · <span class="pdot pdot--Azure" aria-hidden="true"></span>Azure <b>$33.2B</b> (+48% YoY) · <span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud <b>$30.7B</b> (+103% YoY); Google Cloud is growing 2.6 times as fast as AWS.</span></li><li><span class="brief__key">Capex</span><span>Amazon, Microsoft and Alphabet together spent <b>$168B</b> in 2026Q3. <a href="analysis.html">Capex chart</a>.</span></li><li><span class="brief__key">Trend</span><span>If the last eight quarters' trends simply continued, Google Cloud's quarterly revenue would pass AWS's around <b>2028Q1</b>: an illustration of the growth gap, not a prediction.</span></li></ul></div></article>
+  <article class="panel span-5 " id="p22" data-view="chart" aria-labelledby="p22-h"><header class="panel__head"><h2 class="panel__title" id="p22-h">If you are buying GPU compute today</h2><p class="panel__sub">Every number from the latest weekly snapshot.</p></header><div class="panel__body"><ul class="brief">
+<li><span class="brief__key">Training</span><span><b>Bursty and price-sensitive:</b>
+<span class="pdot pdot--AWS" aria-hidden="true"></span>AWS lists the cheapest 8x H100 node, $6.88 per GPU-hour
+with the host included (Azure $12.29, Google Cloud $10.98). <span class="pdot pdot--Azure" aria-hidden="true"></span>Azure's spot tier has the deepest
+median discount on frontier GPUs, 82% off on-demand, for jobs that checkpoint
+well.</span></li>
+<li><span class="brief__key">Residency</span><span><b>Latency or data-residency bound:</b>
+<span class="pdot pdot--Azure" aria-hidden="true"></span>Azure sells GPUs in the most full regions (55, edge zones
+not counted). China is the exception; see the <a href="regional.html">regional page</a>.</span></li>
+<li><span class="brief__key">Leverage</span><span><b>Negotiating:</b> the same machine lists at
+very different prices across regions (see the <a href="index.html">premium strip</a>). If the
+workload can move, quote the cheapest region's floor; list prices are ceilings at committed
+volume.</span></li>
+</ul></div></article>
+</section>
+<section class="doc" aria-labelledby="fc-h">
+<h2 id="fc-h">Revenue outlook</h2>
+<p>A log-linear trend fitted on each provider's last quarters, projected twelve quarters ahead
+with a 95% band. Pick the fit window: the trend, the band and the crossover quarter are
+refitted in your browser.</p>
+</section>
+<div class="filters filters--plain" role="group" aria-label="Forecast settings"><div class="field"><span class="field__label" id="fc-w-l">Quarters in the fit</span><div class="seg" id="fc-window" role="group" aria-labelledby="fc-w-l"><button type="button" data-value="4" aria-pressed="false">4</button><button type="button" data-value="6" aria-pressed="false">6</button><button type="button" data-value="8" aria-pressed="true">8</button><button type="button" data-value="12" aria-pressed="false">12</button></div></div></div>
+<section class="bento" aria-label="Revenue forecast">
+  <div class="stats span-12" id="fc-stats" aria-live="polite"></div>
+  <article class="panel span-12 " id="p-forecast" data-view="chart" aria-labelledby="p-forecast-h"><header class="panel__head"><h2 class="panel__title" id="p-forecast-h">Quarterly revenue and forecast</h2><p class="panel__sub"><span id="fc-sub"></span></p><div class="panel__tools"><button type="button" class="btn" data-toggle-view aria-pressed="false">Table</button></div></header><div class="panel__body"><div class="chart chart--lg" id="c-forecast" role="img" aria-label="Quarterly revenue with a twelve-quarter forecast and 95% band per provider"></div></div><p class="panel__foot">Solid: reported. Dashed: the fitted trend. Shaded: its 95% band.</p></article>
+</section>
+<script type="application/json" id="forecast-data">{"horizon":12,"window":8,"windows":[4,6,8,12],"history":16,"names":{"AWS":"AWS","Azure":"Azure","GCP":"Google Cloud"},"series":{"AWS":[["2016Q1",0,2566.0],["2016Q2",1,2886.0],["2016Q3",2,3231.0],["2016Q4",3,3536.0],["2017Q1",4,3661.0],["2017Q2",5,4100.0],["2017Q3",6,4584.0],["2017Q4",7,5113.0],["2018Q1",8,5442.0],["2018Q2",9,6105.0],["2018Q3",10,6679.0],["2018Q4",11,7430.0],["2019Q1",12,7696.0],["2019Q2",13,8381.0],["2019Q3",14,8995.0],["2019Q4",15,9954.0],["2020Q1",16,10219.0],["2020Q2",17,10808.0],["2020Q3",18,11601.0],["2020Q4",19,12742.0],["2021Q1",20,13503.0],["2021Q2",21,14809.0],["2021Q3",22,16110.0],["2021Q4",23,17780.0],["2022Q1",24,18441.0],["2022Q2",25,19739.0],["2022Q3",26,20538.0],["2022Q4",27,21378.0],["2023Q1",28,21354.0],["2023Q2",29,22140.0],["2023Q3",30,23059.0],["2023Q4",31,24204.0],["2024Q1",32,25037.0],["2024Q2",33,26281.0],["2024Q3",34,27452.0],["2024Q4",35,28786.0],["2025Q1",36,29267.0],["2025Q2",37,30873.0],["2025Q3",38,33006.0],["2025Q4",39,35579.0],["2026Q1",40,37587.0],["2026Q2",41,42232.0],["2026Q3",42,45984.0]],"Azure":[["2024Q3",34,16021.0],["2024Q4",35,17337.0],["2025Q1",36,18540.0],["2025Q2",37,20712.0],["2025Q3",38,22384.0],["2025Q4",39,24129.0],["2026Q1",40,26008.0],["2026Q2",41,29417.0],["2026Q3",42,33165.0]],"GCP":[["2018Q4",11,1709.0],["2019Q1",12,1825.0],["2019Q2",13,2100.0],["2019Q3",14,2379.0],["2019Q4",15,2614.0],["2020Q1",16,2777.0],["2020Q2",17,3007.0],["2020Q3",18,3444.0],["2020Q4",19,3831.0],["2021Q1",20,4047.0],["2021Q2",21,4628.0],["2021Q3",22,4990.0],["2021Q4",23,5541.0],["2022Q1",24,5821.0],["2022Q2",25,6276.0],["2022Q3",26,6868.0],["2022Q4",27,7315.0],["2023Q1",28,7454.0],["2023Q2",29,8031.0],["2023Q3",30,8411.0],["2023Q4",31,9192.0],["2024Q1",32,9574.0],["2024Q2",33,10347.0],["2024Q3",34,11353.0],["2024Q4",35,11955.0],["2025Q1",36,12260.0],["2025Q2",37,13624.0],["2025Q3",38,15157.0],["2025Q4",39,17664.0],["2026Q1",40,20028.0],["2026Q2",41,24768.0],["2026Q3",42,30709.0]]}}</script>
+<section class="doc" aria-labelledby="bt-h">
+<p class="callout"><b>Assumptions, stated plainly.</b> Constant growth, no saturation, no
+competitive or macro response: useful for sizing the growth gap, not for betting. Azure is
+Microsoft's directly disclosed Azure revenue (from fiscal 2027, restated to 2024Q3), so all three
+are closer to like for like than the old segment allowed, though Google Cloud still includes
+Workspace.</p>
+<h3 id="bt-h">How good is this forecaster? A rolling-origin backtest</h3>
+<p>Before trusting an extrapolation, test it on quarters whose answer is known: refit the model
+at six past origins and score its out-of-sample errors against a naive last-value forecast.</p>
+<div class="tablewrap tablewrap--free"><table class="dt"><caption class="sr-only">Rolling-origin backtest errors</caption><thead><tr><th scope="col">Provider</th><th scope="col">Horizon</th><th scope="col" class=num>Log-linear MAPE</th><th scope="col" class=num>Naive MAPE</th><th scope="col">Better</th></tr></thead><tbody><tr><td><span class="th-prov"><span class="pdot pdot--AWS" aria-hidden="true"></span>AWS</span></td><td>1 quarter ahead</td><td class=num>4.3%</td><td class=num>7.2%</td><td>trend model</td></tr><tr><td><span class="th-prov"><span class="pdot pdot--AWS" aria-hidden="true"></span>AWS</span></td><td>4 quarters ahead</td><td class=num>8.1%</td><td class=num>21.3%</td><td>trend model</td></tr><tr><td><span class="th-prov"><span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud</span></td><td>1 quarter ahead</td><td class=num>10.3%</td><td class=num>14.1%</td><td>trend model</td></tr><tr><td><span class="th-prov"><span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud</span></td><td>4 quarters ahead</td><td class=num>17.8%</td><td class=num>36.0%</td><td>trend model</td></tr></tbody></table></div>
+<p class="small">MAPE is the mean absolute percentage error over six rolling origins. The model has
+to beat naive clearly at four quarters out to justify the fan above; one quarter ahead, revenue is
+so persistent that almost nothing beats naive.</p>
 
 <h3>How the 2026Q1 forecast did</h3>
 <p>The forecast this page showed until new quarters arrived, frozen before they were added
 (<code>forecast_vintage_2026Q1.csv</code>) and scored against what was reported.</p>
-<div class='table-wrap'><table class='tbl'><tr><th>Provider</th><th>Quarter</th><th>Forecast (95% band)</th>
-<th>Actual</th><th>Forecast error</th><th>Naive error</th><th>In band?</th></tr><tr><td>AWS</td><td>2026Q2 <span class='small'>(1q ahead)</span></td><td>$38,815M <span class='small'>($37,290–40,403M)</span></td><td><b>$42,232M</b></td><td>-8.1%</td><td>-11.0%</td><td>no</td></tr><tr><td>AWS</td><td>2026Q3 <span class='small'>(2q ahead)</span></td><td>$40,837M <span class='small'>($39,233–42,507M)</span></td><td><b>$45,984M</b></td><td>-11.2%</td><td>-18.3%</td><td>no</td></tr><tr><td>Azure (Intelligent Cloud)</td><td>2026Q2 <span class='small'>(1q ahead)</span></td><td>$37,232M <span class='small'>($36,073–38,427M)</span></td><td><b>$39,306M</b></td><td>-5.3%</td><td>-11.8%</td><td>no</td></tr><tr><td>Google Cloud</td><td>2026Q2 <span class='small'>(1q ahead)</span></td><td>$20,675M <span class='small'>($18,709–22,848M)</span></td><td><b>$24,768M</b></td><td>-16.5%</td><td>-19.1%</td><td>no</td></tr><tr><td>Google Cloud</td><td>2026Q3 <span class='small'>(2q ahead)</span></td><td>$22,647M <span class='small'>($20,493–25,026M)</span></td><td><b>$30,709M</b></td><td>-26.3%</td><td>-34.8%</td><td>no</td></tr></table></div>
-<div class="note">The trend model beat the naive last-value forecast in <b>5 of 5</b>
-checks, but the actual landed inside its 95% band in <b>0 of 5</b>, and 5 of 5
-came in above the forecast: cloud growth accelerated past its own eight-quarter trend. The band
-is built from scatter around a fixed trend, so it has no room for the trend itself bending, which
-is exactly what happened. Azure is scored on fewer quarters: the forecast was fitted on the Intelligent Cloud segment, which Microsoft stopped reporting after 2026Q2.</div>
-<h2>AI Momentum Index</h2>
-<p>A documented composite built only from this project's own datasets — weekly GPU pricing
-snapshots, SEC-filed capex, and segment revenue. Each component is normalized to the best
-performer (=100) and weighted as shown; for frontier price, cheaper scores higher.
-Frontier set: B200, B300, GB200, H100, H200, MI300X.</p>
-<div class='table-wrap'><table class='tbl'><tr><th>Component (weight)</th><th style='color:#C27400'>AWS</th><th style='color:#0078D4'>Azure</th><th style='color:#2E9749'>GCP</th></tr><tr><td>GPU breadth (models) (20%)</td><td>22.0 <span class='small'>(score 100)</span></td><td>13.0 <span class='small'>(score 59)</span></td><td>10.0 <span class='small'>(score 45)</span></td></tr><tr><td>Frontier reach (regions) (25%)</td><td>23.0 <span class='small'>(score 51)</span></td><td>45.0 <span class='small'>(score 100)</span></td><td>41.0 <span class='small'>(score 91)</span></td></tr><tr><td>Frontier price ($/GPU-hr, median) (15%)</td><td>8.8 <span class='small'>(score 100)</span></td><td>16.0 <span class='small'>(score 55)</span></td><td>13.2 <span class='small'>(score 67)</span></td></tr><tr><td>Capex acceleration (YoY %) (20%)</td><td>79.1 <span class='small'>(score 75)</span></td><td>96.9 <span class='small'>(score 92)</span></td><td>105.2 <span class='small'>(score 100)</span></td></tr><tr><td>Cloud revenue growth (YoY %) (20%)</td><td>39.3 <span class='small'>(score 38)</span></td><td>48.0 <span class='small'>(score 47)</span></td><td>102.6 <span class='small'>(score 100)</span></td></tr><tr><td><b>AI Momentum Index (0–100)</b></td><td><b>70.5</b></td><td><b>72.8</b></td><td><b>81.8</b></td></tr></table></div>
-<div class="note">Index-design caveats: components correlate (capex buys frontier regions),
-frontier price is the median 8x H100 node price per GPU-hour across each provider's full
-regions (host VM included, so like for like), frontier reach counts full regions only, and
-breadth counts accelerator models, not installed capacity. Weights are judgment calls — the
-table shows raw values so you can re-weight.</div>
-<footer>
-  Multi-Cloud AI Infrastructure Market Analysis, by Che-Wei (Jarvis) Lee &middot;
-  <a href="https://github.com/JarvisLee511/multi-cloud-ai-infrastructure-analysis">source</a>. Prices and financials are collected by an automated pipeline;
-  every figure on this page is computed from the committed dataset at build time, and the
-  caveats live in the captions rather than the footnotes.
-</footer>
-</div></body></html>
+<div class="tablewrap tablewrap--free"><table class="dt"><caption class="sr-only">Forecast vintage 2026Q1 scored against actuals</caption><thead><tr><th scope="col">Provider</th><th scope="col">Quarter</th><th scope="col" class=num>Forecast (95% band)</th><th scope="col" class=num>Actual</th><th scope="col" class=num>Forecast error</th><th scope="col" class=num>Naive error</th><th scope="col">In band</th></tr></thead><tbody><tr><td><span class="th-prov"><span class="pdot pdot--AWS" aria-hidden="true"></span>AWS</span></td><td>2026Q2 <span class='sub'>1 quarter ahead</span></td><td class=num>$38.8B <span class='sub'>$37.3B to $40.4B</span></td><td class=num><b>$42.2B</b></td><td class=num>-8.1%</td><td class=num>-11.0%</td><td>no</td></tr><tr><td><span class="th-prov"><span class="pdot pdot--AWS" aria-hidden="true"></span>AWS</span></td><td>2026Q3 <span class='sub'>2 quarters ahead</span></td><td class=num>$40.8B <span class='sub'>$39.2B to $42.5B</span></td><td class=num><b>$46.0B</b></td><td class=num>-11.2%</td><td class=num>-18.3%</td><td>no</td></tr><tr><td><span class="th-prov"><span class="pdot pdot--Azure" aria-hidden="true"></span>Azure (Intelligent Cloud)</span></td><td>2026Q2 <span class='sub'>1 quarter ahead</span></td><td class=num>$37.2B <span class='sub'>$36.1B to $38.4B</span></td><td class=num><b>$39.3B</b></td><td class=num>-5.3%</td><td class=num>-11.8%</td><td>no</td></tr><tr><td><span class="th-prov"><span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud</span></td><td>2026Q2 <span class='sub'>1 quarter ahead</span></td><td class=num>$20.7B <span class='sub'>$18.7B to $22.8B</span></td><td class=num><b>$24.8B</b></td><td class=num>-16.5%</td><td class=num>-19.1%</td><td>no</td></tr><tr><td><span class="th-prov"><span class="pdot pdot--GCP" aria-hidden="true"></span>Google Cloud</span></td><td>2026Q3 <span class='sub'>2 quarters ahead</span></td><td class=num>$22.6B <span class='sub'>$20.5B to $25.0B</span></td><td class=num><b>$30.7B</b></td><td class=num>-26.3%</td><td class=num>-34.8%</td><td>no</td></tr></tbody></table></div>
+<p class="callout">The trend model beat the naive last-value forecast in <b>5 of 5</b>
+checks, but the actual landed inside its 95% band in <b>0 of 5</b>, and 5 of
+5 came in above the forecast: cloud growth accelerated past its own eight-quarter trend. The band
+comes from scatter around a fixed trend, so it has no room for the trend itself bending, which is
+what happened. Azure is scored on fewer quarters: that forecast was fitted on the Intelligent Cloud segment, which Microsoft stopped reporting after 2026Q2.</p>
+<h2 id="mi-h">AI momentum index</h2>
+<p>A composite built only from this project's own datasets: the weekly GPU price snapshots,
+SEC-filed capex and segment revenue. Each component is scored against the best performer (100);
+for frontier price, cheaper scores higher. Frontier set: B200, B300, GB200, H100, H200, MI300X. The
+weights are judgment calls, so they are yours to move.</p>
+</section>
+<section class="bento" aria-label="AI momentum index">
+  <article class="panel span-4 " id="p23" data-view="chart" aria-labelledby="p23-h"><header class="panel__head"><h2 class="panel__title" id="p23-h">Weights</h2><p class="panel__sub">Each weight is divided by their sum.</p></header><div class="panel__body"><div class="sliders sliders--stack"><div class="slider"><label for="mi-c0">GPU breadth</label><input type="range" id="mi-c0" data-key="c0" min="0" max="50" step="5" value="20"><output for="mi-c0" id="mi-c0-out">20</output></div><div class="slider"><label for="mi-c1">Frontier reach</label><input type="range" id="mi-c1" data-key="c1" min="0" max="50" step="5" value="25"><output for="mi-c1" id="mi-c1-out">25</output></div><div class="slider"><label for="mi-c2">Frontier price</label><input type="range" id="mi-c2" data-key="c2" min="0" max="50" step="5" value="15"><output for="mi-c2" id="mi-c2-out">15</output></div><div class="slider"><label for="mi-c3">Capex acceleration</label><input type="range" id="mi-c3" data-key="c3" min="0" max="50" step="5" value="20"><output for="mi-c3" id="mi-c3-out">20</output></div><div class="slider"><label for="mi-c4">Cloud revenue growth</label><input type="range" id="mi-c4" data-key="c4" min="0" max="50" step="5" value="20"><output for="mi-c4" id="mi-c4-out">20</output></div></div><p class="field__row"><button type="button" class="btn" id="mi-reset">Reset weights</button><span class="field__hint" id="mi-total"></span></p></div></article>
+  <article class="panel span-8 panel--fill" id="p-momentum" data-view="chart" aria-labelledby="p-momentum-h"><header class="panel__head"><h2 class="panel__title" id="p-momentum-h">Index, 0 to 100</h2><p class="panel__sub"><span id="mi-sub"></span></p><div class="panel__tools"><button type="button" class="btn" data-toggle-view aria-pressed="false">Table</button></div></header><div class="panel__body"><div class="chart chart--fill" id="c-momentum" role="img" aria-label="AI momentum index by provider"></div></div></article>
+  <article class="panel span-12 " id="p24" data-view="chart" aria-labelledby="p24-h"><header class="panel__head"><h2 class="panel__title" id="p24-h">Components</h2><p class="panel__sub">Raw value and score (best = 100) for each component.</p></header><div class="panel__body"><div id="mi-table"></div></div><p class="panel__foot">Components correlate (capex buys frontier regions). Frontier price is the median 8x H100 node price per GPU-hour across each provider's full regions, host included; reach counts full regions only; breadth counts accelerator models, not installed capacity.</p></article>
+</section>
+<script type="application/json" id="momentum-data">{"providers":["AWS","Azure","GCP"],"names":{"AWS":"AWS","Azure":"Azure","GCP":"Google Cloud"},"components":[{"key":"c0","label":"GPU breadth","unit":"models","weight":20,"raw":{"AWS":22.0,"Azure":13.0,"GCP":10.0},"score":{"AWS":100.0,"Azure":59.091,"GCP":45.455}},{"key":"c1","label":"Frontier reach","unit":"regions","weight":25,"raw":{"AWS":23.0,"Azure":45.0,"GCP":41.0},"score":{"AWS":51.111,"Azure":100.0,"GCP":91.111}},{"key":"c2","label":"Frontier price","unit":"$ per GPU-hour","weight":15,"raw":{"AWS":8.772,"Azure":15.977,"GCP":13.187},"score":{"AWS":100.0,"Azure":54.904,"GCP":66.52}},{"key":"c3","label":"Capex acceleration","unit":"% YoY","weight":20,"raw":{"AWS":79.131,"Azure":96.924,"GCP":105.214},"score":{"AWS":75.21,"Azure":92.121,"GCP":100.0}},{"key":"c4","label":"Cloud revenue growth","unit":"% YoY","weight":20,"raw":{"AWS":39.32,"Azure":48.0,"GCP":102.606},"score":{"AWS":38.321,"Azure":46.781,"GCP":100.0}}]}</script>
+</main>
+<footer class="foot"><div class="foot__inner">
+  <p>Multi-Cloud AI Infrastructure Analysis, by Che-Wei (Jarvis) Lee ·
+  <a href="https://github.com/JarvisLee511/multi-cloud-ai-infrastructure-analysis">source on GitHub</a><br>List prices from each provider's public pricing API,
+  collected by an automated pipeline. Negotiated and committed-use discounts are not
+  reflected.</p>
+  <p class="foot__right">Built 2026-12-23 08:54 UTC · data through the week of 2026-12-21<br>
+  Keys 1–7 switch pages · <a href="https://github.com/JarvisLee511/multi-cloud-ai-infrastructure-analysis/tree/main/data">the dataset</a></p>
+</div></footer>
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
+<script src="assets/site.js?v=de43d2c2f8" defer></script>
+<script src="assets/report.js?v=de43d2c2f8" defer></script>
+</body>
+</html>

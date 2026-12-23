@@ -1,0 +1,189 @@
+"""Export the data behind the interactive pages as JSON (docs/data/*.json).
+
+The dashboards (index.html, trends.html, cloud.html) render in the browser from these files,
+so every number they show is one computed here, by the same functions the tests pin down
+(classes, insights, general). Tables are column-oriented, {"cols": [...], "rows": [[...]]},
+with missing values as null, which keeps the files small enough to load on a phone.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+
+import numpy as np
+import pandas as pd
+
+import classes
+import general
+import insights
+import labels
+import regions
+from common import DOCS_DIR, latest as latest_by_provider, weekly
+
+DATA_DIR = DOCS_DIR / "data"
+PROVIDERS = ["AWS", "Azure", "GCP"]
+PRICE_TYPES = ["ondemand", "spot"]
+GEO = ["city", "country", "continent", "market", "lat", "lon"]
+
+
+def _cell(v, digits: int):
+    if v is None or (not isinstance(v, (str, list, dict)) and pd.isna(v)):
+        return None
+    if isinstance(v, (bool, np.bool_)):
+        return bool(v)
+    if isinstance(v, (int, np.integer)):
+        return int(v)
+    if isinstance(v, (float, np.floating)):
+        return round(float(v), digits)
+    if isinstance(v, (list, dict)):
+        return v
+    return str(v)
+
+
+def table(df: pd.DataFrame, cols: list[str], digits: dict[str, int] | None = None) -> dict:
+    """A frame as {"cols", "rows"}; floats rounded per column (6 places unless given)."""
+    digits = digits or {}
+    rows = [[_cell(v, digits.get(c, 6)) for c, v in zip(cols, rec)]
+            for rec in df[cols].itertuples(index=False, name=None)]
+    return {"cols": cols, "rows": rows}
+
+
+def _prepare(raw: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Weekly history minus implausible prices, as every page uses it."""
+    flagged = labels.implausible(raw)
+    return weekly(raw.loc[~flagged]), int(flagged.sum())
+
+
+def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame) -> dict:
+    hist, n_excluded = _prepare(raw)
+    latest = latest_by_provider(hist)
+    ann = regions.annotate(latest)
+    newest = hist["week_of"].max()
+    weeks = latest.groupby("provider")["week_of"].first()
+
+    providers = {}
+    for p in PROVIDERS:
+        d = ann[ann["provider"] == p]
+        if d.empty:
+            continue
+        providers[p] = {
+            "week": weeks[p], "current": bool(weeks[p] == newest),
+            "full_regions": int(d.loc[d["region_type"] == regions.PRIMARY, "region"].nunique()),
+            "other_zones": int(d.loc[d["region_type"] != regions.PRIMARY, "region"].nunique()),
+            "models": int(d["gpu_model"].nunique()), "points": int(len(d)),
+        }
+
+    cp = classes.class_prices(hist, general_df)
+    cp_latest = insights.latest_primary(cp)
+    class_meta = [{
+        "id": c.id, "label": c.label, "model": c.model,
+        "machines": {p: {"name": m.name, "gpus": m.gpus, "vcpus": m.vcpus,
+                         "ram_gib": m.ram_gib, "gpu": m.gpu}
+                     for p, m in c.machines.items()},
+    } for c in classes.CLASSES]
+
+    # Every full region selling GPUs, with what it sells.
+    prim = regions.primary(ann)
+    od = prim[prim["price_type"] == "ondemand"]
+    stats = od.groupby(["provider", "region"]).agg(
+        skus=("sku", "nunique"), models=("gpu_model", "nunique"),
+        model_list=("gpu_model", lambda s: ", ".join(sorted(s.dropna().unique())))).reset_index()
+    geo = prim.drop_duplicates(["provider", "region"])[["provider", "region"] + GEO]
+    region_rows = geo.merge(stats, on=["provider", "region"], how="left")
+    region_rows = region_rows.sort_values(["provider", "region"])
+
+    # Each accelerator's cheapest SKU per region and price type (the provider's own SKUs).
+    per_gpu = prim[prim["price_type"].isin(PRICE_TYPES) & (prim["price_usd_per_gpu_hour"] > 0)]
+    per_gpu = per_gpu[~labels.spot_at_par(per_gpu)]
+    idx = per_gpu.groupby(["gpu_model", "provider", "region", "price_type"])[
+        "price_usd_per_gpu_hour"].idxmin()
+    model_region = per_gpu.loc[idx, ["gpu_model", "provider", "region", "price_type",
+                                     "price_usd_per_gpu_hour", "sku"]]
+
+    spot = insights.spot_pairs(latest)
+    spot = regions.primary(regions.annotate(spot))
+
+    index = pd.concat([insights.price_index(hist, m)
+                       for m in [None] + insights.INDEX_MODELS], ignore_index=True)
+
+    hp = regions.primary(regions.annotate(cp))
+    class_history = (hp.groupby(["week_of", "class_id", "provider", "price_type"])
+                       .agg(floor=("price_per_gpu", "min"), median=("price_per_gpu", "median"),
+                            regions=("region", "nunique"),
+                            backfilled=("host_backfilled", "any"))
+                       .reset_index())
+
+    tl = insights.timeline(hist)
+
+    return {
+        "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "newest_week": newest,
+        "first_week": hist["week_of"].min(),
+        "weeks": int(hist["week_of"].nunique()),
+        "history_points": int(len(hist)),
+        "latest_points": int(len(latest)),
+        "excluded": n_excluded,
+        "at_par": insights.at_par_skus(latest),
+        "providers": providers,
+        "classes": class_meta,
+        "regions": table(region_rows, ["provider", "region"] + GEO
+                         + ["skus", "models", "model_list"], {"lat": 3, "lon": 3}),
+        "class_prices": table(cp_latest, ["class_id", "provider", "region", "price_type",
+                                          "price_per_gpu", "gpu_part", "host_part"],
+                              {"price_per_gpu": 4, "gpu_part": 4, "host_part": 4}),
+        "model_region": table(model_region, ["gpu_model", "provider", "region", "price_type",
+                                             "price_usd_per_gpu_hour", "sku"],
+                              {"price_usd_per_gpu_hour": 4}),
+        "spot": table(spot, ["provider", "gpu_model", "region", "sku", "price_usd_hour_od",
+                             "price_usd_hour_sp", "discount"],
+                      {"price_usd_hour_od": 4, "price_usd_hour_sp": 4, "discount": 4}),
+        "index": table(index, ["model", "provider", "price_type", "week_of", "index",
+                               "naive_index", "matched", "changed", "items"],
+                       {"index": 3, "naive_index": 3}),
+        "class_history": table(class_history, ["week_of", "class_id", "provider", "price_type",
+                                               "floor", "median", "regions", "backfilled"],
+                               {"floor": 4, "median": 4}),
+        "timeline": table(tl, ["week_of", "provider", "kind", "subject"]),
+    }
+
+
+def cloud_payload(general_df: pd.DataFrame) -> dict:
+    lat = general.latest_general(general_df)
+    if lat.empty:
+        return {"rows": table(pd.DataFrame(columns=["provider"]), ["provider"])}
+    rt = general.region_table(general_df)
+    st = general.tiers(lat, "storage")[["provider", "region", "tiers"]]
+    eg = general.egress_tiers(lat)[["provider", "region", "tiers"]]
+    rows = (rt.merge(st.rename(columns={"tiers": "storage_tiers"}), on=["provider", "region"],
+                     how="left")
+              .merge(eg.rename(columns={"tiers": "egress_tiers"}), on=["provider", "region"],
+                     how="left")
+              .sort_values(["provider", "region"]))
+    weeks = lat.groupby("provider")["week_of"].first()
+    return {
+        "weeks": {p: weeks[p] for p in PROVIDERS if p in weeks},
+        "vm_names": general.VM_NAMES,
+        "free_egress_gb": general.FREE_EGRESS_GB,
+        "hours_per_month": general.HOURS_PER_MONTH,
+        "rows": table(rows, ["provider", "region"] + GEO
+                      + ["vm_ondemand", "vm_spot", "usd_per_gb_month", "storage_tiers",
+                         "egress_tiers"], {"lat": 3, "lon": 3}),
+    }
+
+
+def export(raw_history: pd.DataFrame, general_df: pd.DataFrame) -> dict:
+    """Write docs/data/gpu.json and docs/data/cloud.json; return the GPU payload."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    gpu = gpu_payload(raw_history, general_df)
+    cloud = cloud_payload(general_df)
+    for name, payload in (("gpu", gpu), ("cloud", cloud)):
+        path = DATA_DIR / f"{name}.json"
+        path.write_text(json.dumps(payload, separators=(",", ":"), allow_nan=False),
+                        encoding="utf-8")
+        print(f"data -> {path.relative_to(DOCS_DIR.parent)} ({path.stat().st_size / 1024:,.0f} KB)")
+    return gpu
+
+
+if __name__ == "__main__":
+    from common import consolidate, load_general
+    export(consolidate(), load_general())

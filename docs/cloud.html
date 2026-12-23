@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Cost Calculator by Region: AWS, Azure and Google Cloud</title>
+<meta name="description" content="Price a month of GPU, VM, storage and egress at AWS, Azure and Google Cloud in every market, from this week&#x27;s list prices, with each provider&#x27;s volume tiers.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%230a0e15%22/><rect x=%226%22 y=%229%22 width=%2220%22 height=%223%22 fill=%22%23e9ebef%22/><rect x=%226%22 y=%2215%22 width=%2214%22 height=%223%22 fill=%22%23e9ebef%22/><rect x=%226%22 y=%2221%22 width=%229%22 height=%223%22 fill=%22%23e9ebef%22/></svg>">
+<script>try{if(localStorage.getItem("mcai-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=de43d2c2f8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar__top">
+    <a class="wordmark" href="index.html">Multi-Cloud AI Infrastructure</a>
+    <p class="status"><span class="status__dot" data-state="good" aria-hidden="true"></span><span class="status__label">Live</span><span class="status__text">week of 2026-12-21 · AWS, Azure, Google current · 5,755 GPU prices</span></p>
+    <button type="button" class="btn" data-theme-toggle aria-pressed="false">Light</button>
+  </div>
+  <nav class="tabs" aria-label="Pages"><a class="tab" href="index.html" data-key="1"><kbd aria-hidden="true">1</kbd>GPU prices</a><a class="tab" href="trends.html" data-key="2"><kbd aria-hidden="true">2</kbd>Trends</a><a class="tab" href="cloud.html" data-key="3" aria-current="page"><kbd aria-hidden="true">3</kbd>Cloud costs</a><a class="tab" href="market.html" data-key="4"><kbd aria-hidden="true">4</kbd>Market</a><a class="tab" href="regional.html" data-key="5"><kbd aria-hidden="true">5</kbd>Regional</a><a class="tab" href="analysis.html" data-key="6"><kbd aria-hidden="true">6</kbd>Event study</a><a class="tab" href="outlook.html" data-key="7"><kbd aria-hidden="true">7</kbd>Outlook</a></nav>
+  <div class="ticker" role="region" aria-label="Cheapest on-demand price per GPU-hour by machine class, host included" tabindex="0"><div class="ticker__track"><ul class="ticker__list"><li class="ticker__item"><span>8x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>1x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>8x H200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$7.91</b><span>us-east-1</span></li><li class="ticker__item"><span>8x B200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$14.24</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 80GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.43</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 40GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$2.74</b><span>us-east-1</span></li><li class="ticker__item"><span>1x RTX PRO 6000</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.36</b><span>us-east-1</span></li><li class="ticker__item"><span>1x L4</span><span class="pdot pdot--GCP" aria-hidden="true"></span><span>Google</span><b>$0.70</b><span>us-east4</span></li><li class="ticker__item"><span>1x T4</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$0.53</b><span>us-east-1</span></li></ul><ul class="ticker__list" aria-hidden="true"><li class="ticker__item"><span>8x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>1x H100</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$6.88</b><span>us-east-1</span></li><li class="ticker__item"><span>8x H200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$7.91</b><span>us-east-1</span></li><li class="ticker__item"><span>8x B200</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$14.24</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 80GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.43</b><span>us-east-1</span></li><li class="ticker__item"><span>8x A100 40GB</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$2.74</b><span>us-east-1</span></li><li class="ticker__item"><span>1x RTX PRO 6000</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$3.36</b><span>us-east-1</span></li><li class="ticker__item"><span>1x L4</span><span class="pdot pdot--GCP" aria-hidden="true"></span><span>Google</span><b>$0.70</b><span>us-east4</span></li><li class="ticker__item"><span>1x T4</span><span class="pdot pdot--AWS" aria-hidden="true"></span><span>AWS</span><b>$0.53</b><span>us-east-1</span></li></ul></div></div>
+</header>
+<main id="main" class="shell">
+<header class="pagehead">
+  <h1>What a workload costs, cloud by cloud</h1>
+  <p class="lede">GPU hours, general-purpose VMs, object storage and internet egress, priced from this week's lists in every market with each provider's volume tiers.</p>
+  <p class="meta">General prices collected weekly since 2026-12-23 · GPU prices week of 2026-12-21</p>
+</header>
+<h2 class="section-title">Workload calculator</h2>
+<p class="section-lede">Describe a month of work: hours and egress per month, storage as the amount kept. Each cloud is priced in its cheapest region in the chosen market that sells every part of it.</p>
+<div class="filters filters--plain calc" role="group" aria-label="Workload">
+  <label class="field"><span class="field__label">Where</span><select id="w-market"><option value="">Anywhere: cheapest region</option></select></label>
+  <label class="field"><span class="field__label">GPU machine</span><select id="w-class"><option value="">No GPUs</option><option value="8x-h100">8x H100 training node</option><option value="1x-h100">1x H100</option><option value="8x-h200">8x H200 training node</option><option value="8x-b200">8x B200 training node</option><option value="8x-a100-80">8x A100 80GB node</option><option value="8x-a100-40">8x A100 40GB node</option><option value="1x-rtx-pro-6000">1x RTX PRO 6000</option><option value="1x-l4">1x L4 inference VM</option><option value="1x-t4">1x T4 inference VM</option></select></label>
+  <label class="field"><span class="field__label">GPUs</span><input type="number" id="w-gpus" min="0" max="4096" step="1" value="8" inputmode="numeric"></label>
+  <label class="field"><span class="field__label">GPU hours</span><input type="number" id="w-gpu-hours" min="0" max="744" step="1" value="200" inputmode="numeric"></label>
+  <label class="field"><span class="field__label">4 vCPU VMs</span><input type="number" id="w-vms" min="0" max="10000" step="1" value="4" inputmode="numeric"></label>
+  <label class="field"><span class="field__label">VM hours</span><input type="number" id="w-vm-hours" min="0" max="744" step="1" value="730" inputmode="numeric"></label>
+  <label class="field"><span class="field__label">Storage TB</span><input type="number" id="w-storage" min="0" max="100000" step="1" value="50" inputmode="decimal"></label>
+  <label class="field"><span class="field__label">Egress TB</span><input type="number" id="w-egress" min="0" max="100000" step="1" value="10" inputmode="decimal"></label>
+  <div class="field"><span class="field__label" id="w-ptype-l">Price</span><div class="seg" id="w-ptype" role="group" aria-labelledby="w-ptype-l"><button type="button" data-value="ondemand" aria-pressed="true">On-demand</button><button type="button" data-value="spot" aria-pressed="false">Spot</button></div></div>
+</div>
+<section class="bento" aria-label="Monthly cost of the workload">
+  <div class="costs span-12" id="w-costs" aria-live="polite"></div>
+  <article class="panel span-7 " id="p-breakdown" data-view="chart" aria-labelledby="p-breakdown-h"><header class="panel__head"><h2 class="panel__title" id="p-breakdown-h">Cost breakdown</h2><p class="panel__sub">Monthly list price of each part, in the region chosen for each cloud.</p></header><div class="panel__body"><div id="w-breakdown"></div></div></article>
+  <article class="panel span-5 " id="p-total" data-view="chart" aria-labelledby="p-total-h"><header class="panel__head"><h2 class="panel__title" id="p-total-h">Monthly total</h2><p class="panel__sub"><span id="w-total-sub"></span></p><div class="panel__tools"><button type="button" class="btn" data-toggle-view aria-pressed="false">Table</button></div></header><div class="panel__body"><div class="chart chart--sm" id="c-total" role="img" aria-label="Monthly total of the workload at each cloud"></div></div></article>
+  <article class="panel span-12 " id="p-rank" data-view="chart" aria-labelledby="p-rank-h"><header class="panel__head"><h2 class="panel__title" id="p-rank-h">Where to run it</h2><p class="panel__sub">The same workload in every market, each cloud in its cheapest region there that sells all of it.</p></header><div class="panel__body"><div id="w-rank"></div></div></article>
+</section>
+<h2 class="section-title">General prices by region</h2>
+<div class="filters" role="group" aria-label="Filters for regional prices"><div class="field"><span class="field__label" id="g-product-l">Price</span><div class="seg" id="g-product" role="group" aria-labelledby="g-product-l"><button type="button" data-value="vm" aria-pressed="true">VM on-demand</button><button type="button" data-value="vm_spot" aria-pressed="false">VM spot</button><button type="button" data-value="storage" aria-pressed="false">Storage</button><button type="button" data-value="egress" aria-pressed="false">Egress</button></div></div><label class="field"><span class="field__label">Continent</span><select id="g-cont"><option value="">All continents</option><option value="Africa">Africa</option><option value="Asia">Asia</option><option value="Europe">Europe</option><option value="Middle East">Middle East</option><option value="North America">North America</option><option value="Oceania">Oceania</option><option value="South America">South America</option></select></label><label class="field"><span class="field__label">Egress volume, TB / month</span><input type="range" id="g-volume" min="0" max="7" step="1" value="3" aria-valuetext="5 TB"><span class="field__hint" id="g-volume-out">5 TB</span></label></div>
+<section class="bento" aria-label="General cloud prices by region">
+  <article class="panel span-6 " id="p-general" data-view="chart" aria-labelledby="p-general-h"><header class="panel__head"><h2 class="panel__title" id="p-general-h">By market</h2><p class="panel__sub"><span id="g-sub"></span></p><div class="panel__tools"><button type="button" class="btn" data-toggle-view aria-pressed="false">Table</button></div></header><div class="panel__body"><div class="chart chart--tall" id="c-general" role="img" aria-label="Price of the selected product in each market, one dot per cloud"></div></div><p class="panel__foot">A line joins the cheapest and dearest cloud in each market.</p></article>
+  <article class="panel span-6 panel--fill" id="p-gtable" data-view="chart" aria-labelledby="p-gtable-h"><header class="panel__head"><h2 class="panel__title" id="p-gtable-h">Every region</h2><p class="panel__sub">Latest list prices in every full region. Egress is the average per GB at the volume above.</p></header><div class="panel__body"><div class="field__row"><input type="search" id="g-search" placeholder="Filter regions" aria-label="Filter regions by name, city or country"></div><div class="fill" id="g-table"></div></div></article>
+</section>
+<section class="notes" aria-label="What the calculator prices">
+<div class="note"><h2>What is priced</h2>
+<p><b>VM:</b> a 4 vCPU / 16 GiB general-purpose machine, Linux: AWS m6i.xlarge, Azure D4s_v5 and
+Google n2-standard-4, which Google bills as 4 N2 vCPUs and 16 GiB of N2 RAM. <b>Storage:</b> standard
+object storage (S3 Standard, Azure Hot LRS block blob, Cloud Storage Standard) per GB-month with each
+provider's volume tiers. <b>Egress:</b> internet data transfer out, with volume tiers. <b>GPU:</b> the
+like-for-like machine classes from the GPU pages, per GPU-hour with the host included.</p>
+</div>
+<div class="note"><h2>What is not</h2>
+<p>AWS gives 100 GB of internet egress a month free across the whole account; it is not in the
+regional price list, so the calculator applies it, as Azure's free 100 GB is in Azure's list.
+Requests, operations, inter-region transfer, disks, support plans, taxes and every negotiated or
+committed-use discount are left out. Spot prices move; the calculator uses this week's list.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="foot__inner">
+  <p>Multi-Cloud AI Infrastructure Analysis, by Che-Wei (Jarvis) Lee ·
+  <a href="https://github.com/JarvisLee511/multi-cloud-ai-infrastructure-analysis">source on GitHub</a><br>List prices from each provider's public pricing API,
+  collected by an automated pipeline. Negotiated and committed-use discounts are not
+  reflected.</p>
+  <p class="foot__right">Built 2026-12-23 08:54 UTC · data through the week of 2026-12-21<br>
+  Keys 1–7 switch pages · <a href="https://github.com/JarvisLee511/multi-cloud-ai-infrastructure-analysis/tree/main/data">the dataset</a></p>
+</div></footer>
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
+<script src="assets/site.js?v=de43d2c2f8" defer></script>
+<script src="assets/cloud.js?v=de43d2c2f8" defer></script>
+</body>
+</html>

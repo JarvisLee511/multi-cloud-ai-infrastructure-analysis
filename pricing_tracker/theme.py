@@ -1,403 +1,387 @@
-"""One design system for all five published pages.
+"""One shell for every published page: the terminal bar, the page tabs, the price ticker, the
+panes, and the bridge that hands Plotly figures built in Python to the browser.
 
-Before this module each build_*.py carried its own copy of the same stylesheet,
-which is why the five pages read as one template five times over. The shell,
-palette, type and chart theme now live here; each page supplies only its own
-kicker, headline, standfirst and body.
+The look (design.md at the repo root) is a pricing terminal: navy-black panes split by
+hairlines, monospaced figures, and a monochrome interface so that the only hues on a page are
+data (AWS orange, Azure blue, Google aqua). The stylesheet and runtime are static files,
+docs/assets/site.css and site.js; this module writes the HTML around them.
 
-Register: nyt-the-daily. A weekly automated market snapshot is a news product,
-so it gets the broadsheet three-deck hierarchy — small-caps kicker, serif
-headline, italic standfirst, byline and timestamp underneath — rather than a
-dashboard chrome. Structure: Ecosystem Index; the five pages are five discovery
-surfaces, named and dated in a rail at the top of every one of them.
+Python cannot hand Plotly a theme colour: plotly.py rejects anything that is not a CSS colour,
+and the colour must change when the reader switches between the dark and light theme. So the
+builders draw with sentinel colours (TOK), and fig_payload() swaps each sentinel for a token
+("@aws", "@ink2/0.12") that site.js resolves against the current theme.
 """
 from __future__ import annotations
 
+import base64
 import datetime as dt
+import hashlib
+import html
+import json
+import math
+import re
+from typing import cast
+
+import numpy as np
+
+from common import DOCS_DIR
 
 REPO = "https://github.com/JarvisLee511/multi-cloud-ai-infrastructure-analysis"
+PLOTLY_JS = "https://cdn.plot.ly/plotly-4.1.1.min.js"
+FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600"
+         "&family=IBM+Plex+Sans:wght@400;500;600&display=swap")
 
-# Provider colours are a meaningful encoding, not decoration, so they stay close
-# to the brands — but AWS #FF9900 scores 1.93 on this paper and GCP #34A853
-# scores 2.76, both under the 3:1 floor for a chart mark you are meant to be able
-# to tell apart. Darkened to the least amount that clears it.
-PROVIDER = {"AWS": "#C27400", "Azure": "#0078D4", "GCP": "#2E9749"}
+# Sentinel colours: valid CSS for plotly.py, never drawn. fig_payload() maps them to tokens.
+TOK = {
+    "aws": "#000101", "azure": "#000102", "gcp": "#000103",
+    "s4": "#000104", "s5": "#000105", "s6": "#000106", "s7": "#000107",
+    "ink": "#000110", "ink2": "#000111", "muted": "#000112", "rule": "#000113",
+    "axis": "#000114", "panel": "#000115", "good": "#000120", "critical": "#000121",
+}
+_BY_HEX = {v: k for k, v in TOK.items()}
+_BY_RGB = {tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)): k for k, v in TOK.items()}
+PROVIDER = {"AWS": TOK["aws"], "Azure": TOK["azure"], "GCP": TOK["gcp"]}
 PROVIDER_LABEL = {"AWS": "AWS", "Azure": "Azure (Intelligent Cloud segment)",
                   "GCP": "Google Cloud"}
+REFERENCE = dict(color=TOK["ink2"], width=1.5, dash="dash")   # reference lines (dataviz spec)
+LINE = 2                                                       # series line width
+MARKER = dict(size=8, line=dict(color=TOK["panel"], width=2))  # >= 8px, 2px surface ring
 
-INK = "#121212"
-SECOND = "#5F5F5E"
-GROUND = "#FCFCFB"
-SECTION = "#F4F3F1"
-RULE = "#E2E1DE"
-RED = "#C00019"
 
-# The five discovery surfaces, in reading order.
-SURFACES = [
-    ("index.html", "Live pricing", "GPU list prices, refreshed weekly"),
-    ("market.html", "Market history", "Ten years of filings, 2016–2026"),
-    ("regional.html", "Regional", "Who wins where, and why"),
-    ("analysis.html", "Event study", "Did ChatGPT bend the curve?"),
-    ("outlook.html", "Outlook", "Forecast, momentum, weekly brief"),
+def rgba(sentinel: str, alpha: float) -> str:
+    """A sentinel colour at an opacity; fig_payload() turns it into '@name/alpha'."""
+    r, g, b = (int(sentinel[i:i + 2], 16) for i in (1, 3, 5))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
+# The pages, in tab order; the key is the keyboard shortcut site.js binds.
+PAGES = [
+    ("index.html", "GPU prices"),
+    ("trends.html", "Trends"),
+    ("cloud.html", "Cloud costs"),
+    ("market.html", "Market"),
+    ("regional.html", "Regional"),
+    ("analysis.html", "Event study"),
+    ("outlook.html", "Outlook"),
 ]
 
-FONTS = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    '<link href="https://fonts.googleapis.com/css2'
-    '?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400'
-    '&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">'
-)
-
-CSS = """
-/* Newspaper-style layout for five data pages: a three-deck headline hierarchy, a byline
- * block, serif body at a real reading size, and captions that carry the caveats instead of
- * hiding them in a tooltip. Ground #FCFCFB rather than pure white; secondary text #5F5F5E and
- * red #C00019 are darkened for contrast on both surfaces.
- */
-:root {
-  --color-ground:  #FCFCFB;
-  --color-section: #F4F3F1;
-  --color-ink:     #121212;
-  --color-second:  #5F5F5E;
-  --color-rule:    #E2E1DE;
-  --color-accent:  #C00019;
-  --color-aws:     #C27400;
-  --color-azure:   #0078D4;
-  --color-gcp:     #2E9749;
-
-  --font-serif: "Source Serif 4", "Microsoft JhengHei", "微軟正黑體", Georgia, serif;
-  --font-sans:  "Libre Franklin", "Microsoft JhengHei", "微軟正黑體", system-ui, sans-serif;
-
-  --text-2xs: 0.6875rem; --text-xs: 0.8125rem; --text-s: 0.9375rem;
-  --text-m:   1.125rem;  --text-l:  1.5rem;    --text-xl: 2.25rem;
-  --text-2xl: 3rem;
-
-  --space-2xs: 0.25rem; --space-xs: 0.5rem; --space-s: 1rem;
-  --space-m: 1.5rem; --space-l: 2rem; --space-xl: 3rem; --space-2xl: 6rem;
-
-  --rule: 1px;
-  --measure: 68ch;
-  --shell: 74rem;
-}
-*, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; padding: 0; }
-html, body { overflow-x: clip; }
-body {
-  background: var(--color-ground);
-  color: var(--color-ink);
-  font-family: var(--font-serif);
-  font-size: var(--text-m);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-.shell { max-width: var(--shell); margin-inline: auto; padding: 0 var(--space-s) var(--space-2xl); }
-
-/* --- the rail of surfaces: this is the navigation and the site map at once --- */
-.rail { border-block-end: 2px solid var(--color-ink); padding-block: var(--space-s); }
-.rail__mast {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-second);
-}
-.rail__list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-s);
-  margin-block-start: var(--space-xs);
-  list-style: none;
-}
-.rail__item { border-block-start: var(--rule) solid var(--color-rule); padding-block-start: var(--space-2xs); }
-.rail__item a {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-ink);
-  text-decoration: none;
-  white-space: nowrap;          /* gate 49 */
-}
-.rail__item a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
-.rail__item a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.rail__item a:active { color: var(--color-accent); }
-.rail__item[aria-current="page"] { border-block-start-color: var(--color-accent); border-block-start-width: 2px; }
-.rail__item[aria-current="page"] a { color: var(--color-accent); }
-.rail__dek { display: block; font-size: var(--text-xs); color: var(--color-second); line-height: 1.35; margin-block-start: 2px; }
-
-/* --- three-deck headline block --- */
-.head { padding-block: var(--space-l) var(--space-m); max-width: var(--measure); }
-.kicker {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-/* Kicker and headline stack in one column — gate 54 */
-.head h1 {
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  margin-block-start: var(--space-xs);
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.standfirst { font-size: var(--text-l); font-style: italic; line-height: 1.35; margin-block-start: var(--space-s); }
-.byline {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  color: var(--color-second);
-  margin-block-start: var(--space-s);
-  padding-block-start: var(--space-xs);
-  border-block-start: var(--rule) solid var(--color-rule);
-}
-.byline a { color: var(--color-second); }
-
-/* --- figures + their captions; the caption carries the caveat --- */
-.figure { margin-block-start: var(--space-l); }
-.figure > .plotly-graph-div { width: 100% !important; }
-.caption {
-  font-size: var(--text-s);
-  color: var(--color-second);
-  max-width: var(--measure);
-  margin-block-start: var(--space-xs);
-  padding-block-start: var(--space-xs);
-  border-block-start: var(--rule) solid var(--color-rule);
-}
-.caption b { color: var(--color-ink); font-weight: 600; }
-
-/* --- the numbers strip: tabular, not a card grid (the recipe forbids those) --- */
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: var(--rule);
-  background: var(--color-rule);
-  margin-block-start: var(--space-m);
-}
-.figures > div { background: var(--color-ground); padding: var(--space-xs) var(--space-s) var(--space-s); }
-.figures dt, .figures h3 {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-second);
-}
-.figures .big { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; margin-block-start: var(--space-2xs); }
-.figures .sub { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--color-second); }
-.figures .is-aws { color: var(--color-aws); }
-.figures .is-azure { color: var(--color-azure); }
-.figures .is-gcp { color: var(--color-gcp); }
-
-/* Semantic blocks the longer pages already use. A `.note` on those pages is a
-   caveat that belongs with the figure above it, so it gets the caption treatment
-   with a rule down its start edge rather than a coloured box. */
-.note, .caption { }
-.note {
-  font-size: var(--text-s);
-  color: var(--color-second);
-  max-width: var(--measure);
-  margin-block-start: var(--space-m);
-  padding: var(--space-xs) 0 var(--space-xs) var(--space-s);
-  border-inline-start: 2px solid var(--color-rule);
-}
-.note b { color: var(--color-ink); font-weight: 600; }
-.small { font-size: var(--text-s); color: var(--color-second); max-width: var(--measure); }
-.chart { margin-block-start: var(--space-m); }
-.chart > .plotly-graph-div { width: 100% !important; }
-.pulse, .guide { max-width: var(--measure); margin-block-start: var(--space-s); }
-.pulse > * + *, .guide > * + * { margin-block-start: var(--space-xs); }
-p { max-width: var(--measure); }
-p + p, h2 + p, h3 + p { margin-block-start: var(--space-s); }
-
-.prose { max-width: var(--measure); }
-.prose > * + * { margin-block-start: var(--space-s); }
-h2 {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  margin-block-start: var(--space-xl);
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-h3 { font-size: var(--text-l); font-weight: 600; margin-block-start: var(--space-m); }
-
-table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: var(--text-xs); }
-.table-wrap { overflow-x: auto; margin-block-start: var(--space-s); }
-th, td { padding: var(--space-2xs) var(--space-xs); text-align: left; border-block-end: var(--rule) solid var(--color-rule); white-space: nowrap; }
-th { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-second); font-size: var(--text-2xs); }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-
-footer {
-  border-block-start: 2px solid var(--color-ink);
-  margin-block-start: var(--space-xl);
-  padding-block: var(--space-s);
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  line-height: 1.6;
-  color: var(--color-second);
-  max-width: var(--measure);
-}
-a { color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-a:active { color: var(--color-ink); }
-
-@media (max-width: 60rem) {
-  .rail__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 40rem) {
-  .rail__list { grid-template-columns: minmax(0, 1fr); }
-  :root { --text-2xl: 2rem; --text-xl: 1.5rem; --text-l: 1.1875rem; --text-m: 1.0625rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-"""
+_RGBA = re.compile(r"^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([0-9.]+)\s*)?\)$")
+_MIDNIGHT = re.compile(r"^(\d{4}-\d{2}-\d{2})T00:00:00(?:\.0+)?$")
 
 
-def plot_layout(**extra) -> dict:
-    """Chart theme matching the page. Fresh dicts every call: Plotly mutates the
-    layout it is handed, so a shared axis literal leaks state between figures."""
-    axis = dict(gridcolor=RULE, zerolinecolor=RULE, linecolor=RULE,
-                tickfont=dict(family="Libre Franklin, system-ui, sans-serif",
-                              size=11, color=SECOND))
-    base = dict(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Libre Franklin, system-ui, sans-serif", size=12, color=SECOND),
-        colorway=[PROVIDER["AWS"], PROVIDER["Azure"], PROVIDER["GCP"], INK, SECOND],
-        margin=dict(l=56, r=24, t=16, b=40),
-        hoverlabel=dict(bgcolor=GROUND, bordercolor=INK,
-                        font=dict(family="Libre Franklin, system-ui, sans-serif",
-                                  color=INK, size=12)),
-        legend=dict(font=dict(size=11)),
-        title=None,
-    )
-    x = {**axis, **extra.pop("xaxis", {})}
-    y = {**axis, **extra.pop("yaxis", {})}
-    return {**base, **extra, "xaxis": x, "yaxis": y}
+def _token(s: str) -> str:
+    low = s.lower()
+    if low in _BY_HEX:
+        return "@" + _BY_HEX[low]
+    m = _RGBA.match(low)
+    if m:
+        name = _BY_RGB.get((int(m[1]), int(m[2]), int(m[3])))
+        if name:
+            return f"@{name}/{m[4]}" if m[4] else "@" + name
+    m = _MIDNIGHT.match(s)
+    return m[1] if m else s
 
 
-def style(fig):
-    """Apply the page's chart theme without clobbering what the figure already
-    set — ranges, tick formats, axis titles and secondary axes all survive."""
-    sans = "Libre Franklin, system-ui, sans-serif"
-    fig.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family=sans, size=12, color=SECOND),
-        colorway=[PROVIDER["AWS"], PROVIDER["Azure"], PROVIDER["GCP"], INK, SECOND],
-        hoverlabel=dict(bgcolor=GROUND, bordercolor=INK,
-                        font=dict(family=sans, color=INK, size=12)),
-        legend=dict(font=dict(size=11)),
-        title=None,                  # the <h2> above the figure is the title
-        margin=dict(l=56, r=24, t=16, b=40),
-    )
-    fig.update_xaxes(gridcolor=RULE, zerolinecolor=RULE, linecolor=RULE,
-                     tickfont=dict(family=sans, size=11, color=SECOND))
-    fig.update_yaxes(gridcolor=RULE, zerolinecolor=RULE, linecolor=RULE,
-                     tickfont=dict(family=sans, size=11, color=SECOND))
+def _plain(v):
+    """Figure dict -> plain JSON: typed arrays decoded, sentinels tokenised, NaN as null."""
+    if isinstance(v, dict):
+        if "bdata" in v and "dtype" in v:
+            arr = np.frombuffer(base64.b64decode(v["bdata"]), dtype=np.dtype(v["dtype"]))
+            if "shape" in v:
+                arr = arr.reshape([int(x) for x in str(v["shape"]).split(",")])
+            return _plain(arr.tolist())
+        return {k: _plain(x) for k, x in v.items() if k != "template"}
+    if isinstance(v, (list, tuple)):
+        return [_plain(x) for x in v]
+    if isinstance(v, str):
+        return _token(v)
+    if isinstance(v, float):
+        return None if math.isnan(v) else round(v, 6)
+    return v
+
+
+def fig_payload(fig) -> dict:
+    """A Plotly figure as the JSON site.js draws: no in-canvas title, no fixed height (the
+    pane sets it), no template (site.js themes it), colours as tokens."""
+    d = cast(dict, _plain(json.loads(fig.to_json())))   # a figure is always a JSON object
+    layout = d.get("layout", {})
+    for k in ("title", "height", "width", "template"):
+        layout.pop(k, None)
+    d["layout"] = layout
+    return d
+
+
+def _json_script(payload: dict, target: str) -> str:
+    text = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
+    return f'<script type="application/json" data-fig-for="{target}">{text}</script>'
+
+
+_counter = {"n": 0}
+
+
+def _uid(prefix: str) -> str:
+    _counter["n"] += 1
+    return f"{prefix}{_counter['n']}"
+
+
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def panel(title: str, body: str, *, sub: str | None = None, foot: str | None = None,
+          span: int = 12, pid: str | None = None, table: bool = True, cls: str = "") -> str:
+    """One pane of the bento grid. `table` adds the Chart/Table switch (site.js)."""
+    pid = pid or _uid("p")
+    tools = ('<div class="panel__tools"><button type="button" class="btn" data-toggle-view '
+             'aria-pressed="false">Table</button></div>' if table else "")
+    sub_html = f'<p class="panel__sub">{sub}</p>' if sub else ""
+    foot_html = f'<p class="panel__foot">{foot}</p>' if foot else ""
+    return (f'<article class="panel span-{span} {cls}" id="{pid}" data-view="chart" '
+            f'aria-labelledby="{pid}-h"><header class="panel__head">'
+            f'<h2 class="panel__title" id="{pid}-h">{title}</h2>{sub_html}{tools}</header>'
+            f'<div class="panel__body">{body}</div>{foot_html}</article>')
+
+
+def figure_panel(fig, *, title: str, sub: str | None = None, foot: str | None = None,
+                 span: int = 12, size: str = "", label: str | None = None,
+                 fill: bool = False) -> str:
+    """A pane holding a Plotly figure built in Python. `size`: '', 'sm', 'lg', 'tall', 'map'.
+    `fill` stretches the chart to the height of a taller pane beside it."""
+    cid = _uid("fig")
+    cls = "chart" + (f" chart--{size}" if size else "") + (" chart--fill" if fill else "")
+    aria = esc(label or title)
+    body = (f'<div class="{cls}" id="{cid}" role="img" aria-label="{aria}"></div>'
+            + _json_script(fig_payload(fig), cid))
+    return panel(title, body, sub=sub, foot=foot, span=span, cls="panel--fill" if fill else "")
+
+
+def page_filter(ranges: list[tuple[str, str]] | None = None, providers: bool = True,
+                choices: list[tuple[str, str, list[tuple[str, str]]]] | None = None) -> str:
+    """The filter row for pages whose figures are built in Python. Providers hide the traces
+    whose meta.provider they name; a range narrows every date axis; each choice (key, label,
+    options) shows only the traces whose meta[key] matches, the first option to start."""
+    parts = []
+    if providers:
+        buttons = "".join(
+            f'<button type="button" data-provider="{p}" aria-pressed="true">'
+            f'<span class="pdot pdot--{p}" aria-hidden="true"></span>{n}</button>'
+            for p, n in (("AWS", "AWS"), ("Azure", "Azure"), ("GCP", "Google")))
+        parts.append('<div class="field"><span class="field__label" id="pf-prov">Providers</span>'
+                     f'<div class="seg" role="group" aria-labelledby="pf-prov">{buttons}</div></div>')
+    for key, label, options in choices or []:
+        buttons = "".join(
+            f'<button type="button" data-meta="{key}" data-value="{esc(v)}" '
+            f'aria-pressed="{str(i == 0).lower()}">{esc(n)}</button>'
+            for i, (v, n) in enumerate(options))
+        parts.append(f'<div class="field"><span class="field__label" id="pf-{key}">{label}</span>'
+                     f'<div class="seg" role="group" aria-labelledby="pf-{key}">{buttons}</div></div>')
+    if ranges:
+        buttons = "".join(
+            f'<button type="button" data-from="{v}" aria-pressed="{str(i == 0).lower()}">{n}</button>'
+            for i, (v, n) in enumerate(ranges))
+        parts.append('<div class="field"><span class="field__label" id="pf-range">Range</span>'
+                     f'<div class="seg" role="group" aria-labelledby="pf-range">{buttons}</div></div>')
+    return ('<div class="filters" data-page-filter role="group" aria-label="Filters for every '
+            'chart on this page">' + "".join(parts) + "</div>")
+
+
+def add_events(fig, events, *, label: bool = True):
+    """Dashed reference lines at dated events, labelled inside the top of the plot."""
+    for when, text in events:
+        fig.add_vline(x=when, line=REFERENCE)
+        if label:
+            fig.add_annotation(x=when, yref="paper", y=1, yanchor="top", xanchor="left",
+                               xshift=4, text=text, showarrow=False,
+                               font=dict(size=11, color=TOK["ink2"]))
     return fig
 
 
-def figure(chart_html: str, caption: str | None = None, heading: str | None = None) -> str:
-    head = f"<h2>{heading}</h2>" if heading else ""
-    cap = f'<p class="caption">{caption}</p>' if caption else ""
-    return f'<section class="figure">{head}{chart_html}{cap}</section>'
+def stat(label: str, value: str, *, sub: str | None = None, provider: str | None = None,
+         unit: str | None = None, hero: bool = False) -> str:
+    """One figure tile. Text stays in the text inks; a provider is named by a dot beside it."""
+    dot = f'<span class="pdot pdot--{provider}" aria-hidden="true"></span>' if provider else ""
+    cls = "stat__value stat__value--hero" if hero else "stat__value"
+    unit_html = f'<span class="stat__unit">{unit}</span>' if unit else ""
+    sub_html = f'<p class="stat__sub">{sub}</p>' if sub else ""
+    return (f'<div class="stat"><p class="stat__label">{dot}{label}</p>'
+            f'<p class="{cls}">{value}{unit_html}</p>{sub_html}</div>')
 
 
-def render(figs, captions=None) -> str:
-    """Style each figure, promote its Plotly title to a real HTML heading, and
-    wrap it with its caption.
-
-    A title drawn inside the chart canvas is invisible to a screen reader and to
-    the document outline; the same words as an <h2> give the page structure and
-    let the caption carry the caveat underneath.
-    """
-    captions = captions or {}
-    out, include_js = [], "cdn"
-    for i, fig in enumerate(figs):
-        raw = None
-        if fig.layout.title is not None and fig.layout.title.text:
-            raw = fig.layout.title.text
-        heading, detail = _split_title(raw)
-        style(fig)                      # also clears the in-canvas title
-        html = fig.to_html(full_html=False, include_plotlyjs=include_js)
-        include_js = False
-        caption = " ".join(p for p in (detail, captions.get(i)) if p) or None
-        out.append(figure(html, caption=caption, heading=heading))
-    return "".join(out)
+def stats(tiles: list[str], *, sid: str | None = None, when: str | None = None,
+          hidden: bool = False) -> str:
+    """A row of tiles. `when` ("year=2024") shows the row only while the page filter's choice
+    matches (site.js); `hidden` is its state before the page script runs."""
+    ident = f' id="{sid}" aria-live="polite"' if sid else ""
+    ident += f' data-when="{esc(when)}"' if when else ""
+    ident += " hidden" if hidden else ""
+    return f'<div class="stats span-12"{ident}>' + "".join(tiles) + "</div>"
 
 
-def _split_title(raw: str | None) -> tuple[str | None, str | None]:
-    """Chart titles here were written as sentences. Promoted to an <h2> a sentence
-    reads as a paragraph in heading clothing, so the clause after an em-dash and
-    any trailing parenthetical move down into the caption where they belong."""
-    if not raw:
-        return None, None
-    head, _, tail = raw.partition(" — ")
-    parts = [tail.strip()] if tail else []
-    if head.endswith(")") and "(" in head:
-        cut = head.rindex("(")
-        parts.insert(0, head[cut:].strip("() "))
-        head = head[:cut].strip()
-    elif parts and parts[0].endswith(")") and "(" in parts[0]:
-        p = parts[0]
-        cut = p.rindex("(")
-        parts = [p[:cut].strip(), p[cut:].strip("() ")]
-    detail = ". ".join(s[0].upper() + s[1:] for s in parts if s)
-    return head.rstrip(",").strip(), (detail + "." if detail else None)
+def data_script(sid: str, payload) -> str:
+    """Data for a page widget (report.js), as JSON that cannot close its <script>."""
+    text = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
+    return f'<script type="application/json" id="{sid}">{text}</script>'
 
 
-def rail(active: str) -> str:
+def static_table(cols: list[tuple[str, bool]], rows: list[list[str]], *, caption: str) -> str:
+    """A plain data table: cols are (label, numeric); cells are trusted HTML."""
+    head = "".join(f'<th scope="col"{" class=num" if num else ""}>{label}</th>'
+                   for label, num in cols)
+    body = "".join(
+        "<tr>" + "".join(f'<td{" class=num" if num else ""}>{cell}</td>'
+                         for (_, num), cell in zip(cols, row)) + "</tr>" for row in rows)
+    return (f'<div class="tablewrap tablewrap--free"><table class="dt"><caption class="sr-only">'
+            f'{esc(caption)}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody>'
+            f'</table></div>')
+
+
+# --------------------------------------------------------------------------- the shell
+
+
+def _gpu_summary() -> dict | None:
+    path = DOCS_DIR / "data" / "gpu.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _status(g: dict | None) -> str:
+    if not g:
+        return ('<p class="status"><span class="status__dot" data-state="stale" aria-hidden="true">'
+                '</span><span class="status__label">No data</span></p>')
+    names = {"AWS": "AWS", "Azure": "Azure", "GCP": "Google"}
+    prov = g.get("providers", {})
+    stale = [f"{names[p]} from {v['week']}" for p, v in prov.items() if not v.get("current")]
+    current = [names[p] for p, v in prov.items() if v.get("current")]
+    state, label = ("stale", "Partial") if stale else ("good", "Live")
+    text = (f"week of {g['newest_week']} · " + ", ".join(current) + " current"
+            + (" · " + ", ".join(stale) if stale else "")
+            + f" · {g['latest_points']:,} GPU prices")
+    return (f'<p class="status"><span class="status__dot" data-state="{state}" aria-hidden="true">'
+            f'</span><span class="status__label">{label}</span>'
+            f'<span class="status__text">{esc(text)}</span></p>')
+
+
+def short_label(label: str) -> str:
+    """'8x A100 80GB node' -> '8x A100 80GB': the words before the first lower-case one."""
+    words = []
+    for w in label.split(" "):
+        if re.fullmatch(r"[a-z]+", w):
+            break
+        words.append(w)
+    return " ".join(words)
+
+
+def _ticker(g: dict | None) -> str:
+    """Cheapest on-demand price per GPU-hour for each machine class, host included."""
+    if not g:
+        return ""
+    cols = g["class_prices"]["cols"]
+    rows = [dict(zip(cols, r)) for r in g["class_prices"]["rows"]]
+    names = {"AWS": "AWS", "Azure": "Azure", "GCP": "Google"}
     items = []
-    for href, label, dek in SURFACES:
-        current = ' aria-current="page"' if href == active else ""
-        items.append(f'<li class="rail__item"{current}><a href="{href}">{label}</a>'
-                     f'<span class="rail__dek">{dek}</span></li>')
-    return (
-        '<nav class="rail" aria-label="Sections">'
-        '<p class="rail__mast">Multi-Cloud AI Infrastructure &middot; five surfaces</p>'
-        f'<ul class="rail__list">{"".join(items)}</ul>'
-        "</nav>"
-    )
+    for c in g["classes"]:
+        od = [r for r in rows if r["class_id"] == c["id"] and r["price_type"] == "ondemand"]
+        if not od:
+            continue
+        best = min(od, key=lambda r: r["price_per_gpu"])
+        short = short_label(c["label"])
+        items.append(
+            f'<li class="ticker__item"><span>{esc(short)}</span>'
+            f'<span class="pdot pdot--{best["provider"]}" aria-hidden="true"></span>'
+            f'<span>{names[best["provider"]]}</span><b>${best["price_per_gpu"]:,.2f}</b>'
+            f'<span>{esc(best["region"])}</span></li>')
+    if not items:
+        return ""
+    lst = "".join(items)
+    return ('<div class="ticker" role="region" aria-label="Cheapest on-demand price per '
+            'GPU-hour by machine class, host included" tabindex="0"><div class="ticker__track">'
+            f'<ul class="ticker__list">{lst}</ul>'
+            f'<ul class="ticker__list" aria-hidden="true">{lst}</ul></div></div>')
 
 
-def page(*, slug: str, title: str, description: str, kicker: str, headline: str,
-         standfirst: str, byline: str, body: str) -> str:
+def _asset_version() -> str:
+    h = hashlib.sha1()
+    for name in ("site.css", "site.js", "gpu.js", "trends.js", "cloud.js", "report.js"):
+        p = DOCS_DIR / "assets" / name
+        if p.exists():
+            h.update(p.read_bytes())
+    return h.hexdigest()[:10]
+
+
+ICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22>"
+        "<rect width=%2232%22 height=%2232%22 fill=%22%230a0e15%22/>"
+        "<rect x=%226%22 y=%229%22 width=%2220%22 height=%223%22 fill=%22%23e9ebef%22/>"
+        "<rect x=%226%22 y=%2215%22 width=%2214%22 height=%223%22 fill=%22%23e9ebef%22/>"
+        "<rect x=%226%22 y=%2221%22 width=%229%22 height=%223%22 fill=%22%23e9ebef%22/></svg>")
+
+
+def page(*, slug: str, title: str, description: str, headline: str, lede: str, body: str,
+         meta: str | None = None, scripts: tuple[str, ...] = ()) -> str:
+    g = _gpu_summary()
+    v = _asset_version()
     built = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    icon = ('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 '
-            'viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 '
-            'fill=%22%23FCFCFB%22/><rect x=%2214%22 y=%2244%22 width=%2272%22 '
-            'height=%2212%22 fill=%22%23C00019%22/></svg>')
+    tabs = "".join(
+        f'<a class="tab" href="{href}" data-key="{i}"'
+        + (' aria-current="page"' if href == slug else "")
+        + f'><kbd aria-hidden="true">{i}</kbd>{label}</a>'
+        for i, (href, label) in enumerate(PAGES, start=1))
+    meta_html = f'<p class="meta">{meta}</p>' if meta else ""
+    page_js = "".join(f'<script src="assets/{s}?v={v}" defer></script>' for s in scripts)
+    week = g["newest_week"] if g else "—"
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{description}">
-<link rel="icon" href="{icon}">
-{FONTS}
-<style>{CSS}</style></head><body>
-<div class="shell">
-{rail(slug)}
-<header class="head">
-  <p class="kicker">{kicker}</p>
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="{ICON}">
+<script>try{{if(localStorage.getItem("mcai-theme")==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="assets/site.css?v={v}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar__top">
+    <a class="wordmark" href="index.html">Multi-Cloud AI Infrastructure</a>
+    {_status(g)}
+    <button type="button" class="btn" data-theme-toggle aria-pressed="false">Light</button>
+  </div>
+  <nav class="tabs" aria-label="Pages">{tabs}</nav>
+  {_ticker(g)}
+</header>
+<main id="main" class="shell">
+<header class="pagehead">
   <h1>{headline}</h1>
-  <p class="standfirst">{standfirst}</p>
-  <p class="byline">{byline} &middot; rebuilt {built} &middot;
-     <a href="{REPO}">method</a></p>
+  <p class="lede">{lede}</p>
+  {meta_html}
 </header>
 {body}
-<footer>
-  Multi-Cloud AI Infrastructure Market Analysis, by Che-Wei (Jarvis) Lee &middot;
-  <a href="{REPO}">source</a>. Prices and financials are collected by an automated pipeline;
-  every figure on this page is computed from the committed dataset at build time, and the
-  caveats live in the captions rather than the footnotes.
-</footer>
-</div></body></html>"""
+</main>
+<footer class="foot"><div class="foot__inner">
+  <p>Multi-Cloud AI Infrastructure Analysis, by Che-Wei (Jarvis) Lee ·
+  <a href="{REPO}">source on GitHub</a><br>List prices from each provider's public pricing API,
+  collected by an automated pipeline. Negotiated and committed-use discounts are not
+  reflected.</p>
+  <p class="foot__right">Built {built} · data through the week of {week}<br>
+  Keys 1–7 switch pages · <a href="{REPO}/tree/main/data">the dataset</a></p>
+</div></footer>
+<script src="{PLOTLY_JS}" defer></script>
+<script src="assets/site.js?v={v}" defer></script>
+{page_js}
+</body>
+</html>"""
+
+
+def write(slug: str, html_text: str) -> None:
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    (DOCS_DIR / slug).write_text(html_text, encoding="utf-8")
+    print(f"page -> docs/{slug}")
