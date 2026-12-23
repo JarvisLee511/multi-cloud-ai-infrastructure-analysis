@@ -12,9 +12,7 @@ import os
 import re
 import subprocess
 
-import requests
-
-from common import finalize
+from common import finalize, http_get
 from labels import gcp_price_type
 
 COMPUTE_SERVICE = "services/6F81-5844-456A"  # Compute Engine
@@ -78,9 +76,7 @@ def fetch():
     while True:
         if page_token:
             params["pageToken"] = page_token
-        resp = requests.get(API, params=params, headers=headers, timeout=120)
-        resp.raise_for_status()
-        payload = resp.json()
+        payload = http_get(API, params=params, headers=headers, timeout=120, label="GCP").json()
         for sku in payload.get("skus", []):
             cat = sku.get("category") or {}
             if cat.get("resourceGroup") != "GPU":

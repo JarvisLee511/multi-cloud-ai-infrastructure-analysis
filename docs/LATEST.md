@@ -1,4 +1,4 @@
-# GPU pricing snapshot — 2026-12-21
+# GPU pricing snapshot — week of 2026-12-21
 
 5,755 price points · 206 regions · 1067 SKUs across AWS / Azure / GCP.
 

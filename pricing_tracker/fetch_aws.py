@@ -9,9 +9,7 @@ chips (Trainium, Inferentia) as GPU = 0, so those are counted from the instance 
 """
 from __future__ import annotations
 
-import requests
-
-from common import finalize
+from common import finalize, http_get
 from labels import aws_accelerators, aws_model
 
 URL = "https://instances.vantage.sh/instances.json"
@@ -30,9 +28,7 @@ def _spot_price(linux: dict):
 
 
 def fetch():
-    resp = requests.get(URL, timeout=300)
-    resp.raise_for_status()
-    instances = resp.json()
+    instances = http_get(URL, timeout=300, label="AWS").json()
 
     rows = []
     for inst in instances:

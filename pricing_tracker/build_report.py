@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 
-from common import DOCS_DIR
+from common import DOCS_DIR, latest as latest_by_provider, weekly
 import labels
 import theme
 
@@ -155,15 +155,15 @@ def fig_regional(latest: pd.DataFrame, model: str = "H100"):
 def fig_history(history: pd.DataFrame):
     d = _ondemand_per_gpu(history)
     d = d[d["gpu_model"].isin(HISTORY_MODELS)]
-    med = (d.groupby(["snapshot_date", "provider", "gpu_model"], as_index=False)
+    med = (d.groupby(["week_of", "provider", "gpu_model"], as_index=False)
             ["price_usd_per_gpu_hour"].median())
     fig = px.line(
-        med, x="snapshot_date", y="price_usd_per_gpu_hour", color="provider",
+        med, x="week_of", y="price_usd_per_gpu_hour", color="provider",
         facet_col="gpu_model", facet_col_wrap=3, markers=True,
         color_discrete_map=COLORS,
         category_orders={"gpu_model": HISTORY_MODELS},
         labels={"price_usd_per_gpu_hour": "Median USD / GPU-hour",
-                "snapshot_date": "", "provider": ""},
+                "week_of": "", "provider": ""},
         title="Price history — median on-demand USD per GPU-hour (one point per weekly snapshot)",
     )
     fig.update_layout(legend=dict(orientation="h", y=1.12), height=560)
@@ -173,6 +173,7 @@ def fig_history(history: pd.DataFrame):
 
 def kpi_cards(latest: pd.DataFrame) -> str:
     cards = []
+    newest = latest["week_of"].max()
     for provider in ("AWS", "Azure", "GCP"):
         d = latest[latest["provider"] == provider]
         if d.empty:
@@ -180,12 +181,15 @@ def kpi_cards(latest: pd.DataFrame) -> str:
         h100 = _ondemand_per_gpu(d)
         h100 = h100[h100["gpu_model"] == "H100"]
         floor = f"${h100['price_usd_per_gpu_hour'].min():,.2f}" if not h100.empty else "—"
+        week = d["week_of"].iloc[0]
+        stale = (f"<p class='sub'>as of the week of {week}: this week's fetch has not "
+                 f"succeeded yet</p>" if week < newest else "")
         cards.append(
             f"<div><h3 class='is-{provider.lower()}'>{provider}</h3>"
             f"<p class='big'>{floor}</p>"
             f"<p class='sub'>cheapest H100 per GPU-hour</p>"
             f"<p class='sub'>{d['region'].nunique()} regions · "
-            f"{d['sku'].nunique()} GPU SKUs</p></div>")
+            f"{d['sku'].nunique()} GPU SKUs</p>{stale}</div>")
     return "<div class='figures'>" + "".join(cards) + "</div>"
 
 
@@ -195,7 +199,7 @@ def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0) -> 
     floor = (d.groupby(["gpu_model", "provider"])["price_usd_per_gpu_hour"]
               .min().unstack("provider").reindex(FLAGSHIP_ORDER).dropna(how="all"))
     lines = [
-        f"# GPU pricing snapshot — {snapshot_date}",
+        f"# GPU pricing snapshot — week of {snapshot_date}",
         "",
         f"{len(latest):,} price points · "
         f"{latest['region'].nunique()} regions · "
@@ -226,11 +230,12 @@ def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0) -> 
 def build(history: pd.DataFrame) -> None:
     flagged = labels.implausible(history)
     n_excluded_all = int(flagged.sum())
-    snapshot_date = history["snapshot_date"].max()
-    n_excluded_latest = int((flagged & (history["snapshot_date"] == snapshot_date)).sum())
-    history = history.loc[~flagged]
-    latest = history[history["snapshot_date"] == snapshot_date]
-    n_snapshots = history["snapshot_date"].nunique()
+    marked = latest_by_provider(weekly(history.assign(implausible=flagged)))
+    n_excluded_latest = int(marked["implausible"].sum())
+    history = weekly(history.loc[~flagged])
+    latest = latest_by_provider(history)
+    snapshot_date = history["week_of"].max()
+    n_snapshots = history["week_of"].nunique()
 
     figs = [fig_map(latest), fig_continent(latest),
             fig_latest_floor(latest), fig_spot_discount(latest)]
@@ -272,21 +277,23 @@ GPU-hour, not $4.20, against $6.88 at AWS and $6.98 at Azure: the most expensive
 not the cheapest. Every snapshot on this page has been re-labelled from the SKU descriptions. AWS's
 Trainium and Inferentia chips are missing from 2026-07-13 to 2026-11-02 because the upstream
 dataset stopped counting them as accelerators; they are now counted from the instance family.
-There is no snapshot for the week of 2026-10-05: the scheduled run never started, and the
-workflow now retries midweek when a Monday run is missed.</p>"""
+There is no snapshot for the week of 2026-10-05: the scheduled run never started. Azure is
+missing for the weeks of 2026-11-30 and 2026-12-07: its price API rate-limited the run (HTTP 429)
+and nothing retried. The tracker now waits out rate limits, and a daily run collects any
+provider still missing for the week, so one failed fetch no longer costs a week.</p>"""
 
     html = theme.page(
         slug="index.html",
         title="AI Cloud GPU Pricing Tracker — AWS, Azure and Google Cloud",
         description=(f"GPU and accelerator list prices across AWS, Azure and Google Cloud, "
-                     f"re-collected weekly. Latest snapshot {snapshot_date}, "
-                     f"{n_snapshots} snapshots since collection began."),
+                     f"re-collected weekly. Latest: week of {snapshot_date}, "
+                     f"{n_snapshots} weeks since collection began."),
         kicker="Live pricing",
         headline="What an hour of GPU costs, across three clouds",
         standfirst=("Re-collected every week from each provider's own pricing API, and kept "
                     "so the series grows. The interesting number is not today's floor but "
                     "which way it is moving."),
-        byline=(f"Snapshot {snapshot_date} &middot; {n_snapshots} weekly "
+        byline=(f"Week of {snapshot_date} &middot; {n_snapshots} weekly "
                 f"snapshot{'s' if n_snapshots != 1 else ''} collected"),
         body=body,
     )

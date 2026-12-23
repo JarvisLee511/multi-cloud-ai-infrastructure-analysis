@@ -2,9 +2,23 @@ name: Weekly GPU pricing tracker
 
 on:
   schedule:
-    - cron: "0 13 * * 1"   # every Monday 13:00 UTC
-    - cron: "0 13 * * 3"   # Wednesday retry, only if Monday's snapshot never landed
-  workflow_dispatch: {}     # allow manual runs from the Actions tab
+    # Every day at an off-peak minute. Each run collects only the datasets that have no
+    # snapshot for the current ISO week (pricing_tracker/collection_plan.py), so Monday's run
+    # collects everything and Tuesday to Sunday retry whatever failed. Prices are
+    # point-in-time: a week that is not collected is gone for good (2026-10-05: runner never
+    # started; Azure 2026-12-01 and 12-08: rate-limited with no retry). GitHub also starts
+    # top-of-the-hour schedules hours late, so the minute is deliberately not :00.
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      datasets:
+        description: "missing (default), all, or a list such as azure,gcp"
+        required: false
+        default: missing
+
+concurrency:
+  group: pricing-tracker
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -15,42 +29,49 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Prices are point-in-time: a missed week can never be collected later. Monday's run
-      # was dropped once (2026-10-05, runner never started), so Wednesday checks for it.
-      - name: Decide whether this run is needed
-        id: gate
+      - name: Plan this run
+        id: plan
+        env:
+          REQUEST: ${{ github.event.inputs.datasets || 'missing' }}
         run: |
-          latest=$(ls data/pricing_history | sort | tail -1 | cut -c1-10)
-          age=$(( ( $(date -u +%s) - $(date -u -d "$latest" +%s) ) / 86400 ))
-          if [ "${{ github.event.schedule }}" = "0 13 * * 3" ] && [ "$age" -lt 6 ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Latest snapshot $latest is $age days old; no retry needed."
+          todo=$(python3 pricing_tracker/collection_plan.py "$REQUEST")
+          echo "datasets=$todo" >> "$GITHUB_OUTPUT"
+          if [ -z "$todo" ]; then
+            echo "Every dataset already has this week's snapshot; nothing to do."
           else
-            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Collecting: $todo"
           fi
 
       - uses: actions/setup-python@v6
-        if: steps.gate.outputs.run == 'true'
+        if: steps.plan.outputs.datasets != ''
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        if: steps.gate.outputs.run == 'true'
+        if: steps.plan.outputs.datasets != ''
         run: pip install -r pricing_tracker/requirements.txt
 
       - name: Fetch prices and rebuild report
-        if: steps.gate.outputs.run == 'true'
+        if: steps.plan.outputs.datasets != ''
         working-directory: pricing_tracker
         env:
           GCP_API_KEY: ${{ secrets.GCP_API_KEY }}   # optional; GCP is skipped if absent
-        run: python run_all.py
+          DATASETS: ${{ steps.plan.outputs.datasets }}
+        run: python run_all.py --datasets "$DATASETS"
 
       - name: Commit snapshot and report
         # commit whatever fetched OK even when validation flags the run red
-        if: always() && steps.gate.outputs.run == 'true'
+        if: always() && steps.plan.outputs.datasets != ''
+        env:
+          DATASETS: ${{ steps.plan.outputs.datasets }}
         run: |
           git config user.name "Che-Wei Lee"
           git config user.email "lee.chew@northeastern.edu"
           git add data docs
-          git diff --cached --quiet || git commit -m "Weekly GPU pricing snapshot $(date -u +%F)"
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+            exit 0
+          fi
+          git commit -m "Weekly GPU pricing snapshot $(date -u +%F) ($DATASETS)"
+          git pull --rebase
           git push

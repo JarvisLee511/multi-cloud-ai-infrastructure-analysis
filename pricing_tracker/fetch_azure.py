@@ -6,13 +6,20 @@ Covers the N-series GPU families (NC/ND/NV/NG), Linux, pay-as-you-go + Spot.
 from __future__ import annotations
 
 import re
+import time
 
-import requests
-
-from common import finalize
+from common import finalize, http_get
 from labels import AZURE_GPU_COUNT
 
 API = "https://prices.azure.com/api/retail/prices"
+
+# The API allows about ten requests per rolling minute per caller and reports the budget
+# in these headers. GitHub runners share IP addresses, so the budget can be spent before
+# our first request; on 2026-12-01 and 2026-12-08 the fetch died on a 429 and both weeks of
+# Azure prices were lost. Now a spent budget is waited out (here) and a 429 is retried
+# after the delay the API asks for (common.http_get).
+REMAINING_HEADER = "x-ms-ratelimit-remaining-retailPrices-requests"
+RETRY_AFTER_HEADER = "x-ms-ratelimit-retailPrices-retry-after"
 
 FILTER = (
     "serviceName eq 'Virtual Machines' and priceType eq 'Consumption' and ("
@@ -55,14 +62,38 @@ def classify_model(arm_sku: str, product: str) -> str | None:
     return None
 
 
+def pace(resp, sleep=time.sleep) -> float:
+    """Wait out the rate-limit window when the response says the budget is spent."""
+    try:
+        remaining = int(resp.headers.get(REMAINING_HEADER, "10"))
+    except ValueError:
+        return 0.0
+    if remaining > 1:
+        return 0.0
+    try:
+        wait = float(resp.headers.get(RETRY_AFTER_HEADER, "60")) + 1
+    except ValueError:
+        wait = 61.0
+    sleep(wait)
+    return wait
+
+
+def pages(filter_expr: str, label: str = "Azure"):
+    """Yield every page of Items for an OData filter, staying inside the rate limit."""
+    url, params = API, {"$filter": filter_expr, "currencyCode": "USD"}
+    while url:
+        resp = http_get(url, params=params, timeout=120, label=label)
+        payload = resp.json()
+        yield payload.get("Items", [])
+        url, params = payload.get("NextPageLink"), None
+        if url:
+            pace(resp)
+
+
 def fetch():
     rows = []
-    url, params = API, {"$filter": FILTER, "currencyCode": "USD"}
-    while url:
-        resp = requests.get(url, params=params, timeout=120)
-        resp.raise_for_status()
-        payload = resp.json()
-        for item in payload.get("Items", []):
+    for items in pages(FILTER):
+        for item in items:
             product = item.get("productName", "")
             sku_name = item.get("skuName", "")
             if "Windows" in product or "Low Priority" in sku_name:
@@ -83,7 +114,6 @@ def fetch():
                 "price_type": "spot" if sku_name.endswith("Spot") else "ondemand",
                 "price_usd_hour": item.get("retailPrice"),
             })
-        url, params = payload.get("NextPageLink"), None
     return finalize(rows, provider="Azure", source="prices.azure.com retail API")
 
 

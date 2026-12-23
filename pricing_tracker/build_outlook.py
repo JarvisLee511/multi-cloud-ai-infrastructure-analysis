@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from common import DOCS_DIR, REPO_ROOT, load_history
+from common import DOCS_DIR, REPO_ROOT, latest as latest_by_provider, load_history
 import theme
 
 MARKET_DIR = REPO_ROOT / "data" / "market_history"
@@ -163,7 +163,7 @@ def backtest(df: pd.DataFrame, window: int = 8, folds: int = 6) -> str:
 
 def momentum_index() -> tuple[pd.DataFrame, str]:
     prices = load_history()
-    latest = prices[prices["snapshot_date"] == prices["snapshot_date"].max()]
+    latest = latest_by_provider(prices)
     od = latest[(latest["price_type"] == "ondemand")]
 
     fin = _fin()
@@ -224,7 +224,7 @@ def buyers_guide() -> str:
     """The 'so what' — data-driven guidance for a GPU-compute buyer,
     every claim computed from the latest snapshot."""
     prices = load_history()
-    latest = prices[prices["snapshot_date"] == prices["snapshot_date"].max()]
+    latest = latest_by_provider(prices)
     od = latest[(latest["price_type"] == "ondemand")
                 & latest["price_usd_per_gpu_hour"].notna()]
     h100 = od[od["gpu_model"] == "H100"].groupby("provider")["price_usd_per_gpu_hour"].min()
@@ -325,15 +325,15 @@ is exactly what happened.{azure_note}</div>""")
 
 def pulse(df: pd.DataFrame, fits: dict) -> str:
     prices = load_history()
-    snaps = sorted(prices["snapshot_date"].unique())
-    latest = prices[prices["snapshot_date"] == snaps[-1]]
+    weeks = sorted(prices["week_of"].unique())
+    latest = latest_by_provider(prices)
     od = latest[(latest["price_type"] == "ondemand")
                 & latest["price_usd_per_gpu_hour"].notna()]
     h100 = od[od["gpu_model"] == "H100"].groupby("provider")["price_usd_per_gpu_hour"].min()
 
     move = ""
-    if len(snaps) >= 2:
-        prev = prices[prices["snapshot_date"] == snaps[-2]]
+    if len(weeks) >= 2:
+        prev = prices[prices["week_of"] == weeks[-2]]
         prev_h100 = (prev[(prev["price_type"] == "ondemand") & (prev["gpu_model"] == "H100")]
                      .groupby("provider")["price_usd_per_gpu_hour"].min())
         deltas = ((h100 - prev_h100) / prev_h100 * 100).dropna().round(1)

@@ -3,13 +3,24 @@
 Every fetcher returns a pandas DataFrame with the columns in SCHEMA, one row
 per (region, SKU, price_type). Prices are USD per hour. price_usd_per_gpu_hour
 is filled only when the GPU count for the SKU is known.
+
+Snapshots are files named by the UTC day they were collected. Reports work in weeks:
+`week_of` is the Monday of the collection day's ISO week, and each provider contributes
+one snapshot per week (see `weekly`). That keeps the series evenly spaced when GitHub
+starts a scheduled run hours late, and lets a provider that failed on Monday be collected
+later in the same week without displacing the others.
 """
 from __future__ import annotations
 
 import datetime as dt
+import email.utils
+import random
+import sys
+import time
 from pathlib import Path
 
 import pandas as pd
+import requests
 
 import labels
 
@@ -19,7 +30,7 @@ CONSOLIDATED_CSV = REPO_ROOT / "data" / "gpu_price_history.csv"
 DOCS_DIR = REPO_ROOT / "docs"
 
 SCHEMA = [
-    "snapshot_date",   # YYYY-MM-DD (UTC)
+    "snapshot_date",   # YYYY-MM-DD (UTC) the prices were collected
     "provider",        # AWS | Azure | GCP
     "region",          # provider-native region code
     "sku",             # instance type / ARM SKU / billing SKU description
@@ -31,9 +42,71 @@ SCHEMA = [
     "source",          # data source identifier
 ]
 
+# --------------------------------------------------------------------------- HTTP
+
+RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
+def _retry_after(resp: requests.Response) -> float | None:
+    """Seconds the server asked us to wait: the standard Retry-After header or a vendor
+    variant such as Azure's x-ms-ratelimit-retailPrices-retry-after."""
+    for name, value in resp.headers.items():
+        if not name.lower().endswith("retry-after"):
+            continue
+        try:
+            return max(0.0, float(value))
+        except ValueError:
+            pass
+        try:
+            when = email.utils.parsedate_to_datetime(value)
+        except (TypeError, ValueError):
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=dt.timezone.utc)
+        return max(0.0, (when - dt.datetime.now(dt.timezone.utc)).total_seconds())
+    return None
+
+
+def http_get(url: str, *, params=None, headers=None, timeout: float = 120,
+             attempts: int = 6, label: str = "", sleep=time.sleep) -> requests.Response:
+    """GET with retries for rate limits (429), server errors and dropped connections.
+
+    Waits as long as the server asks (Retry-After) or backs off exponentially, so a
+    throttled API costs a few minutes instead of a week of data."""
+    for attempt in range(1, attempts + 1):
+        try:
+            resp = requests.get(url, params=params, headers=headers, timeout=timeout)
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            if attempt == attempts:
+                raise
+            wait = min(2 ** attempt, 60) + random.uniform(0, 1)
+            print(f"[{label}] {type(exc).__name__}; retry {attempt}/{attempts - 1} "
+                  f"in {wait:.0f}s", file=sys.stderr)
+            sleep(wait)
+            continue
+        if resp.status_code not in RETRY_STATUS or attempt == attempts:
+            resp.raise_for_status()
+            return resp
+        asked = _retry_after(resp)
+        wait = (asked + 1) if asked is not None else min(2 ** attempt * 5, 120)
+        wait += random.uniform(0, 2)
+        print(f"[{label}] HTTP {resp.status_code}; retry {attempt}/{attempts - 1} "
+              f"in {wait:.0f}s", file=sys.stderr)
+        sleep(wait)
+    raise RuntimeError("unreachable")
+
+
+# --------------------------------------------------------------------------- snapshots
+
 
 def today_utc() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+
+
+def week_of(date: str | dt.date) -> str:
+    """Monday (ISO week start) of a YYYY-MM-DD date, as YYYY-MM-DD."""
+    day = dt.date.fromisoformat(str(date)[:10])
+    return (day - dt.timedelta(days=day.weekday())).isoformat()
 
 
 def finalize(rows: list[dict], provider: str, source: str) -> pd.DataFrame:
@@ -77,6 +150,29 @@ def consolidate() -> pd.DataFrame:
     return df
 
 
+def weekly(history: pd.DataFrame) -> pd.DataFrame:
+    """One snapshot per provider per ISO week, with a `week_of` column.
+
+    When a provider was collected twice in one week (a manual re-run, or 2026-07-27 and
+    2026-07-30), the first collection of the week is kept, the one nearest the schedule."""
+    df = history.copy()
+    df["week_of"] = df["snapshot_date"].map(week_of)
+    first = df.groupby(["provider", "week_of"])["snapshot_date"].transform("min")
+    return df.loc[df["snapshot_date"] == first].reset_index(drop=True)
+
+
+def latest(history: pd.DataFrame) -> pd.DataFrame:
+    """Each provider's most recent weekly snapshot.
+
+    Normally all three share the latest week. If one provider's fetch failed all week, its
+    previous week stands in (its rows keep their own `week_of`, so a page can say so)
+    instead of the provider vanishing from every chart, as Azure did on 2026-12-01."""
+    wk = history if "week_of" in history else weekly(history)
+    last = wk.groupby("provider")["week_of"].transform("max")
+    return wk.loc[wk["week_of"] == last].reset_index(drop=True)
+
+
 def load_history() -> pd.DataFrame:
-    """The consolidated history, minus prices that fail the plausibility check."""
-    return labels.plausible(pd.read_csv(CONSOLIDATED_CSV))
+    """The consolidated history, one snapshot per provider-week, minus prices that fail the
+    plausibility check."""
+    return weekly(labels.plausible(pd.read_csv(CONSOLIDATED_CSV)))
