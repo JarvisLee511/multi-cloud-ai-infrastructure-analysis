@@ -23,7 +23,10 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from common import DOCS_DIR, REPO_ROOT, latest as latest_by_provider, load_history
+from common import DOCS_DIR, REPO_ROOT, latest as latest_by_provider, load_general, load_history
+import classes
+import insights
+import regions
 import theme
 
 MARKET_DIR = REPO_ROOT / "data" / "market_history"
@@ -161,10 +164,16 @@ def backtest(df: pd.DataFrame, window: int = 8, folds: int = 6) -> str:
             + body + "</table></div>")
 
 
+def _class_latest(prices: pd.DataFrame) -> pd.DataFrame:
+    return insights.latest_primary(classes.class_prices(prices, load_general()))
+
+
 def momentum_index() -> tuple[pd.DataFrame, str]:
     prices = load_history()
     latest = latest_by_provider(prices)
-    od = latest[(latest["price_type"] == "ondemand")]
+    od = regions.primary(regions.annotate(latest[(latest["price_type"] == "ondemand")]))
+    node = _class_latest(prices)
+    node = node[(node["class_id"] == "8x-h100") & (node["price_type"] == "ondemand")]
 
     fin = _fin()
     cap = pd.read_csv(MARKET_DIR / "quarterly_capex.csv").sort_values("quarter")
@@ -176,7 +185,7 @@ def momentum_index() -> tuple[pd.DataFrame, str]:
     for p in ("AWS", "Azure", "GCP"):
         d = od[od["provider"] == p]
         frontier = d[d["gpu_model"].isin(FRONTIER)]
-        fr_price = frontier["price_usd_per_gpu_hour"].dropna()
+        fr_price = node.loc[node["provider"] == p, "price_per_gpu"]
         col = cap_map[p]
         capex_growth = cap[col].tail(4).sum() / cap[col].iloc[-8:-4].sum() - 1
         f = fin[fin["provider"] == p].dropna(subset=["revenue_musd"])
@@ -187,7 +196,7 @@ def momentum_index() -> tuple[pd.DataFrame, str]:
         rows[p] = {
             "GPU breadth (models)": d["gpu_model"].nunique(),
             "Frontier reach (regions)": frontier["region"].nunique(),
-            "Frontier price ($/GPU-hr, median)": fr_price.median(),
+            "Frontier price ($/GPU-hr, median)": fr_price.median(),  # 8x H100 node
             "Capex acceleration (YoY %)": capex_growth * 100,
             "Cloud revenue growth (YoY %)": growth,
         }
@@ -225,33 +234,31 @@ def buyers_guide() -> str:
     every claim computed from the latest snapshot."""
     prices = load_history()
     latest = latest_by_provider(prices)
-    od = latest[(latest["price_type"] == "ondemand")
-                & latest["price_usd_per_gpu_hour"].notna()]
-    h100 = od[od["gpu_model"] == "H100"].groupby("provider")["price_usd_per_gpu_hour"].min()
+    node = _class_latest(prices)
+    node = node[(node["class_id"] == "8x-h100") & (node["price_type"] == "ondemand")]
+    h100 = node.groupby("provider")["price_per_gpu"].min()
     cheapest = h100.idxmin()
 
-    sp = latest[latest["price_usd_per_gpu_hour"].notna()]
-    pair = (sp[sp["price_type"] == "ondemand"].merge(
-        sp[sp["price_type"] == "spot"],
-        on=["provider", "region", "sku", "gpu_model"], suffixes=("_od", "_sp")))
-    pair = pair[pair["price_usd_hour_od"] > 0]
-    pair["disc"] = 1 - pair["price_usd_hour_sp"] / pair["price_usd_hour_od"]
-    disc = pair.groupby("provider")["disc"].median()
+    pair = insights.spot_pairs(latest)
+    disc = pair[pair["gpu_model"].isin(FRONTIER)].groupby("provider")["discount"].median()
     best_spot = disc.idxmax()
 
-    regions = od.groupby("provider")["region"].nunique()
-    widest = regions.idxmax()
+    od = regions.primary(regions.annotate(latest[latest["price_type"] == "ondemand"]))
+    footprint = od.groupby("provider")["region"].nunique()
+    widest = footprint.idxmax()
 
     return f"""
 <h2>If you are buying GPU compute today</h2>
 <div class="why"><ul>
-<li><b>Bursty training, price-sensitive:</b> {cheapest} has the lowest H100 list floor
-(${h100[cheapest]:,.2f}/GPU-hr{', GPU-only SKU — add host-VM cost' if cheapest == 'GCP' else ''});
-combine with {best_spot}'s spot/preemptible tier, which carries the deepest median discount
-({disc[best_spot]:.0%}) if your jobs checkpoint well.</li>
-<li><b>Latency / data-residency constrained:</b> {widest} offers GPU compute in the most
-regions ({regions[widest]}) — the widest footprint for compliance-bound workloads
-(see the <a href="regional.html">regional deep-dive</a> for the China exception).</li>
+<li><b>Bursty training, price-sensitive:</b> {cheapest} has the lowest list price for an
+8x H100 node, ${h100[cheapest]:,.2f} per GPU-hour with the host VM included (like for like:
+{", ".join(f"{p} ${v:,.2f}" for p, v in h100.items() if p != cheapest)}). Combine with
+{best_spot}'s spot tier, which carries the deepest median discount on frontier GPUs
+({disc[best_spot]:.0%} off on-demand) if your jobs checkpoint well.</li>
+<li><b>Latency / data-residency constrained:</b> {widest} sells GPU compute in the most full
+regions ({footprint[widest]}, edge zones not counted): the widest footprint for
+compliance-bound workloads (see the <a href="regional.html">regional deep-dive</a> for the
+China exception).</li>
 <li><b>Negotiating leverage:</b> regional price dispersion is real — the same GPU lists at
 materially different prices across regions (tracker, dispersion chart). If your workload is
 region-flexible, quote the cheapest region's floor in negotiations; list prices are ceilings,
@@ -325,20 +332,34 @@ is exactly what happened.{azure_note}</div>""")
 
 def pulse(df: pd.DataFrame, fits: dict) -> str:
     prices = load_history()
-    weeks = sorted(prices["week_of"].unique())
     latest = latest_by_provider(prices)
-    od = latest[(latest["price_type"] == "ondemand")
-                & latest["price_usd_per_gpu_hour"].notna()]
-    h100 = od[od["gpu_model"] == "H100"].groupby("provider")["price_usd_per_gpu_hour"].min()
+    node = _class_latest(prices)
+    node = node[(node["class_id"] == "8x-h100") & (node["price_type"] == "ondemand")]
+    h100 = node.groupby("provider")["price_per_gpu"].min()
 
-    move = ""
-    if len(weeks) >= 2:
-        prev = prices[prices["week_of"] == weeks[-2]]
-        prev_h100 = (prev[(prev["price_type"] == "ondemand") & (prev["gpu_model"] == "H100")]
-                     .groupby("provider")["price_usd_per_gpu_hour"].min())
-        deltas = ((h100 - prev_h100) / prev_h100 * 100).dropna().round(1)
-        move = "<li>Cheapest-H100 moves since last snapshot: " + ", ".join(
-            f"{p} {v:+.1f}%" for p, v in deltas.items()) + "</li>"
+    idx = insights.price_index(prices)
+    last = idx.sort_values("week_of").groupby(["provider", "price_type"]).tail(1)
+    moves = []
+    for r in last.itertuples():
+        if pd.notna(r.relative) and r.matched:
+            moves.append(f"{r.provider} {'spot' if r.price_type == 'spot' else 'on-demand'} "
+                         f"{(r.relative - 1) * 100:+.1f}% ({int(r.changed)} of "
+                         f"{int(r.matched)} prices changed)")
+    move = ("<li>Week-over-week, same SKU in the same region: " + "; ".join(moves) + ".</li>"
+            if moves else "")
+    tl = insights.timeline(prices)
+    newest = tl[tl["week_of"] == tl["week_of"].max()] if len(tl) else tl
+    launches = newest[newest["kind"].isin(["model launch", "region launch",
+                                           "model reaches region"])]
+    launch_li = (f"<li>New in the week of {newest['week_of'].iloc[0]}: " + "; ".join(
+        f"{r.provider} {r.subject}" for r in launches.head(6).itertuples())
+        + (f" and {len(launches) - 6} more" if len(launches) > 6 else "") + ".</li>"
+        if len(launches) else "")
+    weeks = latest.groupby("provider")["week_of"].first()
+    stale = weeks[weeks < weeks.max()]
+    health_li = ("<li>Data health: " + ", ".join(
+        f"{p}'s prices are from the week of {w} (this week's fetch has not succeeded yet)"
+        for p, w in stale.items()) + ".</li>" if len(stale) else "")
 
     lr = latest_revenue(df)
     quarters = {q for q, _, _ in lr.values()}
@@ -357,10 +378,11 @@ def pulse(df: pd.DataFrame, fits: dict) -> str:
                 f"growth gap, not a prediction.</li>" if cross else "")
     return f"""
 <ul>
-<li>Cheapest on-demand H100 per GPU-hour right now:
-{" · ".join(f"<b style='color:{COLORS[p]}'>{p} ${v:,.2f}</b>" for p, v in h100.items())}
-(GCP's GPU SKUs exclude the host VM — see tracker methodology).</li>
+<li>Cheapest 8x H100 node per GPU-hour right now, host VM included:
+{" · ".join(f"<b style='color:{COLORS[p]}'>{p} ${v:,.2f}</b>" for p, v in h100.items())}.</li>
 {move}
+{launch_li}
+{health_li}
 {rev_li}
 <li>Combined parent capex hit <b>${cap_total/1000:,.0f}B</b> in {cap['quarter']} —
 the AI buildout is still accelerating, not peaking.</li>
@@ -409,8 +431,9 @@ performer (=100) and weighted as shown; for frontier price, cheaper scores highe
 Frontier set: {", ".join(sorted(FRONTIER))}.</p>
 {index_table}
 <div class="note">Index-design caveats: components correlate (capex buys frontier regions),
-the price component inherits the bundling wedge (GCP's per-GPU SKUs exclude the host VM),
-and breadth counts SKU variety, not installed capacity. Weights are judgment calls — the
+frontier price is the median 8x H100 node price per GPU-hour across each provider's full
+regions (host VM included, so like for like), frontier reach counts full regions only, and
+breadth counts accelerator models, not installed capacity. Weights are judgment calls — the
 table shows raw values so you can re-weight.</div>"""
 
     html = theme.page(

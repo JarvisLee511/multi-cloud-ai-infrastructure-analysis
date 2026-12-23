@@ -39,10 +39,21 @@ def test_complete_week_needs_nothing_until_next_monday(tmp_path):
     assert collection_plan.missing(dt.date(2026, 12, 21), datasets) == ["aws", "azure", "gcp"]
 
 
-def test_gcp_host_file_does_not_count_as_gcp(tmp_path):
+def test_general_file_does_not_count_as_gpu_prices(tmp_path):
     datasets = _files(tmp_path, ["2026-12-21_aws.csv", "2026-12-21_azure.csv",
-                                 "2026-12-21_gcp-host.csv"])
+                                 "2026-12-21_gcp-general.csv"])
     assert collection_plan.missing(dt.date(2026, 12, 22), datasets) == ["gcp"]
+
+
+def test_general_datasets_are_planned_on_their_own(tmp_path):
+    for n in ["2026-12-21_aws-general.csv", "2026-12-21_gcp-general.csv"]:
+        (tmp_path / n).write_text("x")
+    datasets = {d: tmp_path for d in ("aws-general", "azure-general", "gcp-general")}
+    assert collection_plan.missing(dt.date(2026, 12, 22), datasets) == ["azure-general"]
+
+
+def test_every_planned_dataset_has_a_fetcher():
+    assert set(collection_plan.DATASETS) == set(run_all.FETCHERS)
 
 
 def test_resolve_accepts_lists_and_rejects_typos(tmp_path):
@@ -145,7 +156,10 @@ def test_catch_up_later_in_the_week_passes_the_gates():
     assert run_all.validate(pd.concat([monday, tuesday_azure], ignore_index=True)) == []
 
 
-def test_unmapped_regions_are_listed():
-    latest = pd.DataFrame({"provider": ["AWS", "AWS"], "region": ["us-east-1", "ap-southeast-7"]})
-    geo = pd.DataFrame({"provider": ["AWS"], "region": ["us-east-1"]})
-    assert run_all.unmapped_regions(latest, geo) == ["AWS ap-southeast-7"]
+def test_general_gate_flags_a_thin_snapshot():
+    rows = [("2026-12-21", "Azure", f"r{i}", "vm", "Standard_D4s_v5", "ondemand", "hour", 0,
+             0.2, "x") for i in range(5)]
+    general = pd.DataFrame(rows, columns=common.GENERAL_SCHEMA)
+    problems = run_all.validate_general(general)
+    assert any("Azure general: vm priced in 5 regions" in p for p in problems)
+    assert run_all.validate_general(None) == []

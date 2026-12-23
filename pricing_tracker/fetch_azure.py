@@ -31,7 +31,9 @@ FILTER = (
 
 # Order matters: first match wins (newest/most specific first).
 GPU_MODEL_PATTERNS = [
+    (re.compile(r"GB300", re.I), "GB300"),
     (re.compile(r"GB200", re.I), "GB200"),
+    (re.compile(r"RTXPRO6000|RTX PRO 6000", re.I), "RTX PRO 6000"),
     (re.compile(r"H200", re.I), "H200"),
     (re.compile(r"H100", re.I), "H100"),
     (re.compile(r"A100", re.I), "A100"),

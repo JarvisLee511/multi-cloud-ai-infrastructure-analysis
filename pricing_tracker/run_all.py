@@ -21,11 +21,21 @@ import collection_plan
 import fetch_aws
 import fetch_azure
 import fetch_gcp
+import fetch_general
 import labels
-from common import REPO_ROOT, consolidate, save_snapshot, weekly
+import regions
+from common import (consolidate, consolidate_general, save_general, save_snapshot,
+                    weekly)
 
-FETCHERS = {"aws": (fetch_aws, "AWS"), "azure": (fetch_azure, "Azure"), "gcp": (fetch_gcp, "GCP")}
-REGION_GEO_CSV = REPO_ROOT / "pricing_tracker" / "region_geo.csv"
+# dataset -> (fetch function, provider, saver)
+FETCHERS = {
+    "aws": (fetch_aws.fetch, "AWS", save_snapshot),
+    "azure": (fetch_azure.fetch, "Azure", save_snapshot),
+    "gcp": (fetch_gcp.fetch, "GCP", save_snapshot),
+    "aws-general": (fetch_general.fetch_aws_general, "AWS", save_general),
+    "azure-general": (fetch_general.fetch_azure_general, "Azure", save_general),
+    "gcp-general": (fetch_general.fetch_gcp_general, "GCP", save_general),
+}
 
 # Data-validation gates: if any fails, the run exits non-zero so the CI run
 # turns red and we notice — instead of silently committing thin/broken data.
@@ -87,16 +97,34 @@ def validate(history: pd.DataFrame) -> list[str]:
     return problems
 
 
-def unmapped_regions(latest: pd.DataFrame, geo: pd.DataFrame) -> list[str]:
-    """Regions selling GPUs that region_geo.csv does not know (new regions launch every few
-    months; twelve had piled up unmapped by 2026-12)."""
-    known = set(zip(geo["provider"], geo["region"]))
-    seen = latest[["provider", "region"]].drop_duplicates()
-    return sorted(f"{p} {r}" for p, r in zip(seen["provider"], seen["region"])
-                  if (p, r) not in known)
+# General prices: every provider should price each product in at least this many regions.
+GENERAL_MIN_REGIONS = {
+    "AWS": {"vm": 20, "storage": 20, "egress": 20},
+    "Azure": {"vm": 40, "storage": 40, "egress": 40},
+    "GCP": {"host_cpu": 30, "host_ram": 30, "storage": 30, "egress": 25},
+}
 
 
-def warnings(history: pd.DataFrame) -> list[str]:
+def validate_general(general: pd.DataFrame | None) -> list[str]:
+    """Checks on each provider's latest general-price snapshot."""
+    if general is None or general.empty:
+        return []
+    wk = weekly(general)
+    problems = []
+    for provider, products in GENERAL_MIN_REGIONS.items():
+        d = wk[wk["provider"] == provider]
+        if d.empty:
+            continue  # not collected yet; the planner will fetch it
+        d = d[d["week_of"] == d["week_of"].max()]
+        for product, minimum in products.items():
+            n = d.loc[d["product"] == product, "region"].nunique()
+            if n < minimum:
+                problems.append(f"{provider} general: {product} priced in {n} regions "
+                                f"(expected >= {minimum})")
+    return problems
+
+
+def warnings(history: pd.DataFrame, general: pd.DataFrame | None = None) -> list[str]:
     """Worth a look but not a red run."""
     wk = weekly(history)
     latest_week = wk["week_of"].max()
@@ -105,11 +133,13 @@ def warnings(history: pd.DataFrame) -> list[str]:
     out = [f"implausible price excluded: {r.provider} {r.sku} {r.region} "
            f"${r.price_usd_per_gpu_hour:,.4f}/GPU-hr ({r.price_type})"
            for r in flagged.itertuples()]
-    if REGION_GEO_CSV.exists():
-        regions = unmapped_regions(latest, pd.read_csv(REGION_GEO_CSV))
-        if regions:
-            out.append(f"{len(regions)} region(s) missing from region_geo.csv: "
-                       + ", ".join(regions))
+    seen = latest[["provider", "region"]]
+    if general is not None and not general.empty:
+        seen = pd.concat([seen, general[["provider", "region"]]])
+    missing = regions.unmapped(seen)
+    if missing:
+        out.append(f"{len(missing)} full region(s) missing from region_geo.csv: "
+                   + ", ".join(missing))
     return out
 
 
@@ -125,21 +155,22 @@ def main(argv: list[str] | None = None) -> None:
 
     succeeded = []
     for name in todo:
-        module, provider = FETCHERS[name]
+        fetch, provider, save = FETCHERS[name]
         try:
-            df = module.fetch()
-            path = save_snapshot(df, provider)
-            print(f"[{provider}] {len(df):,} rows, {df['region'].nunique()} regions -> {path.name}")
-            succeeded.append(provider)
+            df = fetch()
+            path = save(df, provider)
+            print(f"[{name}] {len(df):,} rows, {df['region'].nunique()} regions -> {path.name}")
+            succeeded.append(name)
         except Exception:
             traceback.print_exc()
-            print(f"[{provider}] FAILED - continuing with remaining providers", file=sys.stderr)
+            print(f"[{name}] FAILED - continuing with remaining datasets", file=sys.stderr)
 
     if not succeeded:
         print("every fetch failed this run; pages left as they were", file=sys.stderr)
         sys.exit(1)
 
     history = consolidate()
+    general = consolidate_general()
     print(f"history: {len(history):,} rows, {history['snapshot_date'].nunique()} snapshot date(s)")
     build_report.build(history)
 
@@ -150,9 +181,9 @@ def main(argv: list[str] | None = None) -> None:
         except FileNotFoundError as exc:
             print(f"{module_name} skipped (missing data): {exc}", file=sys.stderr)
 
-    for w in warnings(history):
+    for w in warnings(history, general):
         print(f"WARNING: {w}", file=sys.stderr)
-    problems = validate(history)
+    problems = validate(history) + validate_general(general)
     if problems:
         for p in problems:
             print(f"VALIDATION FAILED: {p}", file=sys.stderr)

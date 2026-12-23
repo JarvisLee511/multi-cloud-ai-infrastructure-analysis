@@ -1,0 +1,751 @@
+snapshot_date,provider,region,product,sku,price_type,unit,tier_start,price_usd,source
+2026-12-23,Azure,attatlanta1,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,attatlanta1,egress,Internet egress,ondemand,gb,100.0,0.1044,prices.azure.com retail API
+2026-12-23,Azure,attatlanta1,egress,Internet egress,ondemand,gb,10335.0,0.0996,prices.azure.com retail API
+2026-12-23,Azure,attatlanta1,egress,Internet egress,ondemand,gb,51295.0,0.084,prices.azure.com retail API
+2026-12-23,Azure,attatlanta1,egress,Internet egress,ondemand,gb,153695.0,0.06,prices.azure.com retail API
+2026-12-23,Azure,attatlanta1,egress,Internet egress,ondemand,gb,512095.0,0.06,prices.azure.com retail API
+2026-12-23,Azure,attdallas1,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,attdallas1,egress,Internet egress,ondemand,gb,100.0,0.1044,prices.azure.com retail API
+2026-12-23,Azure,attdallas1,egress,Internet egress,ondemand,gb,10335.0,0.0996,prices.azure.com retail API
+2026-12-23,Azure,attdallas1,egress,Internet egress,ondemand,gb,51295.0,0.084,prices.azure.com retail API
+2026-12-23,Azure,attdallas1,egress,Internet egress,ondemand,gb,153695.0,0.06,prices.azure.com retail API
+2026-12-23,Azure,attdallas1,egress,Internet egress,ondemand,gb,512095.0,0.06,prices.azure.com retail API
+2026-12-23,Azure,attnewyork1,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,attnewyork1,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,attnewyork1,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,attnewyork1,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,attnewyork1,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,attnewyork1,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,egress,Internet egress,ondemand,gb,100.0,0.181,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,egress,Internet egress,ondemand,gb,10335.0,0.175,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,egress,Internet egress,ondemand,gb,51295.0,0.17,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,egress,Internet egress,ondemand,gb,153695.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,egress,Internet egress,ondemand,gb,512095.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,centralindia,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,centralindia,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,centralindia,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,centralindia,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,centralindia,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,centralindia,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,centralus,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,centralus,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,centralus,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,centralus,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,centralus,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,centralus,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,eastasia,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,eastasia,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,eastasia,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,eastasia,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,eastasia,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,eastasia,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,eastus,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,eastus,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,eastus,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,eastus,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,eastus,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,eastus,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,eastus2,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,eastus2,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,eastus2,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,eastus2,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,eastus2,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,eastus2,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,eastus3,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,eastus3,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,eastus3,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,eastus3,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,eastus3,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,francecentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,francecentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,francecentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,francecentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,francecentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,francecentral,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,francesouth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,francesouth,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,francesouth,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,francesouth,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,francesouth,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,francesouth,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,italynorth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,italynorth,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,italynorth,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,italynorth,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,italynorth,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,italynorth,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,japaneast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,japaneast,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,japaneast,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,japaneast,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,japaneast,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,japaneast,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,japanwest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,japanwest,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,japanwest,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,japanwest,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,japanwest,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,japanwest,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,northeurope,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,northeurope,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,northeurope,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,northeurope,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,northeurope,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,northeurope,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,egress,Internet egress,ondemand,gb,100.0,0.181,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,egress,Internet egress,ondemand,gb,10335.0,0.175,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,egress,Internet egress,ondemand,gb,51295.0,0.17,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,egress,Internet egress,ondemand,gb,153695.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,egress,Internet egress,ondemand,gb,512095.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,egress,Internet egress,ondemand,gb,100.0,0.181,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,egress,Internet egress,ondemand,gb,10335.0,0.175,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,egress,Internet egress,ondemand,gb,51295.0,0.17,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,egress,Internet egress,ondemand,gb,153695.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,egress,Internet egress,ondemand,gb,512095.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,egress,Internet egress,ondemand,gb,100.0,0.181,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,egress,Internet egress,ondemand,gb,10335.0,0.175,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,egress,Internet egress,ondemand,gb,51295.0,0.17,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,egress,Internet egress,ondemand,gb,153695.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,egress,Internet egress,ondemand,gb,512095.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,southindia,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,southindia,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,southindia,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,southindia,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,southindia,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,southindia,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,egress,Internet egress,ondemand,gb,100.0,0.181,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,egress,Internet egress,ondemand,gb,10335.0,0.175,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,egress,Internet egress,ondemand,gb,51295.0,0.17,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,egress,Internet egress,ondemand,gb,153695.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,egress,Internet egress,ondemand,gb,512095.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,egress,Internet egress,ondemand,gb,100.0,0.181,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,egress,Internet egress,ondemand,gb,10335.0,0.175,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,egress,Internet egress,ondemand,gb,51295.0,0.17,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,egress,Internet egress,ondemand,gb,153695.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,egress,Internet egress,ondemand,gb,512095.0,0.16,prices.azure.com retail API
+2026-12-23,Azure,uksouth,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,uksouth,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,uksouth,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,uksouth,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,uksouth,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,uksouth,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,ukwest,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,ukwest,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,ukwest,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,ukwest,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,ukwest,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,ukwest,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,egress,Internet egress,ondemand,gb,100.0,0.109,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,egress,Internet egress,ondemand,gb,10335.0,0.103,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,egress,Internet egress,ondemand,gb,51295.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,egress,Internet egress,ondemand,gb,153695.0,0.062,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,egress,Internet egress,ondemand,gb,512095.0,0.062,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westeurope,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,westeurope,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,westeurope,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,westeurope,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,westeurope,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westeurope,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westindia,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,westindia,egress,Internet egress,ondemand,gb,100.0,0.12,prices.azure.com retail API
+2026-12-23,Azure,westindia,egress,Internet egress,ondemand,gb,10335.0,0.085,prices.azure.com retail API
+2026-12-23,Azure,westindia,egress,Internet egress,ondemand,gb,51295.0,0.082,prices.azure.com retail API
+2026-12-23,Azure,westindia,egress,Internet egress,ondemand,gb,153695.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,westindia,egress,Internet egress,ondemand,gb,512095.0,0.08,prices.azure.com retail API
+2026-12-23,Azure,westus,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,westus,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,westus,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,westus,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,westus,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westus,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westus2,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,westus2,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,westus2,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,westus2,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,westus2,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westus2,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westus3,egress,Internet egress,ondemand,gb,0.0,0.0,prices.azure.com retail API
+2026-12-23,Azure,westus3,egress,Internet egress,ondemand,gb,100.0,0.087,prices.azure.com retail API
+2026-12-23,Azure,westus3,egress,Internet egress,ondemand,gb,10335.0,0.083,prices.azure.com retail API
+2026-12-23,Azure,westus3,egress,Internet egress,ondemand,gb,51295.0,0.07,prices.azure.com retail API
+2026-12-23,Azure,westus3,egress,Internet egress,ondemand,gb,153695.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,westus3,egress,Internet egress,ondemand,gb,512095.0,0.05,prices.azure.com retail API
+2026-12-23,Azure,attatlanta1,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,attdallas1,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0196,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0188,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0196,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0188,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0326,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.03146,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.03032,prices.azure.com retail API
+2026-12-23,Azure,brazilsoutheast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.04238,prices.azure.com retail API
+2026-12-23,Azure,brazilsoutheast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.04068,prices.azure.com retail API
+2026-12-23,Azure,brazilsoutheast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.03899,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,centralindia,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,centralindia,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,centralindia,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,centralus,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,centralus,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,centralus,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02576,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.02473,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.023699,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0196,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0188,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,eastasia,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.024,prices.azure.com retail API
+2026-12-23,Azure,eastasia,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.02304,prices.azure.com retail API
+2026-12-23,Azure,eastasia,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.02208,prices.azure.com retail API
+2026-12-23,Azure,eastus,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0208,prices.azure.com retail API
+2026-12-23,Azure,eastus,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.019968,prices.azure.com retail API
+2026-12-23,Azure,eastus,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.019136,prices.azure.com retail API
+2026-12-23,Azure,eastus2,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,eastus2,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,eastus2,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,eastus3,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0208,prices.azure.com retail API
+2026-12-23,Azure,eastus3,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.019968,prices.azure.com retail API
+2026-12-23,Azure,eastus3,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.019136,prices.azure.com retail API
+2026-12-23,Azure,francecentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,francecentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.018432,prices.azure.com retail API
+2026-12-23,Azure,francecentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,francesouth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02496,prices.azure.com retail API
+2026-12-23,Azure,francesouth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.023961,prices.azure.com retail API
+2026-12-23,Azure,francesouth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.022963,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0196,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0188,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0196,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0188,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.01728,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.01656,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.019268,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018465,prices.azure.com retail API
+2026-12-23,Azure,italynorth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,italynorth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.018432,prices.azure.com retail API
+2026-12-23,Azure,italynorth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,japaneast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,japaneast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,japaneast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,japanwest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,japanwest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,japanwest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.01728,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.01656,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02288,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.021965,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.02105,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0208,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.019968,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.019136,prices.azure.com retail API
+2026-12-23,Azure,northeurope,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.022,prices.azure.com retail API
+2026-12-23,Azure,northeurope,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.02112,prices.azure.com retail API
+2026-12-23,Azure,northeurope,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.02024,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0216,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0207,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0198,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.028,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0269,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0258,prices.azure.com retail API
+2026-12-23,Azure,polandcentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0196,prices.azure.com retail API
+2026-12-23,Azure,polandcentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.018816,prices.azure.com retail API
+2026-12-23,Azure,polandcentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018032,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.020275,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.019464,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018653,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0219,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.021,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0202,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0274,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0263,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0252,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.01728,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.01656,prices.azure.com retail API
+2026-12-23,Azure,southindia,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0238,prices.azure.com retail API
+2026-12-23,Azure,southindia,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.022848,prices.azure.com retail API
+2026-12-23,Azure,southindia,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.021896,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02156,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.020734,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.019816,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.028074,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.026973,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.025779,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.018,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.01728,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.01656,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0234,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.022464,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.021528,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02548,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.024608,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.023442,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.020275,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.019464,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018653,prices.azure.com retail API
+2026-12-23,Azure,uksouth,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,uksouth,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.018432,prices.azure.com retail API
+2026-12-23,Azure,uksouth,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,ukwest,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,ukwest,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.018432,prices.azure.com retail API
+2026-12-23,Azure,ukwest,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,usgovarizona,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0296,prices.azure.com retail API
+2026-12-23,Azure,usgovarizona,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.02856,prices.azure.com retail API
+2026-12-23,Azure,usgovarizona,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.02753,prices.azure.com retail API
+2026-12-23,Azure,usgovtexas,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0296,prices.azure.com retail API
+2026-12-23,Azure,usgovtexas,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.02856,prices.azure.com retail API
+2026-12-23,Azure,usgovtexas,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.02753,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0296,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.028416,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.027232,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,westeurope,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0196,prices.azure.com retail API
+2026-12-23,Azure,westeurope,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.018816,prices.azure.com retail API
+2026-12-23,Azure,westeurope,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.018032,prices.azure.com retail API
+2026-12-23,Azure,westindia,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.02,prices.azure.com retail API
+2026-12-23,Azure,westindia,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.0192,prices.azure.com retail API
+2026-12-23,Azure,westindia,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,westus,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0208,prices.azure.com retail API
+2026-12-23,Azure,westus,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.019968,prices.azure.com retail API
+2026-12-23,Azure,westus,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.019136,prices.azure.com retail API
+2026-12-23,Azure,westus2,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,westus2,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,westus2,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,westus3,storage,Blob Hot LRS,ondemand,gb_month,0.0,0.0184,prices.azure.com retail API
+2026-12-23,Azure,westus3,storage,Blob Hot LRS,ondemand,gb_month,51200.0,0.017664,prices.azure.com retail API
+2026-12-23,Azure,westus3,storage,Blob Hot LRS,ondemand,gb_month,512000.0,0.016928,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.24,prices.azure.com retail API
+2026-12-23,Azure,australiacentral,vm,Standard_D4s_v5,spot,hour,0.0,0.044352,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,vm,Standard_D4s_v5,ondemand,hour,0.0,0.24,prices.azure.com retail API
+2026-12-23,Azure,australiacentral2,vm,Standard_D4s_v5,spot,hour,0.0,0.024,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.24,prices.azure.com retail API
+2026-12-23,Azure,australiaeast,vm,Standard_D4s_v5,spot,hour,0.0,0.044352,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.25,prices.azure.com retail API
+2026-12-23,Azure,australiasoutheast,vm,Standard_D4s_v5,spot,hour,0.0,0.0462,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,austriaeast,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,belgiumcentral,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.306,prices.azure.com retail API
+2026-12-23,Azure,brazilsouth,vm,Standard_D4s_v5,spot,hour,0.0,0.056549,prices.azure.com retail API
+2026-12-23,Azure,brazilsoutheast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.398,prices.azure.com retail API
+2026-12-23,Azure,brazilsoutheast,vm,Standard_D4s_v5,spot,hour,0.0,0.07355,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.214,prices.azure.com retail API
+2026-12-23,Azure,canadacentral,vm,Standard_D4s_v5,spot,hour,0.0,0.069486,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.214,prices.azure.com retail API
+2026-12-23,Azure,canadaeast,vm,Standard_D4s_v5,spot,hour,0.0,0.039547,prices.azure.com retail API
+2026-12-23,Azure,centralindia,vm,Standard_D4s_v5,ondemand,hour,0.0,0.202,prices.azure.com retail API
+2026-12-23,Azure,centralindia,vm,Standard_D4s_v5,spot,hour,0.0,0.03733,prices.azure.com retail API
+2026-12-23,Azure,centralus,vm,Standard_D4s_v5,ondemand,hour,0.0,0.217,prices.azure.com retail API
+2026-12-23,Azure,centralus,vm,Standard_D4s_v5,spot,hour,0.0,0.040058,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.269,prices.azure.com retail API
+2026-12-23,Azure,chilecentral,vm,Standard_D4s_v5,spot,hour,0.0,0.049711,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,denmarkeast,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,eastasia,vm,Standard_D4s_v5,ondemand,hour,0.0,0.264,prices.azure.com retail API
+2026-12-23,Azure,eastasia,vm,Standard_D4s_v5,spot,hour,0.0,0.048787,prices.azure.com retail API
+2026-12-23,Azure,eastus,vm,Standard_D4s_v5,ondemand,hour,0.0,0.192,prices.azure.com retail API
+2026-12-23,Azure,eastus,vm,Standard_D4s_v5,spot,hour,0.0,0.040531,prices.azure.com retail API
+2026-12-23,Azure,eastus2,vm,Standard_D4s_v5,ondemand,hour,0.0,0.192,prices.azure.com retail API
+2026-12-23,Azure,eastus2,vm,Standard_D4s_v5,spot,hour,0.0,0.049574,prices.azure.com retail API
+2026-12-23,Azure,eastus3,vm,Standard_D4s_v5,ondemand,hour,0.0,0.192,prices.azure.com retail API
+2026-12-23,Azure,eastus3,vm,Standard_D4s_v5,spot,hour,0.0,0.0384,prices.azure.com retail API
+2026-12-23,Azure,francecentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.224,prices.azure.com retail API
+2026-12-23,Azure,francecentral,vm,Standard_D4s_v5,spot,hour,0.0,0.041395,prices.azure.com retail API
+2026-12-23,Azure,francesouth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.291,prices.azure.com retail API
+2026-12-23,Azure,francesouth,vm,Standard_D4s_v5,spot,hour,0.0,0.053777,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.299,prices.azure.com retail API
+2026-12-23,Azure,germanynorth,vm,Standard_D4s_v5,spot,hour,0.0,0.055255,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,germanywestcentral,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.202,prices.azure.com retail API
+2026-12-23,Azure,indiasouthcentral,vm,Standard_D4s_v5,spot,hour,0.0,0.03733,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.216,prices.azure.com retail API
+2026-12-23,Azure,indonesiacentral,vm,Standard_D4s_v5,spot,hour,0.0,0.039917,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.224,prices.azure.com retail API
+2026-12-23,Azure,israelcentral,vm,Standard_D4s_v5,spot,hour,0.0,0.041395,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.224,prices.azure.com retail API
+2026-12-23,Azure,israelnorthwest,vm,Standard_D4s_v5,spot,hour,0.0,0.041395,prices.azure.com retail API
+2026-12-23,Azure,italynorth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.224,prices.azure.com retail API
+2026-12-23,Azure,italynorth,vm,Standard_D4s_v5,spot,hour,0.0,0.04153,prices.azure.com retail API
+2026-12-23,Azure,japaneast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.248,prices.azure.com retail API
+2026-12-23,Azure,japaneast,vm,Standard_D4s_v5,spot,hour,0.0,0.04583,prices.azure.com retail API
+2026-12-23,Azure,japanwest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.248,prices.azure.com retail API
+2026-12-23,Azure,japanwest,vm,Standard_D4s_v5,spot,hour,0.0,0.04583,prices.azure.com retail API
+2026-12-23,Azure,jioindiacentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.202,prices.azure.com retail API
+2026-12-23,Azure,jioindiawest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.202,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.236,prices.azure.com retail API
+2026-12-23,Azure,koreacentral,vm,Standard_D4s_v5,spot,hour,0.0,0.043613,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.221,prices.azure.com retail API
+2026-12-23,Azure,koreasouth,vm,Standard_D4s_v5,spot,hour,0.0,0.040841,prices.azure.com retail API
+2026-12-23,Azure,luxembourg,vm,Standard_D4s_v5,ondemand,hour,0.0,0.311,prices.azure.com retail API
+2026-12-23,Azure,luxembourg,vm,Standard_D4s_v5,spot,hour,0.0,0.0622,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.216,prices.azure.com retail API
+2026-12-23,Azure,malaysiawest,vm,Standard_D4s_v5,spot,hour,0.0,0.039917,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.211,prices.azure.com retail API
+2026-12-23,Azure,mexicocentral,vm,Standard_D4s_v5,spot,hour,0.0,0.038993,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.252,prices.azure.com retail API
+2026-12-23,Azure,newzealandnorth,vm,Standard_D4s_v5,spot,hour,0.0,0.04657,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,vm,Standard_D4s_v5,ondemand,hour,0.0,0.192,prices.azure.com retail API
+2026-12-23,Azure,northcentralus,vm,Standard_D4s_v5,spot,hour,0.0,0.035482,prices.azure.com retail API
+2026-12-23,Azure,northeurope,vm,Standard_D4s_v5,ondemand,hour,0.0,0.214,prices.azure.com retail API
+2026-12-23,Azure,northeurope,vm,Standard_D4s_v5,spot,hour,0.0,0.049263,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.253,prices.azure.com retail API
+2026-12-23,Azure,norwayeast,vm,Standard_D4s_v5,spot,hour,0.0,0.046754,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.329,prices.azure.com retail API
+2026-12-23,Azure,norwaywest,vm,Standard_D4s_v5,spot,hour,0.0,0.060799,prices.azure.com retail API
+2026-12-23,Azure,perth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.324,prices.azure.com retail API
+2026-12-23,Azure,perth,vm,Standard_D4s_v5,spot,hour,0.0,0.0648,prices.azure.com retail API
+2026-12-23,Azure,polandcentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,polandcentral,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.235,prices.azure.com retail API
+2026-12-23,Azure,qatarcentral,vm,Standard_D4s_v5,spot,hour,0.0,0.043428,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,vm,Standard_D4s_v5,ondemand,hour,0.0,0.235,prices.azure.com retail API
+2026-12-23,Azure,saudiarabiaeast,vm,Standard_D4s_v5,spot,hour,0.0,0.043428,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.254,prices.azure.com retail API
+2026-12-23,Azure,southafricanorth,vm,Standard_D4s_v5,spot,hour,0.0,0.046939,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.33,prices.azure.com retail API
+2026-12-23,Azure,southafricawest,vm,Standard_D4s_v5,spot,hour,0.0,0.060984,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,southcentralus,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,vm,Standard_D4s_v5,ondemand,hour,0.0,0.24,prices.azure.com retail API
+2026-12-23,Azure,southeastasia,vm,Standard_D4s_v5,spot,hour,0.0,0.044496,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,vm,Standard_D4s_v5,ondemand,hour,0.0,0.216,prices.azure.com retail API
+2026-12-23,Azure,southeastasia3,vm,Standard_D4s_v5,spot,hour,0.0,0.04752,prices.azure.com retail API
+2026-12-23,Azure,southindia,vm,Standard_D4s_v5,ondemand,hour,0.0,0.271,prices.azure.com retail API
+2026-12-23,Azure,southindia,vm,Standard_D4s_v5,spot,hour,0.0,0.050081,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.214,prices.azure.com retail API
+2026-12-23,Azure,spaincentral,vm,Standard_D4s_v5,spot,hour,0.0,0.039547,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.204,prices.azure.com retail API
+2026-12-23,Azure,swedencentral,vm,Standard_D4s_v5,spot,hour,0.0,0.037699,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.265,prices.azure.com retail API
+2026-12-23,Azure,swedensouth,vm,Standard_D4s_v5,spot,hour,0.0,0.048972,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.253,prices.azure.com retail API
+2026-12-23,Azure,switzerlandnorth,vm,Standard_D4s_v5,spot,hour,0.0,0.046881,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.329,prices.azure.com retail API
+2026-12-23,Azure,switzerlandwest,vm,Standard_D4s_v5,spot,hour,0.0,0.060799,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.223,prices.azure.com retail API
+2026-12-23,Azure,taiwannorth,vm,Standard_D4s_v5,spot,hour,0.0,0.04121,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.29,prices.azure.com retail API
+2026-12-23,Azure,taiwannorthwest,vm,Standard_D4s_v5,spot,hour,0.0,0.053592,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,vm,Standard_D4s_v5,ondemand,hour,0.0,0.306,prices.azure.com retail API
+2026-12-23,Azure,uaecentral,vm,Standard_D4s_v5,spot,hour,0.0,0.056549,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.235,prices.azure.com retail API
+2026-12-23,Azure,uaenorth,vm,Standard_D4s_v5,spot,hour,0.0,0.043428,prices.azure.com retail API
+2026-12-23,Azure,uksouth,vm,Standard_D4s_v5,ondemand,hour,0.0,0.222,prices.azure.com retail API
+2026-12-23,Azure,uksouth,vm,Standard_D4s_v5,spot,hour,0.0,0.041026,prices.azure.com retail API
+2026-12-23,Azure,ukwest,vm,Standard_D4s_v5,ondemand,hour,0.0,0.232,prices.azure.com retail API
+2026-12-23,Azure,ukwest,vm,Standard_D4s_v5,spot,hour,0.0,0.042874,prices.azure.com retail API
+2026-12-23,Azure,usgovarizona,vm,Standard_D4s_v5,ondemand,hour,0.0,0.242,prices.azure.com retail API
+2026-12-23,Azure,usgovarizona,vm,Standard_D4s_v5,spot,hour,0.0,0.044722,prices.azure.com retail API
+2026-12-23,Azure,usgovtexas,vm,Standard_D4s_v5,ondemand,hour,0.0,0.24,prices.azure.com retail API
+2026-12-23,Azure,usgovtexas,vm,Standard_D4s_v5,spot,hour,0.0,0.044496,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,vm,Standard_D4s_v5,ondemand,hour,0.0,0.242,prices.azure.com retail API
+2026-12-23,Azure,usgovvirginia,vm,Standard_D4s_v5,spot,hour,0.0,0.044722,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,westcentralus,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,westeurope,vm,Standard_D4s_v5,ondemand,hour,0.0,0.23,prices.azure.com retail API
+2026-12-23,Azure,westeurope,vm,Standard_D4s_v5,spot,hour,0.0,0.042504,prices.azure.com retail API
+2026-12-23,Azure,westindia,vm,Standard_D4s_v5,ondemand,hour,0.0,0.246,prices.azure.com retail API
+2026-12-23,Azure,westindia,vm,Standard_D4s_v5,spot,hour,0.0,0.045461,prices.azure.com retail API
+2026-12-23,Azure,westus,vm,Standard_D4s_v5,ondemand,hour,0.0,0.224,prices.azure.com retail API
+2026-12-23,Azure,westus,vm,Standard_D4s_v5,spot,hour,0.0,0.041395,prices.azure.com retail API
+2026-12-23,Azure,westus2,vm,Standard_D4s_v5,ondemand,hour,0.0,0.192,prices.azure.com retail API
+2026-12-23,Azure,westus2,vm,Standard_D4s_v5,spot,hour,0.0,0.035482,prices.azure.com retail API
+2026-12-23,Azure,westus3,vm,Standard_D4s_v5,ondemand,hour,0.0,0.192,prices.azure.com retail API
+2026-12-23,Azure,westus3,vm,Standard_D4s_v5,spot,hour,0.0,0.035597,prices.azure.com retail API

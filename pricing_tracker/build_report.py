@@ -1,24 +1,20 @@
 """Build the auto-updating GPU pricing report (docs/index.html + docs/LATEST.md).
 
-Comparability note baked into the report: AWS/Azure per-GPU prices are derived
-from whole GPU instances (bundled vCPU/RAM included); GCP bills the GPU as a
-separate per-GPU-hour SKU (VM cost excluded). Cross-cloud gaps therefore embody
-a bundling difference of roughly the host-VM cost, which is small relative to
-flagship GPU prices but not zero.
+Two kinds of comparison, labelled as such on the page: per-GPU prices of each provider's own
+SKUs (where Google's figures exclude the host VM that AWS and Azure instance prices include),
+and like-for-like prices of whole reference machines (classes.py), which include it.
 """
 from __future__ import annotations
-
-import datetime as dt
-from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 
-from common import DOCS_DIR, latest as latest_by_provider, weekly
+from common import DOCS_DIR, latest as latest_by_provider, load_general, weekly
+import classes
+import insights
 import labels
+import regions
 import theme
-
-REGION_GEO_CSV = Path(__file__).resolve().parent / "region_geo.csv"
 # Spread per-provider dots that share a metro so all three stay visible.
 MAP_JITTER = {"AWS": (0.9, -1.6), "Azure": (-0.9, 0.0), "GCP": (0.9, 1.6)}
 
@@ -52,8 +48,8 @@ def _region_stats(latest: pd.DataFrame) -> pd.DataFrame:
 
 
 def fig_map(latest: pd.DataFrame):
-    geo = pd.read_csv(REGION_GEO_CSV)
-    d = _region_stats(latest).merge(geo, on=["provider", "region"], how="inner")
+    d = regions.primary(regions.annotate(_region_stats(latest))).dropna(subset=["lat", "lon"])
+    d = d.copy()
     for provider, (dlat, dlon) in MAP_JITTER.items():
         mask = d["provider"] == provider
         d.loc[mask, "lat"] += dlat
@@ -83,8 +79,7 @@ def fig_map(latest: pd.DataFrame):
 
 
 def fig_continent(latest: pd.DataFrame):
-    geo = pd.read_csv(REGION_GEO_CSV)
-    d = _region_stats(latest).merge(geo, on=["provider", "region"], how="inner")
+    d = regions.primary(regions.annotate(_region_stats(latest)))
     agg = d.groupby(["continent", "provider"], as_index=False)["region"].count()
     order = (agg.groupby("continent")["region"].sum()
                 .sort_values(ascending=False).index.tolist())
@@ -116,13 +111,7 @@ def fig_latest_floor(latest: pd.DataFrame):
 
 
 def fig_spot_discount(latest: pd.DataFrame):
-    base = latest[latest["price_usd_per_gpu_hour"].notna()]
-    od = base[base["price_type"] == "ondemand"]
-    sp = base[base["price_type"] == "spot"]
-    pair = od.merge(
-        sp, on=["provider", "region", "sku", "gpu_model"], suffixes=("_od", "_sp"))
-    pair = pair[pair["price_usd_hour_od"] > 0]
-    pair["discount"] = 1 - pair["price_usd_hour_sp"] / pair["price_usd_hour_od"]
+    pair = insights.spot_pairs(latest)
     pair = pair[pair["gpu_model"].isin(HISTORY_MODELS)]
     med = pair.groupby(["gpu_model", "provider"], as_index=False)["discount"].median()
     fig = px.bar(
@@ -152,48 +141,79 @@ def fig_regional(latest: pd.DataFrame, model: str = "H100"):
     return fig
 
 
-def fig_history(history: pd.DataFrame):
-    d = _ondemand_per_gpu(history)
-    d = d[d["gpu_model"].isin(HISTORY_MODELS)]
-    med = (d.groupby(["week_of", "provider", "gpu_model"], as_index=False)
-            ["price_usd_per_gpu_hour"].median())
-    fig = px.line(
-        med, x="week_of", y="price_usd_per_gpu_hour", color="provider",
-        facet_col="gpu_model", facet_col_wrap=3, markers=True,
-        color_discrete_map=COLORS,
-        category_orders={"gpu_model": HISTORY_MODELS},
-        labels={"price_usd_per_gpu_hour": "Median USD / GPU-hour",
-                "week_of": "", "provider": ""},
-        title="Price history — median on-demand USD per GPU-hour (one point per weekly snapshot)",
+def fig_classes(class_latest: pd.DataFrame):
+    """Like-for-like: cheapest full region for each reference machine, per GPU-hour, all in."""
+    d = class_latest[class_latest["price_type"] == "ondemand"]
+    if d.empty:
+        return None
+    floor = d.loc[d.groupby(["class_id", "provider"])["price_per_gpu"].idxmin()]
+    order = [c.id for c in classes.CLASSES]
+    label = {c.id: c.label for c in classes.CLASSES}
+    floor = floor.assign(cls=floor["class_id"].map(label))
+    fig = px.bar(
+        floor, x="cls", y="price_per_gpu", color="provider", barmode="group",
+        color_discrete_map=COLORS, custom_data=["machine", "region"],
+        category_orders={"cls": [label[c] for c in order]},
+        labels={"price_per_gpu": "USD / GPU-hour, all in (cheapest region)", "cls": "",
+                "provider": ""},
+        title="Like for like: the same class of machine at each cloud, host VM included",
     )
-    fig.update_layout(legend=dict(orientation="h", y=1.12), height=560)
+    fig.update_traces(hovertemplate="%{customdata[0]} in %{customdata[1]}<br>"
+                                    "$%{y:,.2f} per GPU-hour<extra></extra>")
+    fig.update_layout(legend=dict(orientation="h", y=1.08), height=480)
+    return fig
+
+
+def fig_index(history: pd.DataFrame):
+    """Chained matched-item price index, against the naive median it replaces."""
+    idx = insights.price_index(history)
+    if idx.empty:
+        return None
+    idx = idx.assign(kind=idx["price_type"].map({"ondemand": "On-demand", "spot": "Spot"}))
+    fig = px.line(
+        idx, x="week_of", y="index", color="provider", facet_col="kind",
+        color_discrete_map=COLORS, markers=True,
+        custom_data=["matched", "changed", "naive_index"],
+        labels={"index": "Price index (first week = 100)", "week_of": "", "provider": ""},
+        title="Price index — same SKU, same region, week over week (chained, all accelerators)",
+    )
+    fig.update_traces(hovertemplate="%{x}: %{y:.1f}<br>%{customdata[0]:.0f} prices matched, "
+                                    "%{customdata[1]:.0f} changed<br>naive median index "
+                                    "%{customdata[2]:.1f}<extra></extra>")
+    fig.update_layout(legend=dict(orientation="h", y=1.12), height=460)
     fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
     return fig
 
 
-def kpi_cards(latest: pd.DataFrame) -> str:
+def kpi_cards(latest: pd.DataFrame, class_latest: pd.DataFrame) -> str:
     cards = []
     newest = latest["week_of"].max()
+    annotated = regions.annotate(latest)
+    h100 = class_latest[(class_latest["class_id"] == "8x-h100")
+                        & (class_latest["price_type"] == "ondemand")]
     for provider in ("AWS", "Azure", "GCP"):
-        d = latest[latest["provider"] == provider]
+        d = annotated[annotated["provider"] == provider]
         if d.empty:
             continue
-        h100 = _ondemand_per_gpu(d)
-        h100 = h100[h100["gpu_model"] == "H100"]
-        floor = f"${h100['price_usd_per_gpu_hour'].min():,.2f}" if not h100.empty else "—"
+        node = h100[h100["provider"] == provider]
+        floor = f"${node['price_per_gpu'].min():,.2f}" if not node.empty else "—"
+        full = d.loc[d["region_type"] == regions.PRIMARY, "region"].nunique()
+        edge = d.loc[d["region_type"] != regions.PRIMARY, "region"].nunique()
         week = d["week_of"].iloc[0]
         stale = (f"<p class='sub'>as of the week of {week}: this week's fetch has not "
                  f"succeeded yet</p>" if week < newest else "")
         cards.append(
             f"<div><h3 class='is-{provider.lower()}'>{provider}</h3>"
             f"<p class='big'>{floor}</p>"
-            f"<p class='sub'>cheapest H100 per GPU-hour</p>"
-            f"<p class='sub'>{d['region'].nunique()} regions · "
-            f"{d['sku'].nunique()} GPU SKUs</p>{stale}</div>")
+            f"<p class='sub'>8x H100 node, per GPU-hour, host included</p>"
+            f"<p class='sub'>{full} full regions"
+            + (f" (+{edge} edge, extended or government zones)" if edge else "")
+            + f" · {d['gpu_model'].nunique()} accelerator models</p>{stale}</div>")
     return "<div class='figures'>" + "".join(cards) + "</div>"
 
 
-def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0) -> str:
+def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0,
+              class_latest: pd.DataFrame | None = None) -> str:
     d = _ondemand_per_gpu(latest)
     d = d[d["gpu_model"].isin(FLAGSHIP_ORDER)]
     floor = (d.groupby(["gpu_model", "provider"])["price_usd_per_gpu_hour"]
@@ -201,9 +221,8 @@ def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0) -> 
     lines = [
         f"# GPU pricing snapshot — week of {snapshot_date}",
         "",
-        f"{len(latest):,} price points · "
-        f"{latest['region'].nunique()} regions · "
-        f"{latest['sku'].nunique()} SKUs across AWS / Azure / GCP.",
+        f"{len(latest):,} price points across AWS / Azure / GCP, "
+        f"{regions.primary(regions.annotate(latest))['region'].nunique()} full regions.",
         "",
         "Cheapest on-demand **USD per GPU-hour** (across all regions):",
         "",
@@ -213,11 +232,25 @@ def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0) -> 
     for model, row in floor.iterrows():
         cells = [f"${v:,.2f}" if pd.notna(v) else "—" for v in row]
         lines.append(f"| {model} | " + " | ".join(cells) + " |")
+    if class_latest is not None and not class_latest.empty:
+        c = class_latest[class_latest["price_type"] == "ondemand"]
+        cf = (c.groupby(["class_id", "provider"])["price_per_gpu"].min()
+               .unstack("provider").reindex([k.id for k in classes.CLASSES]).dropna(how="all"))
+        label = {k.id: k.label for k in classes.CLASSES}
+        lines += ["", "Like for like, host VM included: cheapest full region, **USD per "
+                      "GPU-hour** for the same class of machine:", "",
+                  "| Machine class | " + " | ".join(cf.columns) + " |",
+                  "|---|" + "---|" * len(cf.columns)]
+        for cid, row in cf.iterrows():
+            cells = [f"${v:,.2f}" if pd.notna(v) else "—" for v in row]
+            lines.append(f"| {label[cid]} | " + " | ".join(cells) + " |")
     lines += [
         "",
         "Google's Dynamic Workload Scheduler (DWS) prices, capacity you queue for or book for "
-        "a fixed window, are not on-demand and are left out of this table. Google's GPU SKUs "
-        "also exclude the host VM, which AWS and Azure instance prices include.",
+        "a fixed window, are not on-demand and are left out of these tables. The first table "
+        "divides each provider's own SKUs by GPU count, so Google's figures there exclude the "
+        "host VM that AWS and Azure instance prices include; the second prices whole "
+        "machines.",
     ]
     if n_excluded:
         lines += ["", f"{n_excluded} price point{'s' if n_excluded != 1 else ''} in this "
@@ -237,40 +270,46 @@ def build(history: pd.DataFrame) -> None:
     snapshot_date = history["week_of"].max()
     n_snapshots = history["week_of"].nunique()
 
-    figs = [fig_map(latest), fig_continent(latest),
+    class_latest = insights.latest_primary(classes.class_prices(history, load_general()))
+    at_par = insights.at_par_skus(latest)
+
+    figs = [fig_map(latest), fig_continent(latest), fig_classes(class_latest),
             fig_latest_floor(latest), fig_spot_discount(latest)]
     regional = fig_regional(latest)
     if regional is not None:
         figs.append(regional)
-    figs.append(fig_history(history))
+    figs.append(fig_index(history))
+    figs = [f for f in figs if f is not None]
 
-    cheapest = (_ondemand_per_gpu(latest)
-                .groupby("provider")["price_usd_per_gpu_hour"].min())
-    lead = cheapest.idxmin() if len(cheapest) else None
-    if lead == "GCP":
-        wedge = ("which flatters Google: part of its lead is the host-VM cost its figure "
-                 "leaves out")
-    else:
-        wedge = "so Google's like-for-like price is higher than shown here, not lower"
     excluded = (f" {n_excluded_all} price points across the history are excluded as "
                 "implausible (under 5% of the same week's median for that provider, GPU and "
                 "price type); the raw snapshots keep them." if n_excluded_all else "")
+    par_note = (" Azure lists Spot for " + ", ".join(at_par) + " at the full pay-as-you-go "
+                "price in every region; that is no discount, so those listings are left out of "
+                "the spot comparisons." if at_par else "")
 
-    body = kpi_cards(latest) + theme.render(figs) + f"""
-<p class="caption"><b>How these prices are collected, and what they are not.</b>
+    body = kpi_cards(latest, class_latest) + theme.render(figs) + f"""
+<p class="caption"><b>How these prices are collected, and how they are compared.</b>
 Azure comes from the public Retail Prices API (pay-as-you-go and Spot, Linux); AWS from the
 Vantage mirror of the official Price List (on-demand and spot, Linux); Google Cloud from the
-Cloud Billing Catalog API (on-demand and preemptible). <b>The three are not like for
-like.</b> AWS and Azure per-GPU figures are derived from whole GPU instances, so they carry
-bundled vCPU and RAM; Google bills GPUs as standalone per-GPU-hour SKUs that exclude the host
-VM, {wedge}. Google also sells GPUs through its Dynamic Workload Scheduler (DWS), capacity
-you queue for or book for a fixed window at a discount; those prices are tracked separately
-and kept out of every on-demand comparison on this page.
+Cloud Billing Catalog API (on-demand and preemptible). AWS and Azure sell whole GPU VMs, while
+Google bills the GPU and the host VM's vCPUs and RAM separately, so per-GPU SKU prices are not
+like for like. The like-for-like chart prices one reference machine per provider complete:
+instance price per GPU at AWS and Azure, and at Google the GPU plus the vCPU and RAM of the
+matching machine type at that family's rates (Google's host rates are collected from
+2026-12-23; earlier weeks reuse those rates, and Google did not change an on-demand GPU price in
+the 29 weeks before). The cheapest-price-per-accelerator chart still divides each provider's own
+SKUs, so Google's bars there leave the host out. Google's Dynamic Workload Scheduler (DWS)
+prices, capacity you queue for or book for a fixed window, are tracked separately and kept out
+of every on-demand comparison.{par_note} The price index compares each price with the same SKU
+in the same region the week before, so a newly added region cannot move it; the old history
+chart plotted the median of whatever was listed, which rose whenever dearer regions joined.
 List prices only: negotiated and committed-use discounts are not reflected anywhere on this
-page.{excluded} The map shows primary cloud regions; AWS Local Zones, Wavelength and operator
-edge zones are in the dataset but off the map, and same-metro dots are nudged apart so all
-three providers stay visible.</p>
-<p class="caption"><b>Corrections, November 2026.</b> Until the 2026-11-02 snapshot the
+page.{excluded} Regions are full commercial regions: AWS Local Zones and Wavelength Zones,
+Azure edge and Extended Zones, and government clouds are in the dataset but not counted as
+regions, and same-metro dots on the map are nudged apart so all three providers stay
+visible.</p>
+<p class="caption"><b>Corrections, November and December 2026.</b> Until the 2026-11-02 snapshot the
 tracker counted Google's DWS prices as on-demand, which made Google look like the cheapest
 cloud for H100, H200 and B200. Its real on-demand H100 floor on 2026-11-02 was $9.80 per
 GPU-hour, not $4.20, against $6.88 at AWS and $6.98 at Azure: the most expensive of the three,
@@ -280,7 +319,9 @@ dataset stopped counting them as accelerators; they are now counted from the ins
 There is no snapshot for the week of 2026-10-05: the scheduled run never started. Azure is
 missing for the weeks of 2026-11-30 and 2026-12-07: its price API rate-limited the run (HTTP 429)
 and nothing retried. The tracker now waits out rate limits, and a daily run collects any
-provider still missing for the week, so one failed fetch no longer costs a week.</p>"""
+provider still missing for the week, so one failed fetch no longer costs a week. Until
+2026-12-23 the region counts included 67 AWS edge zones, and the spot chart had no Google
+bars because Google files spot prices under different SKU names.</p>"""
 
     html = theme.page(
         slug="index.html",
@@ -301,7 +342,7 @@ provider still missing for the week, so one failed fetch no longer costs a week.
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
     (DOCS_DIR / "LATEST.md").write_text(
-        latest_md(latest, snapshot_date, n_excluded_latest), encoding="utf-8")
+        latest_md(latest, snapshot_date, n_excluded_latest, class_latest), encoding="utf-8")
     print(f"report built -> {DOCS_DIR / 'index.html'}")
 
 

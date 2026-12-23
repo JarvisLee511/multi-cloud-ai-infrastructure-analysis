@@ -25,6 +25,10 @@ DATASETS: dict[str, Path] = {
     "aws": REPO_ROOT / "data" / "pricing_history",
     "azure": REPO_ROOT / "data" / "pricing_history",
     "gcp": REPO_ROOT / "data" / "pricing_history",
+    # VMs, object storage, egress and Google's host vCPU/RAM rates (fetch_general.py)
+    "aws-general": REPO_ROOT / "data" / "general_history",
+    "azure-general": REPO_ROOT / "data" / "general_history",
+    "gcp-general": REPO_ROOT / "data" / "general_history",
 }
 
 

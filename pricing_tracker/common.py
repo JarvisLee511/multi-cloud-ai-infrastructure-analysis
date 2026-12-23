@@ -27,6 +27,8 @@ import labels
 REPO_ROOT = Path(__file__).resolve().parents[1]
 HISTORY_DIR = REPO_ROOT / "data" / "pricing_history"
 CONSOLIDATED_CSV = REPO_ROOT / "data" / "gpu_price_history.csv"
+GENERAL_DIR = REPO_ROOT / "data" / "general_history"
+GENERAL_CSV = REPO_ROOT / "data" / "general_price_history.csv"
 DOCS_DIR = REPO_ROOT / "docs"
 
 SCHEMA = [
@@ -40,6 +42,20 @@ SCHEMA = [
     "price_usd_hour",  # instance price per hour, USD
     "price_usd_per_gpu_hour",  # price_usd_hour / gpu_count when known
     "source",          # data source identifier
+]
+
+# General cloud prices (fetch_general.py): VMs, object storage, egress, Google host rates.
+GENERAL_SCHEMA = [
+    "snapshot_date",   # YYYY-MM-DD (UTC) the prices were collected
+    "provider",        # AWS | Azure | GCP
+    "region",          # provider-native region code
+    "product",         # vm | host_cpu | host_ram | storage | egress
+    "sku",             # m6i.xlarge, Standard_D4s_v5, a Google family (A3, N2), S3 Standard, ...
+    "price_type",      # ondemand | spot
+    "unit",            # hour | vcpu_hour | gib_hour | gb_month | gb
+    "tier_start",      # volume (GB or GB-month) where this price starts; 0 when untiered
+    "price_usd",       # USD per unit
+    "source",
 ]
 
 # --------------------------------------------------------------------------- HTTP
@@ -176,3 +192,50 @@ def load_history() -> pd.DataFrame:
     """The consolidated history, one snapshot per provider-week, minus prices that fail the
     plausibility check."""
     return weekly(labels.plausible(pd.read_csv(CONSOLIDATED_CSV)))
+
+
+# --------------------------------------------------------------------------- general prices
+
+
+def finalize_general(rows: list[dict], provider: str, source: str) -> pd.DataFrame:
+    """Schema-conformant general-price rows. A zero price is kept only for egress, where a
+    free first tier is a real price; anywhere else it is a missing one."""
+    df = pd.DataFrame(rows, columns=[c for c in GENERAL_SCHEMA
+                                     if c not in ("snapshot_date", "provider", "source")])
+    df["snapshot_date"] = today_utc()
+    df["provider"] = provider
+    df["source"] = source
+    df["price_usd"] = pd.to_numeric(df["price_usd"], errors="coerce")
+    df["tier_start"] = pd.to_numeric(df["tier_start"], errors="coerce").fillna(0)
+    ok = (df["price_usd"] > 0) | ((df["product"] == "egress") & (df["price_usd"] == 0))
+    df = df.loc[ok].reindex(columns=GENERAL_SCHEMA)
+    df = df.drop_duplicates(subset=["region", "product", "sku", "price_type", "tier_start"])
+    return df.sort_values(["product", "region", "sku", "price_type", "tier_start"]
+                          ).reset_index(drop=True)
+
+
+def save_general(df: pd.DataFrame, provider: str) -> Path:
+    GENERAL_DIR.mkdir(parents=True, exist_ok=True)
+    path = GENERAL_DIR / f"{today_utc()}_{provider.lower()}-general.csv"
+    df.to_csv(path, index=False)
+    return path
+
+
+def consolidate_general() -> pd.DataFrame | None:
+    """Rebuild data/general_price_history.csv from the snapshots (None before the first)."""
+    files = sorted(GENERAL_DIR.glob("*-general.csv"))
+    if not files:
+        return None
+    df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    df = df.drop_duplicates(
+        subset=["snapshot_date", "provider", "region", "product", "sku", "price_type",
+                "tier_start"])
+    df.to_csv(GENERAL_CSV, index=False)
+    return df
+
+
+def load_general() -> pd.DataFrame:
+    """General prices, one snapshot per provider-week (empty before the first collection)."""
+    if not GENERAL_CSV.exists():
+        return pd.DataFrame(columns=GENERAL_SCHEMA + ["week_of"])
+    return weekly(pd.read_csv(GENERAL_CSV))

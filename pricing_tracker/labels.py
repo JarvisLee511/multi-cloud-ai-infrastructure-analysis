@@ -42,6 +42,21 @@ def gcp_price_type(description: str, usage_type: str | None) -> str | None:
     return None  # commitments and anything else
 
 
+# Google files a spot price under its own SKU text ("Nvidia L4 GPU attached to Spot
+# Preemptible VMs running in X", "Spot Preemptible A4 Nvidia B200 ..."), so matching spot to
+# on-demand by SKU found no Google pairs and the spot-discount chart silently left Google out
+# until 2026-12.
+_GCP_SPOT_TEXT = re.compile(r"^Spot Preemptible |attached to Spot Preemptible VMs ")
+
+
+def ondemand_sku(provider: str, sku: str) -> str:
+    """The SKU under which the on-demand twin of a price is filed. AWS and Azure use one
+    name for both price types."""
+    if provider == "GCP":
+        return _GCP_SPOT_TEXT.sub("", sku or "")
+    return sku
+
+
 # --------------------------------------------------------------------------- AWS
 
 # AWS's own accelerators: model name and chips per instance size (AWS instance-type docs).
@@ -53,8 +68,10 @@ AWS_CUSTOM_SILICON = {
     "trn2": ("Trainium2", {"48xlarge": 16}),
 }
 
-# Order matters: first match wins (newest / most specific first).
+# Order matters: first match wins (newest / most specific first). GB300 must precede B300,
+# which it contains.
 AWS_MODEL_PATTERNS = [
+    (re.compile(r"GB300", re.I), "GB300"),
     (re.compile(r"GB200", re.I), "GB200"),
     (re.compile(r"B300", re.I), "B300"),
     (re.compile(r"B200", re.I), "B200"),
@@ -145,10 +162,18 @@ AZURE_GPU_COUNT = {
     "Standard_NV16as_v4": 1 / 2, "Standard_NV32as_v4": 1,
     "Standard_NC6_Promo": 1, "Standard_NC12_Promo": 2,
     "Standard_NC24_Promo": 4, "Standard_NC24r_Promo": 4,
+    # RTX PRO 6000 Blackwell Server Edition (NC_RTXPRO6000BSE_v6, Microsoft Learn size table
+    # updated 2026-07-28). Sizes the API lists but that table does not (NC16lds, NC32ds,
+    # NC64ds, ...) keep an unknown count.
+    "Standard_NC36ds_xl_RTXPRO6000BSE_v6": 1 / 4, "Standard_NC72ds_xl_RTXPRO6000BSE_v6": 1 / 2,
+    "Standard_NC144ds_xl_RTXPRO6000BSE_v6": 1, "Standard_NC288ds_xl_RTXPRO6000BSE_v6": 2,
+    "Standard_NC24lds_xl_RTXPRO6000BSE_v6": 1 / 4, "Standard_NC36lds_xl_RTXPRO6000BSE_v6": 1 / 4,
+    "Standard_NC72lds_xl_RTXPRO6000BSE_v6": 1 / 2, "Standard_NC144lds_xl_RTXPRO6000BSE_v6": 1,
+    "Standard_NC288lds_xl_RTXPRO6000BSE_v6": 2,
 }
 
 # Models whose per-GPU price headlines the report: a missing GPU count here is a bug.
-FRONTIER_MODELS = {"GB200", "B300", "B200", "H200", "H100", "MI300X", "A100"}
+FRONTIER_MODELS = {"GB300", "GB200", "B300", "B200", "H200", "H100", "MI300X", "A100"}
 
 
 # --------------------------------------------------------------------------- all providers
@@ -179,6 +204,25 @@ def normalise(df: pd.DataFrame) -> pd.DataFrame:
     out["gpu_count"] = pd.to_numeric(out["gpu_count"], errors="coerce")
     out["price_usd_per_gpu_hour"] = out["price_usd_hour"] / out["gpu_count"]
     return out.loc[out["price_type"].notna()].reset_index(drop=True)
+
+
+def spot_at_par(df: pd.DataFrame, tolerance: float = 0.001) -> pd.Series:
+    """Azure spot rows listed at (or above) the pay-as-you-go price of the same VM, region and
+    snapshot.
+
+    Azure has listed Spot meters for ND96isr_H200_v5 and ND128isr_NDR_GB200_v6 at exactly the
+    pay-as-you-go price in every region since the tracker began (2026-06): a placeholder, not
+    a discount. Counting them as spot prices would drag Azure's spot discount toward zero, so
+    spot comparisons leave them out and say so. AWS and Google spot prices are market prices
+    that can genuinely reach the on-demand cap (AWS does, in a region or two a week), so theirs
+    stay in."""
+    az = df[df["provider"] == "Azure"]
+    od = (az[az["price_type"] == "ondemand"]
+          .groupby(["snapshot_date", "region", "sku"])["price_usd_hour"].min().rename("_od"))
+    twin = az.join(od, on=["snapshot_date", "region", "sku"])["_od"]
+    flag = ((az["price_type"] == "spot") & twin.notna()
+            & (az["price_usd_hour"] >= twin * (1 - tolerance)))
+    return flag.reindex(df.index, fill_value=False)
 
 
 def implausible(df: pd.DataFrame, min_ratio: float = 0.05, min_group: int = 5) -> pd.Series:

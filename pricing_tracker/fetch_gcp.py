@@ -19,7 +19,9 @@ COMPUTE_SERVICE = "services/6F81-5844-456A"  # Compute Engine
 API = f"https://cloudbilling.googleapis.com/v1/{COMPUTE_SERVICE}/skus"
 
 MODEL_PATTERNS = [
+    (re.compile(r"GB300", re.I), "GB300"),  # A4X Max, billed per GPU slice with its host
     (re.compile(r"GB200", re.I), "GB200"),
+    (re.compile(r"RTX 6000 96GB|RTX PRO 6000", re.I), "RTX PRO 6000"),  # G4 machines
     (re.compile(r"B200", re.I), "B200"),
     (re.compile(r"H200", re.I), "H200"),
     (re.compile(r"H100", re.I), "H100"),

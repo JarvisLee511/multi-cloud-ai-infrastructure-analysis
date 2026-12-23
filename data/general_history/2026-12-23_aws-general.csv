@@ -1,0 +1,333 @@
+snapshot_date,provider,region,product,sku,price_type,unit,tier_start,price_usd,source
+2026-12-23,AWS,af-south-1,egress,Internet egress,ondemand,gb,0.0,0.154,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,egress,Internet egress,ondemand,gb,10240.0,0.147,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,egress,Internet egress,ondemand,gb,51200.0,0.126,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,egress,Internet egress,ondemand,gb,153600.0,0.112,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,egress,Internet egress,ondemand,gb,0.0,0.12,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,egress,Internet egress,ondemand,gb,51200.0,0.082,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,egress,Internet egress,ondemand,gb,153600.0,0.08,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,egress,Internet egress,ondemand,gb,0.0,0.1083,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,egress,Internet egress,ondemand,gb,10240.0,0.08455,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,egress,Internet egress,ondemand,gb,51200.0,0.0817,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,egress,Internet egress,ondemand,gb,153600.0,0.0798,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,egress,Internet egress,ondemand,gb,0.0,0.114,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,egress,Internet egress,ondemand,gb,10240.0,0.089,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,egress,Internet egress,ondemand,gb,51200.0,0.086,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,egress,Internet egress,ondemand,gb,153600.0,0.084,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,egress,Internet egress,ondemand,gb,0.0,0.126,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,egress,Internet egress,ondemand,gb,10240.0,0.122,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,egress,Internet egress,ondemand,gb,51200.0,0.117,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,egress,Internet egress,ondemand,gb,153600.0,0.108,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,egress,Internet egress,ondemand,gb,0.0,0.114,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,egress,Internet egress,ondemand,gb,10240.0,0.089,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,egress,Internet egress,ondemand,gb,51200.0,0.086,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,egress,Internet egress,ondemand,gb,153600.0,0.084,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,egress,Internet egress,ondemand,gb,0.0,0.1093,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,egress,Internet egress,ondemand,gb,51200.0,0.082,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,egress,Internet egress,ondemand,gb,153600.0,0.08,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,egress,Internet egress,ondemand,gb,0.0,0.1093,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,egress,Internet egress,ondemand,gb,51200.0,0.082,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,egress,Internet egress,ondemand,gb,153600.0,0.08,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,egress,Internet egress,ondemand,gb,0.0,0.12,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,egress,Internet egress,ondemand,gb,51200.0,0.082,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,egress,Internet egress,ondemand,gb,153600.0,0.08,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,egress,Internet egress,ondemand,gb,0.0,0.114,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,egress,Internet egress,ondemand,gb,10240.0,0.098,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,egress,Internet egress,ondemand,gb,51200.0,0.094,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,egress,Internet egress,ondemand,gb,153600.0,0.092,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,egress,Internet egress,ondemand,gb,0.0,0.132,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,egress,Internet egress,ondemand,gb,10240.0,0.1,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,egress,Internet egress,ondemand,gb,51200.0,0.095,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,egress,Internet egress,ondemand,gb,153600.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-4,egress,Internet egress,ondemand,gb,0.0,0.114,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-4,egress,Internet egress,ondemand,gb,10240.0,0.098,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-4,egress,Internet egress,ondemand,gb,51200.0,0.094,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-4,egress,Internet egress,ondemand,gb,153600.0,0.092,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,egress,Internet egress,ondemand,gb,0.0,0.108,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,egress,Internet egress,ondemand,gb,10240.0,0.0765,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,egress,Internet egress,ondemand,gb,51200.0,0.0738,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,egress,Internet egress,ondemand,gb,153600.0,0.072,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,egress,Internet egress,ondemand,gb,0.0,0.114,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,egress,Internet egress,ondemand,gb,10240.0,0.098,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,egress,Internet egress,ondemand,gb,51200.0,0.094,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,egress,Internet egress,ondemand,gb,153600.0,0.092,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,egress,Internet egress,ondemand,gb,0.0,0.108,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,egress,Internet egress,ondemand,gb,10240.0,0.0765,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,egress,Internet egress,ondemand,gb,51200.0,0.0738,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,egress,Internet egress,ondemand,gb,153600.0,0.072,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-2,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-2,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-2,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-2,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,egress,Internet egress,ondemand,gb,0.0,0.11,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,egress,Internet egress,ondemand,gb,51200.0,0.077,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,egress,Internet egress,ondemand,gb,153600.0,0.055,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,egress,Internet egress,ondemand,gb,0.0,0.11,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,egress,Internet egress,ondemand,gb,51200.0,0.077,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,egress,Internet egress,ondemand,gb,153600.0,0.055,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,egress,Internet egress,ondemand,gb,0.0,0.117,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,egress,Internet egress,ondemand,gb,10240.0,0.1105,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,egress,Internet egress,ondemand,gb,51200.0,0.091,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,egress,Internet egress,ondemand,gb,153600.0,0.065,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,egress,Internet egress,ondemand,gb,0.0,0.15,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,egress,Internet egress,ondemand,gb,10240.0,0.138,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,egress,Internet egress,ondemand,gb,51200.0,0.126,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,egress,Internet egress,ondemand,gb,153600.0,0.114,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-west-1,egress,Internet egress,ondemand,gb,0.0,0.15,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-west-1,egress,Internet egress,ondemand,gb,10240.0,0.138,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-west-1,egress,Internet egress,ondemand,gb,51200.0,0.126,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-west-1,egress,Internet egress,ondemand,gb,153600.0,0.114,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,egress,Internet egress,ondemand,gb,0.0,0.155,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,egress,Internet egress,ondemand,gb,10240.0,0.115,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,egress,Internet egress,ondemand,gb,51200.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,egress,Internet egress,ondemand,gb,153600.0,0.065,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,egress,Internet egress,ondemand,gb,0.0,0.155,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,egress,Internet egress,ondemand,gb,10240.0,0.115,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,egress,Internet egress,ondemand,gb,51200.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,egress,Internet egress,ondemand,gb,153600.0,0.065,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,egress,Internet egress,ondemand,gb,0.0,0.09,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,egress,Internet egress,ondemand,gb,10240.0,0.085,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,egress,Internet egress,ondemand,gb,51200.0,0.07,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,egress,Internet egress,ondemand,gb,153600.0,0.05,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,storage,S3 Standard,ondemand,gb_month,0.0,0.0274,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.0262,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,storage,S3 Standard,ondemand,gb_month,0.0,0.0225,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.0216,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.0207,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-4,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-4,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-4,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,storage,S3 Standard,ondemand,gb_month,0.0,0.0225,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,storage,S3 Standard,ondemand,gb_month,51200.0,0.0216,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,storage,S3 Standard,ondemand,gb_month,512000.0,0.0207,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,storage,S3 Standard,ondemand,gb_month,0.0,0.02625,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,storage,S3 Standard,ondemand,gb_month,51200.0,0.0252,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,storage,S3 Standard,ondemand,gb_month,512000.0,0.02415,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,storage,S3 Standard,ondemand,gb_month,0.0,0.0225,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,storage,S3 Standard,ondemand,gb_month,51200.0,0.0216,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,storage,S3 Standard,ondemand,gb_month,512000.0,0.0207,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,storage,S3 Standard,ondemand,gb_month,0.0,0.0245,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.0235,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.0225,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,storage,S3 Standard,ondemand,gb_month,0.0,0.02695,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.02585,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.02475,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,storage,S3 Standard,ondemand,gb_month,0.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.021,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,storage,S3 Standard,ondemand,gb_month,0.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-2,storage,S3 Standard,ondemand,gb_month,0.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.021,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,storage,S3 Standard,ondemand,gb_month,0.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.021,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,storage,S3 Standard,ondemand,gb_month,0.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,storage,S3 Standard,ondemand,gb_month,0.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,storage,S3 Standard,ondemand,gb_month,51200.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,storage,S3 Standard,ondemand,gb_month,512000.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,storage,S3 Standard,ondemand,gb_month,0.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,storage,S3 Standard,ondemand,gb_month,0.0,0.02415,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.0231,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.02205,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,storage,S3 Standard,ondemand,gb_month,0.0,0.0405,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.039,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.037,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-west-1,storage,S3 Standard,ondemand,gb_month,0.0,0.0253,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-west-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.0242,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-west-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.0231,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,storage,S3 Standard,ondemand,gb_month,0.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.021,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,storage,S3 Standard,ondemand,gb_month,0.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.021,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,storage,S3 Standard,ondemand,gb_month,0.0,0.039,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.037,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.0355,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,storage,S3 Standard,ondemand,gb_month,0.0,0.039,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.037,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.0355,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,storage,S3 Standard,ondemand,gb_month,0.0,0.026,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,storage,S3 Standard,ondemand,gb_month,51200.0,0.025,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,storage,S3 Standard,ondemand,gb_month,512000.0,0.024,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,storage,S3 Standard,ondemand,gb_month,0.0,0.023,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,storage,S3 Standard,ondemand,gb_month,51200.0,0.022,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,storage,S3 Standard,ondemand,gb_month,512000.0,0.021,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,vm,m6i.xlarge,ondemand,hour,0.0,0.254,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,af-south-1,vm,m6i.xlarge,spot,hour,0.0,0.07874,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,vm,m6i.xlarge,ondemand,hour,0.0,0.264,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-1,vm,m6i.xlarge,spot,hour,0.0,0.06336,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,vm,m6i.xlarge,ondemand,hour,0.0,0.2232,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-east-2,vm,m6i.xlarge,spot,hour,0.0,0.064728,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,vm,m6i.xlarge,ondemand,hour,0.0,0.248,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-1,vm,m6i.xlarge,spot,hour,0.0,0.090267,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,vm,m6i.xlarge,ondemand,hour,0.0,0.236,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-2,vm,m6i.xlarge,spot,hour,0.0,0.086475,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,vm,m6i.xlarge,ondemand,hour,0.0,0.248,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-northeast-3,vm,m6i.xlarge,spot,hour,0.0,0.0933,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,vm,m6i.xlarge,ondemand,hour,0.0,0.202,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-1,vm,m6i.xlarge,spot,hour,0.0,0.0817,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,vm,m6i.xlarge,ondemand,hour,0.0,0.202,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-south-2,vm,m6i.xlarge,spot,hour,0.0,0.0606,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-1,vm,m6i.xlarge,spot,hour,0.0,0.1172,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-2,vm,m6i.xlarge,spot,hour,0.0,0.110667,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-3,vm,m6i.xlarge,spot,hour,0.0,0.0696,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,vm,m6i.xlarge,ondemand,hour,0.0,0.204,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-5,vm,m6i.xlarge,spot,hour,0.0,0.0612,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,vm,m6i.xlarge,ondemand,hour,0.0,0.252,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-6,vm,m6i.xlarge,spot,hour,0.0,0.07812,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,vm,m6i.xlarge,ondemand,hour,0.0,0.204,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ap-southeast-7,vm,m6i.xlarge,spot,hour,0.0,0.07956,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,vm,m6i.xlarge,ondemand,hour,0.0,0.214,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-central-1,vm,m6i.xlarge,spot,hour,0.0,0.090633,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,vm,m6i.xlarge,ondemand,hour,0.0,0.214,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,ca-west-1,vm,m6i.xlarge,spot,hour,0.0,0.06206,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,vm,m6i.xlarge,ondemand,hour,0.0,0.23,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-1,vm,m6i.xlarge,spot,hour,0.0,0.108433,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,vm,m6i.xlarge,ondemand,hour,0.0,0.253,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-central-2,vm,m6i.xlarge,spot,hour,0.0,0.09108,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,vm,m6i.xlarge,ondemand,hour,0.0,0.204,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-north-1,vm,m6i.xlarge,spot,hour,0.0,0.044633,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,vm,m6i.xlarge,ondemand,hour,0.0,0.224,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-south-1,vm,m6i.xlarge,spot,hour,0.0,0.05376,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,vm,m6i.xlarge,ondemand,hour,0.0,0.214,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-1,vm,m6i.xlarge,spot,hour,0.0,0.095333,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,vm,m6i.xlarge,ondemand,hour,0.0,0.222,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-2,vm,m6i.xlarge,spot,hour,0.0,0.081667,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,vm,m6i.xlarge,ondemand,hour,0.0,0.224,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,eu-west-3,vm,m6i.xlarge,spot,hour,0.0,0.029567,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,vm,m6i.xlarge,ondemand,hour,0.0,0.2247,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,il-central-1,vm,m6i.xlarge,spot,hour,0.0,0.060669,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,vm,m6i.xlarge,ondemand,hour,0.0,0.2354,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-central-1,vm,m6i.xlarge,spot,hour,0.0,0.096514,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,vm,m6i.xlarge,ondemand,hour,0.0,0.264,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,me-south-1,vm,m6i.xlarge,spot,hour,0.0,0.11352,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,vm,m6i.xlarge,ondemand,hour,0.0,0.2016,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,mx-central-1,vm,m6i.xlarge,spot,hour,0.0,0.076608,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,vm,m6i.xlarge,ondemand,hour,0.0,0.306,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,sa-east-1,vm,m6i.xlarge,spot,hour,0.0,0.0896,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,vm,m6i.xlarge,ondemand,hour,0.0,0.192,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1,vm,m6i.xlarge,spot,hour,0.0,0.08334,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1-atl-1,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1-chi-1,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1-dfw-1,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1-iah-1,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1-mia-1,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-1-nyc-1,vm,m6i.xlarge,ondemand,hour,0.0,0.24,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,vm,m6i.xlarge,ondemand,hour,0.0,0.192,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-east-2,vm,m6i.xlarge,spot,hour,0.0,0.0635,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-east-1,vm,m6i.xlarge,ondemand,hour,0.0,0.242,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-gov-west-1,vm,m6i.xlarge,ondemand,hour,0.0,0.242,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,vm,m6i.xlarge,ondemand,hour,0.0,0.224,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-1,vm,m6i.xlarge,spot,hour,0.0,0.1012,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,vm,m6i.xlarge,ondemand,hour,0.0,0.192,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2,vm,m6i.xlarge,spot,hour,0.0,0.0833,instances.vantage.sh + AWS public price files
+2026-12-23,AWS,us-west-2-phx-1,vm,m6i.xlarge,ondemand,hour,0.0,0.2304,instances.vantage.sh + AWS public price files
