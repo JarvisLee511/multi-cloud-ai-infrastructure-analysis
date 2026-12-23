@@ -32,6 +32,15 @@ def test_no_h100_fact_without_an_on_demand_node_price():
     assert "h100" not in br.readme_facts(g)
 
 
+def test_the_readme_markers_sit_mid_line():
+    """A line that starts with an HTML comment is an HTML block to GitHub, so the Markdown in it
+    is not rendered (the bold figure showed as **144,589 ...**)."""
+    text = (br.REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    keys = br._FACT.findall(text)
+    assert {k for _, k, _, _ in keys} == {"history", "week", "h100"}
+    assert not [ln for ln in text.splitlines() if ln.lstrip().startswith("<!-- fact:")]
+
+
 def test_only_the_marked_spans_change(tmp_path):
     p = tmp_path / "README.md"
     p.write_bytes(b"# T\r\nkeep <!-- fact:week -->old<!-- /fact --> and "
