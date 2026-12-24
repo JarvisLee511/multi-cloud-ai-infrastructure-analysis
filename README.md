@@ -11,7 +11,7 @@
 ## Highlights
 
 - **A live longitudinal dataset, not a one-off pull.** A scheduled GitHub Actions job
-  snapshots GPU/accelerator list prices from all three clouds' public APIs every week —
+  snapshots GPU/accelerator list prices for all three clouds from public price sources every week —
   so far <!-- fact:history -->**145,614 price points across 28 weekly snapshots** (weeks of 2026-06-08 to 2026-12-21)<!-- /fact -->,
   and still growing. The price-tracker figures in this README are refreshed from the data on
   every run.
