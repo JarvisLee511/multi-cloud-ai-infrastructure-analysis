@@ -1,5 +1,6 @@
 """The page shell: figures built in Python reach the browser as theme tokens, never colours."""
 import json
+import re
 
 import plotly.graph_objects as go
 
@@ -46,3 +47,11 @@ def test_fill_panel_stretches_its_chart():
     html = theme.figure_panel(fig, title="T", fill=True)
     assert "panel--fill" in html and "chart--fill" in html
     assert "panel--fill" not in theme.figure_panel(fig, title="T")
+
+
+def test_the_published_files_carry_no_tool_notes():
+    """site.css shipped with the self-review notes of the design tool that drafted it."""
+    files = [p for p in theme.DOCS_DIR.rglob("*") if p.suffix in {".html", ".css", ".js", ".md"}]
+    notes = [p.name for p in files
+             if re.search(r"hallmark|\bslop\b", p.read_text(encoding="utf-8"), re.I)]
+    assert len(files) > 10 and notes == []

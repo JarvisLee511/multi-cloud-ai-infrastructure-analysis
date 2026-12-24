@@ -5,19 +5,22 @@ functions as the published pages, so a query here and a number on the site agree
 Dimensions
   dim_provider               AWS, Azure, GCP
   dim_region                 every location in either price dataset, geo-enriched, with its
-                             market and type: a full region, or a local, wavelength, edge,
-                             extended or government zone. The pages compare full regions only.
+                             market and type: a full region; a local, wavelength, edge, extended
+                             or government zone; or a code that is priced but not open to
+                             customers. The pages compare full regions only.
   dim_gpu                    accelerator models, vendor-tagged
   dim_class                  the like-for-like machine classes (8x H100 node, 1x H100, ...)
 Facts
   fact_gpu_price             every GPU price, one snapshot per provider and ISO week (week_of is
                              the Monday). Kept whole, with flags for what the pages leave out:
-                             `excluded` (implausible prices) and `spot_at_par` (Azure spot meters
-                             listed at the pay-as-you-go price).
+                             `excluded` with its `excluded_reason` (an implausible price, or
+                             one for a machine the region does not have or no longer has) and
+                             `spot_at_par` (Azure spot meters listed at the pay-as-you-go price).
   fact_class_price           the all-in price per GPU-hour of each class's machine per week,
-                             region and price type, host VM included (Google: GPUs + vCPUs + RAM)
-  fact_general_price         VM, object storage and egress prices and Google's host vCPU and RAM
-                             rates, with volume tiers
+                             region and price type, host VM included (Google: GPUs + vCPUs + RAM
+                             + attached Local SSD)
+  fact_general_price         VM, object storage and egress prices and Google's host vCPU, RAM and
+                             Local SSD rates, with volume tiers
   fact_quarterly_financials  cloud revenue and operating income, every row sourced
   fact_market_share          Synergy / Canalys share estimates, every row sourced
 
@@ -37,22 +40,23 @@ sys.path.insert(0, str(REPO / "pricing_tracker"))
 import classes  # noqa: E402
 import labels  # noqa: E402
 import regions  # noqa: E402
-from common import load_general, weekly  # noqa: E402
+from common import audited, load_general  # noqa: E402
 
 DB_PATH = REPO / "data" / "cloud_market.db"
 PRICE_CSV = REPO / "data" / "gpu_price_history.csv"
 MARKET_DIR = REPO / "data" / "market_history"
 
 GPU_VENDOR = {
-    "GB200": "NVIDIA", "B300": "NVIDIA", "B200": "NVIDIA", "H200": "NVIDIA",
+    "GB300": "NVIDIA", "GB200": "NVIDIA", "B300": "NVIDIA", "B200": "NVIDIA", "H200": "NVIDIA",
     "H100": "NVIDIA", "A100": "NVIDIA", "A100-80GB": "NVIDIA", "L40S": "NVIDIA",
     "L4": "NVIDIA", "A10": "NVIDIA", "A10G": "NVIDIA", "T4": "NVIDIA",
     "T4G": "NVIDIA", "V100": "NVIDIA", "P100": "NVIDIA", "P40": "NVIDIA",
     "P4": "NVIDIA", "K80": "NVIDIA", "K520": "NVIDIA", "M60": "NVIDIA",
-    "RTX PRO 6000": "NVIDIA", "RTX PRO 4500": "NVIDIA",
+    "RTX PRO 6000": "NVIDIA", "RTX PRO 4500": "NVIDIA", "Rubin": "NVIDIA",
     "MI300X": "AMD", "MI300A": "AMD", "MI25": "AMD", "V620": "AMD", "V520": "AMD",
+    "V710": "AMD",
     "Gaudi": "Intel (Habana)", "Inferentia": "AWS", "Inferentia2": "AWS",
-    "Trainium": "AWS", "Trainium2": "AWS", "Qualcomm AI 100": "Qualcomm",
+    "Trainium": "AWS", "Trainium2": "AWS", "Trainium3": "AWS", "Qualcomm AI 100": "Qualcomm",
 }
 
 DDL = """
@@ -75,7 +79,8 @@ CREATE TABLE dim_region (
     region_id      INTEGER PRIMARY KEY,
     provider_id    INTEGER NOT NULL REFERENCES dim_provider(provider_id),
     region_code    TEXT NOT NULL,
-    region_type    TEXT NOT NULL,    -- 'region' (a full region) or the kind of zone
+    region_type    TEXT NOT NULL,    -- 'region' (a full region), the kind of zone, or
+                                     -- 'unlisted' / 'preview': priced, but not open
     is_full_region INTEGER NOT NULL, -- 1 for the full commercial regions the pages compare
     market         TEXT,             -- the market a region competes in, e.g. 'US East'
     city           TEXT,
@@ -107,11 +112,16 @@ CREATE TABLE fact_gpu_price (
     gpu_id                 INTEGER NOT NULL REFERENCES dim_gpu(gpu_id),
     sku                    TEXT NOT NULL,
     price_type             TEXT NOT NULL
-                           CHECK (price_type IN ('ondemand','spot','dws_duration','dws_calendar')),
+                           CHECK (price_type IN ('ondemand','spot','reserved',
+                                                 'dws_duration','dws_calendar')),
     gpu_count              REAL,
     price_usd_hour         REAL NOT NULL,
     price_usd_per_gpu_hour REAL,
-    excluded               INTEGER NOT NULL,  -- implausible: under 5% of the week's median
+    excluded               INTEGER NOT NULL,  -- 1: no comparison uses this price
+    excluded_reason        TEXT,              -- 'implausible' (under 5% of the week's median),
+                                              -- 'no machine listed' (priced in a region whose list
+                                              -- of machines has none), 'retired' (Azure) or
+                                              -- 'on no list' (no list covers the machine)
     spot_at_par            INTEGER NOT NULL   -- an Azure spot meter at the pay-as-you-go price
 );
 CREATE INDEX idx_price_week   ON fact_gpu_price(week_of);
@@ -122,11 +132,12 @@ CREATE TABLE fact_class_price (
     week_of         TEXT NOT NULL,
     class_id        TEXT NOT NULL REFERENCES dim_class(class_id),
     region_id       INTEGER NOT NULL REFERENCES dim_region(region_id),
-    price_type      TEXT NOT NULL CHECK (price_type IN ('ondemand','spot')),
+    price_type      TEXT NOT NULL CHECK (price_type IN ('ondemand','spot','reserved')),
     machine         TEXT NOT NULL,   -- instance type, VM size or machine type
     price_per_gpu   REAL NOT NULL,   -- USD per GPU-hour, host included: gpu_part + host_part
     gpu_part        REAL NOT NULL,
-    host_part       REAL NOT NULL,   -- Google's vCPUs and RAM; 0 where the price includes them
+    host_part       REAL NOT NULL,   -- Google's vCPUs, RAM and attached Local SSD; 0 where the
+                                     -- price includes them
     host_backfilled INTEGER NOT NULL, -- 1: a week before Google's host rates were first collected
     PRIMARY KEY (week_of, class_id, region_id, price_type)
 );
@@ -136,10 +147,10 @@ CREATE TABLE fact_general_price (
     week_of    TEXT NOT NULL,
     region_id  INTEGER NOT NULL REFERENCES dim_region(region_id),
     product    TEXT NOT NULL
-               CHECK (product IN ('vm','storage','egress','host_cpu','host_ram')),
+               CHECK (product IN ('vm','storage','egress','host_cpu','host_ram','host_ssd')),
     sku        TEXT NOT NULL,        -- VM size, storage class, or Google machine family
     price_type TEXT NOT NULL CHECK (price_type IN ('ondemand','spot')),
-    unit       TEXT NOT NULL,        -- hour, gb_month, gb, vcpu_hour, gib_hour
+    unit       TEXT NOT NULL,        -- hour, gb_month, gb, vcpu_hour, gib_hour, gib_month
     tier_start REAL NOT NULL,        -- monthly volume where this price starts (storage, egress)
     price_usd  REAL NOT NULL
 );
@@ -175,7 +186,8 @@ def _rows(df: pd.DataFrame, cols: list[str]):
 
 def gpu_prices(raw: pd.DataFrame) -> pd.DataFrame:
     """One snapshot per provider-week, every row kept, with the pages' exclusions as flags."""
-    df = weekly(raw.assign(excluded=labels.implausible(raw)))
+    df = audited(raw).rename(columns={"excluded": "excluded_reason"})
+    df["excluded"] = df["excluded_reason"].notna()
     kept = df[~df["excluded"]]
     df["spot_at_par"] = labels.spot_at_par(kept).reindex(df.index, fill_value=False)
     return df
@@ -184,7 +196,8 @@ def gpu_prices(raw: pd.DataFrame) -> pd.DataFrame:
 def build(db_path: Path = DB_PATH) -> None:
     prices = gpu_prices(pd.read_csv(PRICE_CSV))
     general = load_general()
-    clean = prices[~prices["excluded"]].drop(columns=["excluded", "spot_at_par"])
+    clean = prices[~prices["excluded"]].drop(columns=["excluded", "excluded_reason",
+                                                      "spot_at_par"])
     class_df = classes.class_prices(clean, general)
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -222,11 +235,11 @@ def build(db_path: Path = DB_PATH) -> None:
     prices[["excluded", "spot_at_par"]] = prices[["excluded", "spot_at_par"]].astype(int)
     con.executemany(
         "INSERT INTO fact_gpu_price(week_of, snapshot_date, region_id, gpu_id, sku, price_type,"
-        " gpu_count, price_usd_hour, price_usd_per_gpu_hour, excluded, spot_at_par)"
-        " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        " gpu_count, price_usd_hour, price_usd_per_gpu_hour, excluded, excluded_reason,"
+        " spot_at_par) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
         _rows(prices, ["week_of", "snapshot_date", "region_id", "gpu_id", "sku", "price_type",
                        "gpu_count", "price_usd_hour", "price_usd_per_gpu_hour", "excluded",
-                       "spot_at_par"]))
+                       "excluded_reason", "spot_at_par"]))
 
     class_df["region_id"] = [rid[k] for k in zip(class_df["provider"], class_df["region"])]
     class_df["host_backfilled"] = class_df["host_backfilled"].astype(int)

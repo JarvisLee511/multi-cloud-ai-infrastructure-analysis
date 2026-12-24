@@ -13,19 +13,19 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import DOCS_DIR, REPO_ROOT, latest as latest_by_provider, load_general, weekly
+from common import (DOCS_DIR, IMPLAUSIBLE, REPO_ROOT, audited, compared,
+                    latest as latest_by_provider, load_general)
 import classes
 import export_data
 import insights
-import labels
 import regions
 import theme
 from i18n import geo_zh
 from theme import attr, bi, chart_label, esc, panel
 
 FLAGSHIP_ORDER = [
-    "GB200", "B300", "B200", "H200", "H100", "MI300X", "A100-80GB", "A100",
-    "L40S", "L4", "A10G", "A10", "T4", "V100",
+    "GB300", "GB200", "B300", "B200", "H200", "H100", "MI300X", "A100-80GB", "A100",
+    "RTX PRO 6000", "RTX PRO 4500", "L40S", "L4", "A10G", "A10", "T4", "V100",
 ]
 ON_DEMAND = bi("On-demand", "隨需")
 PRICE = bi("Price", "價格")
@@ -78,13 +78,32 @@ def _method_note(g: dict) -> str:
               if g["at_par"] else "")
     par_zh = (f"Azure 在每個區域都以完整的隨用隨付價格列出 {'、'.join(g['at_par'])} 的 Spot，等於沒有"
               "折扣，因此這些項目不列入任何 Spot 比較。" if g["at_par"] else "")
+    ex, gone = g["no_machine"]["example"], g["no_machine"]["by_provider"]
+    priced_en = (f": this week the {ex['model']} in {ex['priced']} full regions, of which "
+                 f"{ex['there']} have one" if ex else "")
+    priced_zh = (f"：本週目錄在 {ex['priced']} 個正式區域列出 {ex['model']} 的價格，實際有這款機器的只有 "
+                 f"{ex['there']} 個" if ex else "")
+    names = {"AWS": "AWS", "Azure": "Azure", "GCP": "Google Cloud"}
+    share = [(names[p], v["left_out"], v["listed"]) for p, v in gone.items()]
+    left_en = ", ".join(f"{k:,} of {n:,} at {p}" for p, k, n in share)
+    left_zh = "、".join(f"{p} {n:,} 筆中的 {k:,} 筆" for p, k, n in share)
+    none = [(names[p], models) for p, models in g["no_machine"]["unlisted"].items()]
+    none_en = (" and ".join(f"{p}'s {' and '.join(m)} machines" for p, m in none)
+               + " are on none of these lists, so their prices stay in the dataset and off this "
+               "page. " if none else "")
+    none_zh = ("、".join(f"{p} 的 {' 與 '.join(m)} 機器" for p, m in none)
+               + "不在上述任何一份清單裡，因此價格只留在資料集，不列入本頁。" if none else "")
     return f"""<div class="note"><h2>{bi("How prices are collected and compared", "價格怎麼收集、怎麼比較")}</h2>
 <p>{bi(f"Azure comes from the public Retail Prices API (pay-as-you-go and Spot, Linux), AWS from the Vantage mirror of the official Price List (on-demand and spot, Linux) and Google Cloud from the Cloud Billing Catalog API (on-demand and preemptible), re-collected every week since {first}.",
        f"Azure 取自公開的 Retail Prices API（隨用隨付與 Spot，Linux），AWS 取自 Vantage 鏡像的官方 Price List（隨需與 Spot，Linux），Google Cloud 取自 Cloud Billing Catalog API（隨需與先占），自 {first} 起每週重新收集。")}</p>
-<p>{bi("<b>Like for like.</b> AWS and Azure sell whole GPU machines, while Google bills the GPU and the host's vCPUs and RAM separately. Each machine class names the machine a buyer would pick at each cloud and prices it complete: instance price per GPU at AWS and Azure, and at Google the GPU plus the vCPUs and RAM of the matching machine type at that family's rates (collected from 2026-12-23; earlier weeks reuse those rates). The accelerator pane at the bottom still divides each provider's own SKUs, so Google's bars there leave the host out.",
-       "<b>同級比較。</b>AWS 與 Azure 以整台 GPU 機器計價，Google 則把 GPU 和主機的 vCPU、記憶體分開收費。每個機型都指定買家在各家會挑的那台機器，並以整台機器計價：AWS 與 Azure 用執行個體價格除以 GPU 數；Google 則是 GPU 加上對應機器類型的 vCPU 與記憶體，按該系列的費率計算（自 2026-12-23 起收集，先前各週沿用這組費率）。最下方的加速器面板仍是各家自家 SKU 直接相除，因此那裡的 Google 長條不含主機。")}</p>
-<p>{bi(f"<b>Markets and regions.</b> A market is a country, with the United States split into East, Central and West. Only full commercial regions count: AWS Local and Wavelength Zones, Azure edge and Extended Zones and government clouds are in the dataset but not on this page, and same-metro dots on the map are nudged apart so all three clouds stay visible. Google's Dynamic Workload Scheduler prices, capacity you queue for or book for a fixed window, are kept out of every on-demand comparison.{par_en} List prices only: negotiated and committed-use discounts are not reflected.{excluded_en}",
-       f"<b>市場與區域。</b>一個市場就是一個國家，美國再拆成東部、中部與西部。只計入正式的商用區域：AWS 的 Local Zone 與 Wavelength Zone、Azure 的 Edge Zone 與 Extended Zone，以及政府雲，都留在資料集裡，但不列入本頁；地圖上同一都會區的圓點會稍微錯開，讓三家都看得到。Google 的 Dynamic Workload Scheduler 價格（需要排隊或預約固定時段的運算容量）不列入任何隨需比較。{par_zh}這裡只有牌價，不含議價與承諾使用折扣。{excluded_zh}")}</p>
+<p>{bi("<b>Like for like.</b> AWS and Azure sell whole GPU machines, while Google bills the GPU, the host's vCPUs and RAM, and the Local SSD that comes attached to its larger machines separately. Each machine class names the machine a buyer would pick at each cloud and prices it complete: instance price per GPU at AWS and Azure, and at Google the GPU plus the vCPUs, RAM and Local SSD of the matching machine type at the region's rates (collected from 2026-12-23; earlier weeks reuse those rates). The pane at the bottom still divides each provider's own SKUs, so Google's bars there leave the host out.",
+       "<b>同級比較。</b>AWS 與 Azure 以整台 GPU 機器計價，Google 則把 GPU、主機的 vCPU 與記憶體，以及大型機器內附的本機 SSD 分開收費。每個機型都指定買家在各家會挑的那台機器，並以整台機器計價：AWS 與 Azure 用執行個體價格除以 GPU 數；Google 則是 GPU 加上對應機器類型的 vCPU、記憶體與本機 SSD，按該區域的費率計算（自 2026-12-23 起收集，先前各週沿用這組費率）。最下方的面板仍是各家自家 SKU 直接相除，因此那裡的 Google 長條不含主機。")}</p>
+<p>{bi(f"<b>Priced is not always sold.</b> A price list does not say where a machine can be started. Google prices a GPU by pricing location, and every region under the location carries the price whether or not the machine is there{priced_en}. Azure prices sizes in regions where Microsoft's own availability table has none, and its list, like AWS's, still carries machines that have been withdrawn. So a price counts only where that week's list of machines has one. For Google and most AWS regions the list is SkyPilot's public catalog, built by asking each cloud's own API; for the other AWS regions it is AWS's page of instance types by Region; for Azure it is Microsoft's table of product availability by region, less the series past their retirement date. {none_en}Of this week's prices in full regions, the rule leaves out {left_en}. None of this promises capacity on a given day.",
+       f"<b>有標價不一定有販售。</b>價目表不會說明哪裡真的開得了機器。Google 依計價地點為 GPU 定價，同一地點底下的每個區域都會帶有這個價格，不論當地有沒有那款機器{priced_zh}。Azure 會在微軟自家供應表沒有該機型的區域列出價格，而且和 AWS 一樣，價目表裡還留著已經停止供應的機器。因此，價格只有在當週的機器清單顯示該區域確實有這款機器時才計入。Google 與大部分 AWS 區域採用 SkyPilot 的公開目錄，內容直接向各雲端的 API 查詢而得；其餘 AWS 區域採用 AWS 文件中的各區域執行個體類型頁面；Azure 採用微軟公開的各區域產品供應表，並扣除已過退役日的系列。{none_zh}以本週正式區域的價格來說，依這個規則排除的有 {left_zh}。以上都不保證當天一定有容量。")}</p>
+<p>{bi("<b>On demand, or not.</b> Google has no on-demand sale of its H200 and B200 machines, or of A3 High machines with fewer than eight H100s: they start at Spot or through its Dynamic Workload Scheduler, capacity you queue for or book for a fixed window, and the H200 and B200 also against a reservation. None of these is shown as on-demand.",
+       "<b>不是每一種都能隨需購買。</b>Google 的 H200 與 B200 機器，以及少於八張 H100 的 A3 High 機器，都沒有隨需販售：只能用 Spot，或透過 Dynamic Workload Scheduler（需要排隊或預約固定時段的運算容量），H200 與 B200 還可以用預留。這些價格都不會列為隨需。")}</p>
+<p>{bi(f"<b>Markets and regions.</b> A market is a country, with the United States split into East, Central and West. Only full commercial regions count: AWS Local and Wavelength Zones, Azure edge and Extended Zones, government clouds, and the region codes Azure and Google price without listing them as open are in the dataset but not on this page. Same-metro dots on the map are nudged apart so all three clouds stay visible.{par_en} List prices only: negotiated and committed-use discounts are not reflected.{excluded_en}",
+       f"<b>市場與區域。</b>一個市場就是一個國家，美國再拆成東部、中部與西部。只計入正式的商用區域：AWS 的 Local Zone 與 Wavelength Zone、Azure 的 Edge Zone 與 Extended Zone、政府雲，以及 Azure 與 Google 有標價卻沒有列為已開放的區域代碼，都留在資料集裡，但不列入本頁。地圖上同一都會區的圓點會稍微錯開，讓三家都看得到。{par_zh}這裡只有牌價，不含議價與承諾使用折扣。{excluded_zh}")}</p>
 </div>"""
 
 
@@ -95,6 +114,12 @@ CORRECTIONS = f"""<div class="note"><h2>{bi("Corrections, November and December 
        "AWS 的 Trainium 與 Inferentia 晶片在 2026-07-13 至 2026-11-02 之間缺漏，因為上游資料集不再把它們算作加速器；現在改依執行個體系列判定。2026-10-05 當週沒有快照，因為那次排程根本沒有啟動。2026-11-30 與 2026-12-07 兩週缺少 Azure：它的價格 API 對抓取做了速率限制（HTTP 429），而當時沒有重試機制。追蹤器現在會等速率限制解除再繼續，並每天執行一次，補收當週仍缺的供應商。")}</p>
 <p>{bi("Until 2026-12-23 the region counts included 67 AWS edge zones, the spot chart had no Google bars because Google files spot prices under different SKU names, and Google's GPU prices were compared without the host VM that AWS and Azure prices include.",
        "在 2026-12-23 之前，區域數量把 67 個 AWS 邊緣區域也算了進去；Spot 圖表沒有 Google 的長條，因為 Google 把 Spot 價格放在不同名稱的 SKU 底下；Google 的 GPU 價格比較時也沒有加上主機 VM，但 AWS 與 Azure 的價格都含主機。")}</p>
+<p>{bi("A second audit on 2026-12-23 found five more, the first at all three clouds: a listed price counted as a sale, whether or not the region has the machine. At Google, regions without it set the Spot floors: the 8x A100 80GB read $0.60 per GPU-hour, where the cheapest region that has the machine charges $1.72. On Spot, AWS and not Google is cheapest for the A100, the L4 and the T4. At Azure, nine full regions counted as selling GPUs have none that can be started, and the K80, the MI25 and most M60 and V100 sizes were still counted after Microsoft had retired them. The same went for AWS's G2, G3, G4ad, P2 and P3 machines, which no commercial AWS region offers any more.",
+       "2026-12-23 的第二次稽核又找到五個問題，第一個三家都有：只要有標價就算成有販售，不論該區域有沒有那款機器。在 Google，沒有這款機器的區域反而決定了 Spot 最低價：8x A100 80GB 顯示為每 GPU 小時 $0.60，但真正有這款機器的最便宜區域是 $1.72；以 Spot 來看，A100、L4 與 T4 最便宜的都是 AWS，不是 Google。在 Azure，有九個算成有賣 GPU 的正式區域其實沒有任何一款開得起來，而微軟早已讓 K80、MI25，以及大部分的 M60 與 V100 機型退役，先前仍照算。AWS 的 G2、G3、G4ad、P2 與 P3 機器也是同樣情況：目前已沒有任何商用區域提供。")}</p>
+<p>{bi("The other four: Google's H200 and B200 machines and its smaller A3 High machines, none of which it sells on demand, were shown as on-demand offers. Its larger machines were priced without the Local SSD billed with them: the 8x H100 node was $10.98 per GPU-hour and is now $11.06. The A100s with 80 GB at AWS and Azure were filed with the 40 GB ones, so A100 Spot discounts mixed the two. And region codes that Azure and Google price without listing as open were counted as regions.",
+       "其餘四個：Google 的 H200 與 B200 機器，以及較小的 A3 High 機器，都沒有隨需販售，先前卻列為隨需價格。Google 的大型機器少算了一併計費的本機 SSD：8x H100 節點原為每 GPU 小時 $10.98，更正後為 $11.06。AWS 與 Azure 的 80 GB 版 A100 原本和 40 GB 版歸在一起，A100 的 Spot 折扣因此混了兩種 GPU。另外，Azure 與 Google 有標價卻沒有列為已開放的區域代碼，先前也算成了區域。")}</p>
+<p>{bi("Prices for the RTX PRO 6000 at Azure and Google, and for AWS's Trainium3, were not collected before the week of 2026-12-21, because the tracker did not know the names they are listed under, so their history starts there.",
+       "Azure 與 Google 的 RTX PRO 6000，以及 AWS 的 Trainium3，價格都從 2026-12-21 當週才開始收集，因為追蹤器先前不認得價目表上的名稱，所以這部分的歷史從那一週開始。")}</p>
 </div>"""
 
 
@@ -143,11 +168,13 @@ def gpu_page(g: dict) -> str:
          sub='<span id="spot-sub"></span>', span=5, pid="p-spot",
          foot=bi("Each dot is one machine in one region, priced spot against the same machine on "
                  "demand.", "每個點代表某個區域裡的一款機器，以 Spot 價格對比同一機器的隨需價格。"))}
-  {panel(bi("Every accelerator, each cloud's own SKUs", "所有加速器：各雲端自家 SKU"),
-         _chart("c-catalog", ("Cheapest price per GPU-hour for every accelerator model at each cloud",
-                              "各雲端每種加速器型號的每 GPU 小時最低價"), "lg"),
-         sub=bi("The cheapest SKU and region per accelerator, divided by its GPU count.",
-                "每種加速器最便宜的 SKU 與區域，價格除以 GPU 數量。"), span=12, pid="p-catalog",
+  {panel(bi("GPU by GPU, each cloud's own SKUs", "逐款 GPU：各雲端自家 SKU"),
+         _chart("c-catalog", ("Cheapest price per GPU-hour for each GPU model at each cloud",
+                              "各雲端每款 GPU 的每 GPU 小時最低價"), "lg"),
+         sub=bi("The cheapest SKU and region per GPU model, divided by its GPU count. The table view "
+                "adds AWS's own chips and the less common accelerators.",
+                "每款 GPU 最便宜的 SKU 與區域，價格除以 GPU 數量。AWS 自研晶片與較少見的加速器列在表格"
+                "檢視裡。"), span=12, pid="p-catalog",
          foot=bi("<b>Not like for like.</b> Google's GPU SKUs exclude the host VM that AWS and "
                  "Azure instance prices include; the class pane above prices whole machines.",
                  "<b>這張不是同級比較。</b>Google 的 GPU SKU 不含主機 VM，而 AWS 與 Azure 的執行個體"
@@ -209,8 +236,9 @@ def trends_page(g: dict) -> str:
                             "各雲端的單純中位數價格與連鎖指數對照"), "lg"),
          sub=bi("Naive median of whatever is listed (thin) against the chained index (solid).",
                 "細線是當週所有上架價格的單純中位數，粗線是連鎖指數。"), span=4, pid="p-naive",
-         foot=bi("The median rises when dearer regions join, even if no price changed.",
-                 "只要有較貴的區域加入，中位數就會上升，即使沒有任何價格變動。"))}
+         foot=bi("The median moves whenever the mix of GPUs and regions does, even if no price "
+                 "changed.",
+                 "只要上架的 GPU 或區域組合變了，中位數就會跟著動，即使沒有任何價格變動。"))}
   {panel(bi("Cheapest machine, week by week", "每週最便宜的機器"), '<div id="c-floors"></div>',
          sub=bi("Cheapest full region per cloud for each machine class of the selected "
                 "accelerator, per GPU-hour, host included.",
@@ -238,9 +266,18 @@ def trends_page(g: dict) -> str:
          sub=bi("Newest first.", "由新到舊。"), span=5, pid="p-tl-list", table=False,
          foot=bi("A launch is the first week a model, a full region, or a frontier model in a "
                  "region appears after a cloud's first collected week; an exit is the last week "
-                 "it was listed before it disappeared.",
+                 "it was listed before it disappeared. A model the tracker learned to read later "
+                 "counts from that week, not as a launch. A price counts once the region has the "
+                 "machine, so events follow the lists of machines by region. Google's was not "
+                 "rebuilt between 2026-07-15 and 2026-08-10: its events dated 2026-08-10 may be up "
+                 "to four weeks older. Azure's has been saved weekly only since 2026-12-21, so "
+                 "openings in its regions before that cannot be dated and are left out.",
                  "「上架」是某個型號、某個正式區域，或某區域裡的頂級型號，在該雲端收集首週之後第一次"
-                 "出現的那一週；「下架」則是它消失前最後一次列出的那一週。"))}
+                 "出現的那一週；「下架」則是它消失前最後一次列出的那一週。追蹤器較晚才學會辨識的型號，"
+                 "從那一週開始計入，不算上架。價格要等該區域確實有這款機器才計入，所以事件以各區域的"
+                 "機器清單為準。Google 的清單在 2026-07-15 到 2026-08-10 之間沒有更新，標示為 "
+                 "2026-08-10 的事件，實際時間最多可能早四週。Azure 的清單從 2026-12-21 起才每週保存，"
+                 "在那之前的區域上架無法判斷是哪一週，因此沒有列出。"))}
 </section>"""
     weeks, first, newest = g["weeks"], g["first_week"], g["newest_week"]
     return theme.page(
@@ -335,8 +372,8 @@ def cloud_page(g: dict) -> str:
 </section>
 <section class="notes"{attr("aria-label", "What the calculator prices", "試算涵蓋的項目")}>
 <div class="note"><h2>{bi("What is priced", "計入的項目")}</h2>
-<p>{bi("<b>VM:</b> a 4 vCPU / 16 GiB general-purpose machine, Linux: AWS m6i.xlarge, Azure D4s_v5 and Google n2-standard-4, which Google bills as 4 N2 vCPUs and 16 GiB of N2 RAM. <b>Storage:</b> standard object storage (S3 Standard, Azure Hot LRS block blob, Cloud Storage Standard) per GB-month with each provider's volume tiers. <b>Egress:</b> internet data transfer out, with volume tiers. <b>GPU:</b> the like-for-like machine classes from the GPU pages, per GPU-hour with the host included.",
-       "<b>VM：</b>4 vCPU/16 GiB 的通用型機器，Linux：AWS m6i.xlarge、Azure D4s_v5 與 Google n2-standard-4；Google 以 4 個 N2 vCPU 加 16 GiB N2 記憶體計費。<b>儲存：</b>標準物件儲存（S3 Standard、Azure Hot LRS 區塊 Blob、Cloud Storage Standard），以每 GB 每月計價，並套用各家的用量級距。<b>對外流量：</b>傳出到網際網路的資料，套用用量級距。<b>GPU：</b>GPU 頁面的同級機型，以每 GPU 小時計價、含主機。")}</p>
+<p>{bi("<b>VM:</b> a 4 vCPU / 16 GiB general-purpose machine, Linux: AWS m6i.xlarge, Azure D4s_v5 and Google n2-standard-4, which Google bills as 4 N2 vCPUs and 16 GiB of N2 RAM. <b>Storage:</b> standard object storage (S3 Standard, Azure Hot LRS block blob, Cloud Storage Standard) per GB-month with each provider's volume tiers. <b>Egress:</b> internet data transfer out, with volume tiers. <b>GPU:</b> the like-for-like machine classes from the GPU pages, per GPU-hour with the host included, in the regions that have the machine.",
+       "<b>VM：</b>4 vCPU/16 GiB 的通用型機器，Linux：AWS m6i.xlarge、Azure D4s_v5 與 Google n2-standard-4；Google 以 4 個 N2 vCPU 加 16 GiB N2 記憶體計費。<b>儲存：</b>標準物件儲存（S3 Standard、Azure Hot LRS 區塊 Blob、Cloud Storage Standard），以每 GB 每月計價，並套用各家的用量級距。<b>對外流量：</b>傳出到網際網路的資料，套用用量級距。<b>GPU：</b>GPU 頁面的同級機型，以每 GPU 小時計價、含主機，只計入有這款機器的區域。")}</p>
 </div>
 <div class="note"><h2>{bi("What is not", "未計入的項目")}</h2>
 <p>{bi("AWS gives 100 GB of internet egress a month free across the whole account; it is not in the regional price list, so the calculator applies it, as Azure's free 100 GB is in Azure's list. Requests, operations, inter-region transfer, disks, support plans, taxes and every negotiated or committed-use discount are left out. Spot prices move; the calculator uses this week's list.",
@@ -371,45 +408,54 @@ def _ondemand_per_gpu(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def latest_md(latest: pd.DataFrame, snapshot_date: str, n_excluded: int = 0,
-              class_latest: pd.DataFrame | None = None) -> str:
-    d = _ondemand_per_gpu(latest)
-    d = d[d["gpu_model"].isin(FLAGSHIP_ORDER)]
+              class_latest: pd.DataFrame | None = None, n_collected: int | None = None) -> str:
+    """`latest` is the week's compared prices, `n_collected` how many were collected."""
+    full = regions.primary(regions.annotate(latest))
+    d = _ondemand_per_gpu(full)
+    order = FLAGSHIP_ORDER + sorted(set(d["gpu_model"]) - set(FLAGSHIP_ORDER))
     floor = (d.groupby(["gpu_model", "provider"])["price_usd_per_gpu_hour"]
-              .min().unstack("provider").reindex(FLAGSHIP_ORDER).dropna(how="all"))
+              .min().unstack("provider").reindex(order).dropna(how="all"))
+    n_regions = len(full[["provider", "region"]].drop_duplicates())
+    collected = f"{n_collected:,} price points collected; " if n_collected else ""
     lines = [
         f"# GPU pricing snapshot — week of {snapshot_date}",
         "",
-        f"{len(latest):,} price points across AWS / Azure / GCP, "
-        f"{regions.primary(regions.annotate(latest))['region'].nunique()} full regions.",
-        "",
-        "Cheapest on-demand **USD per GPU-hour** (across all regions):",
-        "",
-        "| GPU | " + " | ".join(floor.columns) + " |",
-        "|---|" + "---|" * len(floor.columns),
+        f"{collected}{len(latest):,} compared across AWS / Azure / GCP, {n_regions} full regions.",
     ]
-    for model, row in floor.iterrows():
-        cells = [f"${v:,.2f}" if pd.notna(v) else "—" for v in row]
-        lines.append(f"| {model} | " + " | ".join(cells) + " |")
+    reserved = ""
     if class_latest is not None and not class_latest.empty:
         c = class_latest[class_latest["price_type"] == "ondemand"]
         cf = (c.groupby(["class_id", "provider"])["price_per_gpu"].min()
                .unstack("provider").reindex([k.id for k in classes.CLASSES]).dropna(how="all"))
         label = {k.id: k.label for k in classes.CLASSES}
-        lines += ["", "Like for like, host VM included: cheapest full region, **USD per "
-                      "GPU-hour** for the same class of machine:", "",
+        lines += ["", "Like for like: the cheapest full region on demand for the same class of "
+                      "machine, host VM included, **USD per GPU-hour**:", "",
                   "| Machine class | " + " | ".join(cf.columns) + " |",
                   "|---|" + "---|" * len(cf.columns)]
         for cid, row in cf.iterrows():
             cells = [f"${v:,.2f}" if pd.notna(v) else "—" for v in row]
             lines.append(f"| {label[cid]} | " + " | ".join(cells) + " |")
+        r = (class_latest[class_latest["price_type"] == "reserved"]
+             .groupby("class_id")["price_per_gpu"].min())
+        reserved = ", ".join(f"{label[k]} ${r[k]:,.2f}" for k in label if k in r.index)
     lines += [
         "",
-        "Google's Dynamic Workload Scheduler (DWS) prices, capacity you queue for or book for "
-        "a fixed window, are not on-demand and are left out of these tables. The first table "
-        "divides each provider's own SKUs by GPU count, so Google's figures there exclude the "
-        "host VM that AWS and Azure instance prices include; the second prices whole "
-        "machines.",
+        "Google does not sell its H200 and B200 machines on demand, or its A3 High machines with "
+        "fewer than eight H100s: they start at Spot, through its Dynamic Workload Scheduler "
+        "(capacity you queue for or book for a fixed window) or, for the H200 and B200, against a "
+        "reservation" + (f", billed per GPU-hour at {reserved}" if reserved else "") + ". At all "
+        "three clouds a price counts only in a region whose list of machines has the machine.",
+        "",
+        "Every accelerator, from each provider's own SKUs: the cheapest full region on demand, **USD "
+        "per GPU-hour** (per chip for AWS's own). Google prices the GPU alone, while AWS and Azure prices include the host VM, so "
+        "read this table down a column, not across a row:",
+        "",
+        "| Accelerator | " + " | ".join(floor.columns) + " |",
+        "|---|" + "---|" * len(floor.columns),
     ]
+    for model, row in floor.iterrows():
+        cells = [f"${v:,.2f}" if pd.notna(v) else "—" for v in row]
+        lines.append(f"| {model} | " + " | ".join(cells) + " |")
     if n_excluded:
         lines += ["", f"{n_excluded} price point{'s' if n_excluded != 1 else ''} in this "
                       "snapshot excluded as implausible (under 5% of the week's median for "
@@ -429,7 +475,8 @@ def readme_facts(g: dict) -> dict[str, str]:
     facts = {
         "history": (f"**{g['history_points']:,} price points across {g['weeks']} weekly "
                     f"snapshots** (weeks of {g['first_week']} to {g['newest_week']})"),
-        "week": f"{g['latest_points']:,} price points in {full} full regions",
+        "week": (f"{g['collected_points']:,} price points, {g['latest_points']:,} of them used in "
+                 f"the comparisons, across {full} full regions"),
     }
     cp = pd.DataFrame(g["class_prices"]["rows"], columns=g["class_prices"]["cols"])
     node = (cp[(cp["class_id"] == "8x-h100") & (cp["price_type"] == "ondemand")]
@@ -456,22 +503,24 @@ def update_readme(path: Path, facts: dict[str, str]) -> bool:
     return True
 
 
-def build(history: pd.DataFrame) -> None:
+def build(history: pd.DataFrame, everything: pd.DataFrame | None = None) -> None:
+    """Write the three pages and their data. `history` is common.consolidate() output; pass its
+    `audited` form as `everything` when it is already at hand."""
     general_df = load_general()
-    g = export_data.export(history, general_df)
+    everything = audited(history) if everything is None else everything
+    g = export_data.export(history, general_df, everything)
 
-    flagged = labels.implausible(history)
-    marked = latest_by_provider(weekly(history.assign(implausible=flagged)))
-    n_excluded_latest = int(marked["implausible"].sum())
-    clean = weekly(history.loc[~flagged])
-    latest = latest_by_provider(clean)
+    collected = latest_by_provider(everything)
+    clean = compared(everything)
     class_latest = insights.latest_primary(classes.class_prices(clean, general_df))
 
     theme.write("index.html", gpu_page(g))
     theme.write("trends.html", trends_page(g))
     theme.write("cloud.html", cloud_page(g))
     (DOCS_DIR / "LATEST.md").write_text(
-        latest_md(latest, clean["week_of"].max(), n_excluded_latest, class_latest),
+        latest_md(latest_by_provider(clean), clean["week_of"].max(),
+                  int((collected["excluded"] == IMPLAUSIBLE).sum()), class_latest,
+                  len(collected)),
         encoding="utf-8")
     print(f"summary -> {DOCS_DIR / 'LATEST.md'}")
     if update_readme(REPO_ROOT / "README.md", readme_facts(g)):

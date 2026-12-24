@@ -12,7 +12,7 @@ import os
 import re
 import subprocess
 
-from common import finalize, http_get
+from common import finalize, http_get, warn
 from labels import gcp_price_type
 
 COMPUTE_SERVICE = "services/6F81-5844-456A"  # Compute Engine
@@ -34,6 +34,10 @@ MODEL_PATTERNS = [
     (re.compile(r"P4", re.I), "P4"),
     (re.compile(r"K80", re.I), "K80"),
 ]
+# In the GPU group but not the price of a whole GPU: the 1/8 slices of an RTX PRO 6000 behind
+# G4's fractional sizes, and those sizes' Local SSD.
+NOT_A_WHOLE_GPU = re.compile(r"\bvGPU\b")
+
 
 def _auth():
     """Return (params, headers) for the Billing API."""
@@ -75,6 +79,7 @@ def fetch():
     params, headers = _auth()
     params = {**params, "pageSize": 5000}
     rows, page_token = [], None
+    unnamed = set()
     while True:
         if page_token:
             params["pageToken"] = page_token
@@ -87,10 +92,11 @@ def fetch():
             price_type = gcp_price_type(desc, cat.get("usageType"))
             if price_type is None:
                 continue  # skip commitments / reservations
-            if "Sole Tenancy" in desc or "Reserved" in desc:
+            if "Sole Tenancy" in desc or "Reserved" in desc or NOT_A_WHOLE_GPU.search(desc):
                 continue
             model = normalize_model(desc)
             if model is None:
+                unnamed.add(desc)
                 continue
             price = _unit_price(sku)
             if not price:
@@ -104,6 +110,9 @@ def fetch():
         page_token = payload.get("nextPageToken")
         if not page_token:
             break
+    if unnamed:  # how G4's RTX PRO 6000 went uncollected from June to December 2026
+        warn(f"GCP: {len(unnamed)} GPU SKU(s) skipped, no pattern names their accelerator: "
+             + "; ".join(sorted(unnamed)[:5]))
     return finalize(rows, provider="GCP", source="Cloud Billing Catalog API")
 
 

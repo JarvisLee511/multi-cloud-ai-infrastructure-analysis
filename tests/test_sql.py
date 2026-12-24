@@ -10,8 +10,11 @@ import pytest
 
 import classes
 import export_data
+import fetch_azure
+import fetch_gcp
 import general as gen
 import insights
+import labels
 from common import load_general, load_history
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +74,15 @@ def test_every_query_runs_and_finds_rows(db):
     assert sorted(QUERIES) == list(range(1, 11))
     for num in QUERIES:
         assert len(_run(db, num)), f"query {num} returned nothing"
+
+
+def test_every_accelerator_the_tracker_can_name_has_a_vendor():
+    """Trainium3 went into dim_gpu as "unknown" the day the tracker learned to read it."""
+    lists = [labels.AWS_MODEL_PATTERNS, fetch_azure.GPU_MODEL_PATTERNS, fetch_gcp.MODEL_PATTERNS]
+    named = {model for patterns in lists for _, model in patterns}
+    named |= {model for model, _ in labels.AWS_CUSTOM_SILICON.values()}
+    named |= set(labels.AWS_FAMILY_FIRST.values()) | set(labels.AWS_FAMILY_MODEL.values())
+    assert named - set(build_db.GPU_VENDOR) == set()
 
 
 def test_the_database_holds_what_the_pages_analyse(db, pages):

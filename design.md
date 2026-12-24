@@ -79,13 +79,13 @@ Every text pair clears WCAG 4.5:1 in both themes (lowest: muted on raised, light
   Full-width ，：；（）！？ and 「」 in Chinese text, 、 between list items; half-width stays in
   numbers (1,000, 12:30), formulas (z = 3.17, p = 0.0015) and an English aside such as a name.
   One space between Chinese and Latin letters or digits, none beside full-width punctuation.
-- Glossary: on-demand 隨需 · instance 執行個體 · full region 正式區域 · market 市場 · premium 溢價 ·
-  floor 最低價 · gap 價差 · list price 牌價 · egress 對外流量 · object storage 物件儲存 · volume
-  tiers 用量級距 · machine class 機型 · chained index 連鎖指數 · naive 單純 · launch / exit 上架 /
-  下架 · capex 資本支出 · YoY 年增率 · operating margin 營業利益率 · analyst firms 研調機構 · SEC
-  filings SEC 申報文件 · restated 追溯重編 · ITS 中斷時間序列 · counterfactual 反事實 · pre-trend
-  事前趨勢 · confounders 干擾因子 · power 檢定力 · CI 信賴區間 · per arm 每組 · backtest 回測 ·
-  rolling-origin 滾動起點 · momentum index 動能指數 · frontier GPU 頂級 GPU · weights 權重.
+- Glossary: on-demand 隨需 · instance 執行個體 · full region 正式區域 · market 市場 · premium 溢價 · floor 最低價
+  · gap 價差 · list price 牌價 · egress 對外流量 · object storage 物件儲存 · volume tiers 用量級距 · machine
+  class 機型 · reserved 預留 · Local SSD 本機 SSD · chained index 連鎖指數 · naive 單純 · launch / exit 上架 /
+  下架 · capex 資本支出 · YoY 年增率 · operating margin 營業利益率 · analyst firms 研調機構 · SEC filings SEC 申報文件
+  · restated 追溯重編 · ITS 中斷時間序列 · counterfactual 反事實 · pre-trend 事前趨勢 · confounders 干擾因子 · power
+  檢定力 · CI 信賴區間 · per arm 每組 · backtest 回測 · rolling-origin 滾動起點 · momentum index 動能指數 ·
+  frontier GPU 頂級 GPU · weights 權重.
 - `tests/test_i18n.py` holds the line: paired spans, no untranslated English sentence, no
   mainland terms or simplified characters, full-width punctuation in Chinese text.
 

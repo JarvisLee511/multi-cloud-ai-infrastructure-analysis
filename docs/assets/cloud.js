@@ -127,7 +127,9 @@
     }
     if (best) return best;
     const absent = Array.from(needed).filter((k) => !offered.has(k));
-    return { region: null, regions, missing: absent, noMachine: w.needsGpu && !w.cls.machines[p] };
+    const machine = w.needsGpu ? w.cls.machines[p] : null;
+    return { region: null, regions, missing: absent, noMachine: w.needsGpu && !machine,
+      notOnDemand: machine && w.type === "ondemand" && !machine.sold.includes("ondemand") ? machine : null };
   }
   const MISSING = {
     gpu: ["this GPU machine", "這款 GPU 機器"], vm: ["the 4 vCPU VM", "4 vCPU VM"],
@@ -139,6 +141,12 @@
     if (res.noMachine) {
       const c = classShort(D.classes.get(st.cls));
       return L(NAME[p] + " sells no " + c + " machine", NAME[p] + " 沒有販售 " + c + " 機器");
+    }
+    if (res.notOnDemand) { // Google starts some of its machines only in these ways (classes.py)
+      const c = classShort(D.classes.get(st.cls));
+      return res.notOnDemand.sold.includes("reserved")
+        ? L(NAME[p] + " has no on-demand sale of its " + c + " machine: Spot, queued (DWS) or reserved only", NAME[p] + " 的 " + c + " 機器沒有隨需販售：只能用 Spot、排隊取得（DWS）或預留")
+        : L(NAME[p] + " has no on-demand sale of its " + c + " machine: Spot or queued (DWS) only", NAME[p] + " 的 " + c + " 機器沒有隨需販售：只能用 Spot 或排隊取得（DWS）");
     }
     if (!res.regions) return L(NAME[p] + " has no full region" + where, NAME[p] + (market ? " 在" + geo(market) : " ") + "沒有正式區域");
     if (!res.missing.length) return L("No single region" + where + " sells every part", none + "單一區域能提供所有項目");

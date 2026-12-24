@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 import time
 
-from common import finalize, http_get
+from common import finalize, http_get, warn
 from labels import AZURE_GPU_COUNT
 
 API = "https://prices.azure.com/api/retail/prices"
@@ -43,8 +43,9 @@ GPU_MODEL_PATTERNS = [
     (re.compile(r"A10", re.I), "A10"),
     (re.compile(r"L40S", re.I), "L40S"),
     (re.compile(r"V620", re.I), "V620"),
+    (re.compile(r"V710", re.I), "V710"),
     (re.compile(r"_NC\d+r?s?_v3|NCv3", re.I), "V100"),
-    (re.compile(r"ND40rs_v2", re.I), "V100"),
+    (re.compile(r"ND40r?s_v2", re.I), "V100"),
     (re.compile(r"_NC\d+r?s?_v2|NCv2", re.I), "P100"),
     (re.compile(r"_ND\d+r?s($|_)|NDs", re.I), "P40"),
     (re.compile(r"_NV\d+s?_v3|_NV\d+($|_)", re.I), "M60"),
@@ -93,7 +94,7 @@ def pages(filter_expr: str, label: str = "Azure"):
 
 
 def fetch():
-    rows = []
+    rows, unnamed = [], set()
     for items in pages(FILTER):
         for item in items:
             product = item.get("productName", "")
@@ -107,6 +108,7 @@ def fetch():
                 continue
             model = classify_model(arm_sku, product)
             if model is None:
+                unnamed.add(arm_sku)
                 continue  # not an identifiable GPU SKU
             rows.append({
                 "region": item.get("armRegionName", ""),
@@ -116,6 +118,9 @@ def fetch():
                 "price_type": "spot" if sku_name.endswith("Spot") else "ondemand",
                 "price_usd_hour": item.get("retailPrice"),
             })
+    if unnamed:  # how the RTX PRO 6000 sizes went uncollected until 2026-12-24
+        warn(f"Azure: {len(unnamed)} N-series size(s) skipped, no pattern names their "
+             "accelerator: " + "; ".join(sorted(unnamed)[:5]))
     return finalize(rows, provider="Azure", source="prices.azure.com retail API")
 
 

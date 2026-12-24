@@ -35,6 +35,13 @@ def test_dws_sku_labelled_ondemand_fails():
     assert any("DWS/Spot" in p for p in run_all.validate(df))
 
 
+def test_reservation_only_sku_labelled_ondemand_fails():
+    df = _with(_healthy("2026-12-21"), (
+        "2026-12-21", "GCP", "us-central1", "H200 141GB GPU running in Americas",
+        "H200", 1.0, "ondemand", 9.0, 9.0, "x"))
+    assert any("reservation-only" in p for p in run_all.validate(df))
+
+
 def test_frontier_gpu_without_a_count_fails():
     df = _with(_healthy("2026-11-02"), (
         "2026-11-02", "Azure", "eastus", "Standard_ND128isr_NDR_GB200_v6", "GB200",

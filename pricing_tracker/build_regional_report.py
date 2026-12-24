@@ -5,8 +5,8 @@ Three independent regional lenses, each with its own data source:
    derived by prepare_so_adoption.py), a demand-side proxy, one survey year at a time.
 2. Analyst regional share series (Canalys China, Synergy Europe) compiled from public
    press releases — data/regional/analyst_regional_share.csv.
-3. The narrative: why China is closed, why Europe consolidated to the big three, why
-   everywhere else looks the same — each claim tied to its source.
+3. The narrative: why China is a market of its own, what is left to Europe's own providers,
+   and what the survey adds — each claim tied to its source, or computed from the data here.
 """
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from common import REPO_ROOT
+from i18n import geo_zh
+from prepare_so_adoption import MIN_RESPONDENTS, REGION_MAP
 import theme
 from theme import attr, bi, tr
 
@@ -29,6 +31,8 @@ CN_COLORS = {"Baidu AI Cloud": TOK["s4"], "Alibaba Cloud": TOK["s5"], "Tencent C
 CN_OTHER = TOK["ink2"]
 COUNTRY = {"United States of America": "United States",
            "United Kingdom of Great Britain and Northern Ireland": "United Kingdom"}
+THE = {"Netherlands", "United States", "United Kingdom", "Czech Republic", "Philippines",
+       "United Arab Emirates"}   # names that take "the" inside an English sentence
 NAMED = "%{fullData.name} "   # the trace name, translated with the figure
 OTHERS = tr("Others (incl. AWS & Azure)", "其他（含 AWS 與 Azure）")
 
@@ -159,7 +163,7 @@ def kpis(so: pd.DataFrame) -> str:
                                               f"Stack Overflow 調查，{len(d)} 個世界區域"))]
         for p in ("AWS", "Azure", "GCP"):
             share = float((d[PCT[p]] * d["respondents"]).sum() / n)
-            tiles.append(theme.stat(bi(f"{NAMES[p]}, {year}", f"{NAMES[p]},{year}"), f"{share:.0f}%",
+            tiles.append(theme.stat(bi(f"{NAMES[p]}, {year}", f"{NAMES[p]}，{year}"), f"{share:.0f}%",
                                     provider=p,
                                     sub=bi("of respondents used it, weighted across regions",
                                            "的受訪者使用過，跨區域加權")))
@@ -182,8 +186,7 @@ SOURCES = {
     "europe": ('<a href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-'
                'share-now-holds-steady-at-15">Synergy 2025</a>'),
     "uniform": f'<a href="{SYNERGY_CHINA}">Synergy</a>',
-    "ai": _via("https://www.scmp.com/tech/big-tech/article/3317760/chinas-cloud-services-spending-"
-               "hits-us116-billion-first-quarter-ai-related-demand", "Canalys", "SCMP"),
+    "ai": _via("https://www.communicationstoday.co.in/?p=361617", "Canalys", "Communications Today"),
 }
 WHY_ITEMS = [
     ("""<b>China is structurally closed, not just competitive.</b> Synergy (2024): "western cloud
@@ -194,45 +197,85 @@ inside a roughly 20% "others" bucket (Canalys 2021) and AWS fifth in IaaS with 8
 受到嚴格限制」：中國前十大業者全是中國公司，外國雲端只能透過本地合作夥伴營運，因此 AWS 與 Azure
 落在大約 20% 的「其他」類別裡（Canalys 2021），AWS 在 IaaS 排第五、市占 8.1%（IDC 2023）。""",
      "china"),
-    ("""<b>Europe lost share through scale, not regulation.</b> European providers tripled revenue from
-2017 to 2024, but their home-market share fell from 29% to 15% because the market grew about six
-times and the US big three now invest "~€10 billion every quarter" in European capex: "a game of
-scale… no European companies have come close" (Synergy's John Dinsdale). Survivors (SAP and
-Deutsche Telekom at 2% each, OVHcloud, Orange) settled into sovereignty and niche roles.""",
-     """<b>歐洲失去市占是因為規模，不是法規。</b>歐洲業者的營收在 2017 到 2024 年間成長為三倍，
-本土市占率卻從 29% 掉到 15%，因為市場擴大了約六倍，而美國三大業者現在每季在歐洲投入「約 100 億歐元」
-的資本支出：「這是規模的遊戲……沒有任何歐洲公司接近」（Synergy 的 John Dinsdale）。存活下來的業者
-（SAP 與 Deutsche Telekom 各 2%、OVHcloud、Orange）轉向主權雲與利基市場。""",
+    ("""<b>Europe's own providers lost share to scale, then held what was left.</b> They more than
+tripled their revenue from 2017 to 2024, but the market around them grew sixfold: their share fell
+from 29% in 2017 to 15% in 2022 and has stayed near 15% since. US cloud providers now invest some
+€10 billion a quarter in Europe, and "the cloud market is a game of scale", in the words of Synergy's
+John Dinsdale. The largest of the local providers, SAP and Deutsche Telekom, hold 2% each.""",
+     """<b>歐洲本土業者的市占率輸在規模，之後守住了剩下的部分。</b>2017 到 2024 年，它們的營收成長為
+三倍以上，但整個市場擴大為六倍：市占率從 2017 年的 29% 掉到 2022 年的 15%，之後一直在 15% 上下。
+美國雲端業者現在每季在歐洲投入約 100 億歐元，Synergy 的 John Dinsdale 說「雲端市場是規模的遊戲」。
+本土業者裡最大的 SAP 與 Deutsche Telekom 各占 2%。""",
      "europe"),
-    ("""<b>Outside China, the market is strikingly uniform.</b> The big three hold the same ranking in
-the US, Europe, Asia-Pacific outside China and the rest of the world (Amazon 32%, Microsoft 23%,
-Google 12% outside China, 2024Q2); local champions (Fujitsu and NTT in Japan, Naver and KT in Korea,
-Telstra in Australia) reach only the top six.""",
-     """<b>中國以外，市場出奇一致。</b>三大業者在美國、歐洲、中國以外的亞太地區與世界其他地區排名
-都一樣（中國以外：Amazon 32%、Microsoft 23%、Google 12%，2024Q2）；在地龍頭（日本的 Fujitsu 與 NTT、
-韓國的 Naver 與 KT、澳洲的 Telstra）最多只擠進前六。""",
+    ("""<b>Outside China, the top three are the same everywhere.</b> Amazon, Microsoft and Google rank
+in that order in the US, in Europe, in the rest of Asia-Pacific and in the rest of the world.
+Worldwide they held 32%, 23% and 12% in 2024Q2, and no other company more than 4%. The places below
+them vary a little by region, with Oracle, Salesforce, IBM and NTT usually competing for them.""",
+     """<b>中國以外，前三名到處都一樣。</b>在美國、歐洲、中國以外的亞太地區與世界其他地區，名次都是
+Amazon、Microsoft、Google。2024Q2 三家的全球市占率是 32%、23% 與 12%，其他業者都不超過 4%。再往下的
+名次各區域略有不同，通常是 Oracle、Salesforce、IBM 與 NTT 在競爭。""",
      "uniform"),
-    ("""<b>The developer data adds texture revenue cannot.</b> Azure's adoption gap to AWS nearly closes
-in Germany and the United Kingdom (Microsoft's enterprise base), while Google Cloud over-indexes in
-India, Brazil and Africa: Microsoft is strong in European enterprises, Google with developer-led,
-mobile-first markets.""",
-     """<b>開發者資料補上營收看不到的細節。</b>在德國與英國（Microsoft 的企業客戶基礎），Azure 與
-AWS 的使用率差距幾乎消失；Google Cloud 則在印度、巴西與非洲高於平均：Microsoft 強在歐洲企業，
-Google 強在由開發者主導、行動優先的市場。""",
-     None),
-    ("""<b>China's growth is now AI-driven and consolidating.</b> Spending re-accelerated to +16% a year
-($11.6B, 2025Q1) on AI demand "despite US export restrictions on advanced semiconductor access": the
-AI cycle is running on both sides of the wall, on different chips.""",
-     """<b>中國的成長現在由 AI 驅動，而且正在整併。</b>在 AI 需求帶動下，支出重新加速到年增 16%
-（2025Q1 為 116 億美元），「儘管美國限制先進半導體的取得」：AI 循環在牆的兩邊同時運轉，只是用的晶片不同。""",
+    ("""<b>China's growth is now driven by AI.</b> Spending rose 16% from a year earlier to $11.6 billion
+in 2025Q1: "AI is accelerating cloud adoption across the board", as Canalys put it.""",
+     """<b>中國的成長現在由 AI 帶動。</b>2025Q1 的支出年增 16%，達 116 億美元；Canalys 的說法是 AI 正在
+全面加速雲端的採用。""",
      "ai"),
 ]
 
 
-def why() -> str:
+def azure_ahead(so_c: pd.DataFrame) -> tuple[list[str], list[str]]:
+    """The countries of one survey year where more developers used Azure than AWS, largest gap
+    first: those where the gap is more than two standard errors, and the rest. One respondent
+    can tick both clouds; how many did is not in this extract, so the error used is the largest
+    it could be, and a gap called clear is clear whatever the overlap."""
+    a, z = so_c["aws_pct"] / 100, so_c["azure_pct"] / 100
+    gap = z - a
+    error = ((a + z - gap ** 2) / so_c["respondents"]) ** 0.5
+    d = so_c.assign(gap=gap, clear=gap > 2 * error)[gap > 0].sort_values("gap", ascending=False)
+    return d.loc[d["clear"], "country"].tolist(), d.loc[~d["clear"], "country"].tolist()
+
+
+def _in_text(names: list[str]) -> tuple[str, str]:
+    """Country names as they read inside a sentence, in both languages."""
+    short = [COUNTRY.get(n, n) for n in names]
+    en = [f"the {n}" if n in THE else n for n in short]
+    return (en[0] if len(en) == 1 else ", ".join(en[:-1]) + " and " + en[-1],
+            "、".join(geo_zh(n) for n in short))
+
+
+def developers(so: pd.DataFrame, so_c: pd.DataFrame) -> tuple[str, str]:
+    """What the latest survey says that revenue does not, computed from the two extracts."""
+    year = int(so_c["year"].max())
+    so, so_c = so[so["year"] == year], so_c[so_c["year"] == year]
+    clear, close = azure_ahead(so_c)
+    pct = so_c.set_index("country")
+    ahead = len(clear) + len(close)
+    in_europe = all(REGION_MAP.get(c) == "Europe" for c in clear + close)
+    pairs = [(c, f"{pct.at[c, 'azure_pct']:.0f}%", f"{pct.at[c, 'aws_pct']:.0f}%") for c in clear]
+    clear_en = " and ".join(f"{_in_text([c])[0]} ({z} against {a})" for c, z, a in pairs)
+    clear_zh = "、".join(f"{_in_text([c])[1]}（{z} 對 {a}）" for c, z, a in pairs)
+    close_en, close_zh = _in_text(close)
+    google = float((so["gcp_pct"] * so["respondents"]).sum() / so["respondents"].sum())
+    africa = float(so.loc[so["region"] == "Africa", "gcp_pct"].iloc[0])
+    india, brazil = pct.at["India", "gcp_pct"], pct.at["Brazil", "gcp_pct"]
+    return (f"""<b>Developers show a split that revenue hides.</b> In the {year} survey more developers had
+used AWS than Azure in {len(so_c) - ahead} of the {len(so_c)} countries with at least {MIN_RESPONDENTS}
+respondents. Azure is ahead in the other {ahead}{", all in Europe" if in_europe else ""}: clearly in
+{clear_en}, narrowly in {close_en}. Google Cloud reaches
+{africa:.0f}% of respondents in Africa, {india:.0f}% in India and {brazil:.0f}% in Brazil, against
+{google:.0f}% overall. The survey does not ask why.""",
+            f"""<b>開發者調查看得到營收看不到的差異。</b>{year} 年的調查裡，受訪人數至少 {MIN_RESPONDENTS} 人的
+{len(so_c)} 個國家中，有 {len(so_c) - ahead} 國用過 AWS 的開發者比 Azure 多。其餘 {ahead} 國由 Azure
+領先{"，而且全在歐洲" if in_europe else ""}：{clear_zh}的差距很明確，{close_zh}則是小幅領先。
+Google Cloud 在非洲有 {africa:.0f}% 的受訪者用過，印度 {india:.0f}%，巴西 {brazil:.0f}%，整體是
+{google:.0f}%。這份調查沒有問原因。""")
+
+
+def why(so: pd.DataFrame, so_c: pd.DataFrame) -> str:
+    entries = WHY_ITEMS[:-1] + [(*developers(so, so_c), None)] + WHY_ITEMS[-1:]
     items = "".join(
         f"<li>{bi(en, zh)}" + (bi(" (", "（") + SOURCES[src] + bi(")", "）") if src else "") + "</li>\n"
-        for en, zh, src in WHY_ITEMS)
+        for en, zh, src in entries)
     return f"""
 <section class="doc" aria-labelledby="why-h">
 <h2 id="why-h">{bi("Why the map looks like this", "為什麼地圖長這樣")}</h2>
@@ -246,6 +289,8 @@ def build() -> None:
     so_c = pd.read_csv(REG_DIR / "so_cloud_adoption_by_country.csv")
     analyst = _analyst()
     years = sorted(so["year"].unique(), reverse=True)
+    top = so_c[so_c["year"] == years[0]].nlargest(15, "respondents")
+    ahead_en, ahead_zh = _in_text(top.loc[top["azure_pct"] > top["aws_pct"], "country"].tolist())
     filters = theme.page_filter(None, choices=[("year", bi("Survey year", "調查年份"),
                                                 [(str(y), str(y)) for y in years])])
     derived = f"{theme.REPO}/blob/main/pricing_tracker/prepare_so_adoption.py"
@@ -267,46 +312,57 @@ def build() -> None:
         theme.figure_panel(
             fig_country_adoption(so_c), title=bi("The 15 largest respondent countries", "受訪人數最多的 15 個國家"),
             span=5, size="tall",
-            sub=bi("Azure closes the gap in Germany and the UK; Google over-indexes in India and Brazil.",
-                   "Azure 在德國與英國追上差距；Google 在印度與巴西高於平均。"),
+            sub=bi(f"In {years[0]} AWS leads in all of them except {ahead_en}, where slightly more "
+                   "developers had used Azure.",
+                   f"{years[0]} 年除了{ahead_zh}是 Azure 略多，其餘國家都是 AWS 領先。"),
             foot=bi("Countries with at least 100 respondents in the year shown.",
                     "所選年份受訪人數至少 100 人的國家。"),
             label=("Developer adoption by country for the 15 countries with most respondents",
                    "受訪人數最多的 15 個國家的開發者使用率")),
         theme.figure_panel(
             fig_china(analyst), title=bi("Mainland China, market share", "中國大陸市占率"), span=6,
-            sub=bi('Canalys. Every leading provider is Chinese; AWS and Azure sit inside the dashed '
-                   '"others" line.',
-                   "Canalys。領先業者全是中國公司；AWS 與 Azure 歸在虛線的「其他」裡。"),
+            sub=bi('Canalys. Every leading provider is Chinese; AWS and Azure are inside "others", '
+                   "a single point in 2021 Q3.",
+                   "Canalys。領先業者全是中國公司；AWS 與 Azure 歸在「其他」裡，只有 2021 Q3 一個點。"),
+            foot=bi("Each point is the share Canalys published for that quarter. It revised its "
+                    "history in 2025, so the last point is not strictly comparable with the ones "
+                    "before it.",
+                    "每個點都是 Canalys 為該季公布的市占率。Canalys 在 2025 年修訂過歷史數字，所以"
+                    "最後一點和前面幾點不能嚴格相比。"),
             label=("Mainland China cloud market share by provider", "中國大陸各雲端業者的市占率")),
         theme.figure_panel(
             fig_europe(analyst), title=bi("Europe, market share", "歐洲市占率"), span=6,
-            sub=bi("Synergy. Local providers tripled revenue yet fell from 29% to 15% of their home "
-                   "market as it grew about six times around them.",
-                   "Synergy。本土業者的營收成長為三倍，但市場擴大了約六倍，它們在本土市場的市占率"
-                   "反而從 29% 掉到 15%。"),
+            sub=bi("Synergy. Local providers fell from 29% of their home market in 2017 to 15% in "
+                   "2022, and have held about 15% since.",
+                   "Synergy。本土業者在自家市場的市占率從 2017 年的 29% 掉到 2022 年的 15%，之後一直"
+                   "維持在 15% 上下。"),
+            foot=bi("Each point is the share Synergy published for that period. Its 2022 article said "
+                    "13% for 2022 Q2; its 2025 article puts 2022 at 15%.",
+                    "每個點都是 Synergy 為該期公布的市占率。2022 年的文章寫 2022 Q2 是 13%；2025 年的"
+                    "文章把 2022 年列為 15%。"),
             label=("Share of the European cloud market held by the US big three and European providers",
                    "美國三大業者與歐洲本土業者在歐洲雲端市場的市占率")),
     ]
     body = (filters
             + f'<section class="bento"{attr("aria-label", "Regional market structure", "區域市場結構")}>'
-            + "".join(panes) + "</section>" + why())
+            + "".join(panes) + "</section>" + why(so, so_c))
     span = f"{min(years)}–{max(years)}"
     html = theme.page(
         slug="regional.html",
         title=("Cloud Market by Region: who wins where, and why",
                "各區域雲端市場：誰在哪裡勝出、為什麼"),
         description=("Developer adoption by region and country from Stack Overflow survey "
-                     "microdata, the structure of the China market, and Europe's local-provider "
-                     "decline.",
+                     "microdata, the structure of the China market, and the share Europe's own "
+                     "providers still hold.",
                      "以 Stack Overflow 調查原始資料呈現各區域與國家的開發者使用率、中國市場的結構，"
-                     "以及歐洲本土業者的衰退。"),
-        headline=bi("The global cloud market is three different markets",
-                    "全球雲端市場其實是三個不同的市場"),
-        lede=bi("Worldwide share looks settled until it is split by geography: China has almost "
-                "none of the same names on the board, and Europe has been losing its own.",
-                "全球市占率看似底定，按地理切開就不一樣了：中國的排行榜上幾乎沒有同樣的名字，"
-                "歐洲則一直在流失自家業者。"),
+                     "以及歐洲本土業者還保有的市占率。"),
+        headline=bi("The same three clouds lead everywhere except China",
+                    "除了中國，到處都是同樣三家雲端領先"),
+        lede=bi("China's top ten providers are all Chinese companies. In the US, Europe and the rest "
+                "of Asia-Pacific the order is Amazon, Microsoft, Google, and Europe's own providers "
+                "hold about 15% of their home market.",
+                "中國前十大業者全是中國公司。在美國、歐洲與中國以外的亞太地區，名次都是 Amazon、"
+                "Microsoft、Google；歐洲本土業者在自家市場大約只占 15%。"),
         meta=bi(f"Stack Overflow survey {span} · Canalys · IDC · Synergy",
                 f"Stack Overflow 調查 {span} · Canalys · IDC · Synergy"),
         body=body,

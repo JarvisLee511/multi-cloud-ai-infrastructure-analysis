@@ -19,11 +19,13 @@ import i18n
 import insights
 import labels
 import regions
-from common import DOCS_DIR, latest as latest_by_provider, weekly
+from common import (DOCS_DIR, IMPLAUSIBLE, NO_MACHINE, ON_NO_LIST, RETIRED, audited, compared,
+                    latest as latest_by_provider)
 
 DATA_DIR = DOCS_DIR / "data"
 PROVIDERS = ["AWS", "Azure", "GCP"]
-PRICE_TYPES = ["ondemand", "spot"]
+PRICE_TYPES = ["ondemand", "spot"]          # what the pages let a reader pick
+SOLD_AS = ["ondemand", "spot", "reserved"]  # any way a region sells a GPU
 GEO = ["city", "country", "continent", "market", "lat", "lon"]
 
 
@@ -49,15 +51,39 @@ def table(df: pd.DataFrame, cols: list[str], digits: dict[str, int] | None = Non
     return {"cols": cols, "rows": rows}
 
 
-def _prepare(raw: pd.DataFrame) -> tuple[pd.DataFrame, int]:
-    """Weekly history minus implausible prices, as every page uses it."""
-    flagged = labels.implausible(raw)
-    return weekly(raw.loc[~flagged]), int(flagged.sum())
+def no_machine_note(collected: pd.DataFrame) -> dict:
+    """What it does to the week's prices to count only machines that can be started: how many of
+    those listed in full regions each cloud loses, how far Google's prices for one GPU reach
+    beyond its machines, and which accelerators are missing because no list covers their machine.
+    `collected` is audited rows of one week."""
+    d = regions.primary(regions.annotate(collected[collected["price_type"].isin(SOLD_AS)]))
+    d = d.assign(gone=d["excluded"].isin([NO_MACHINE, RETIRED, ON_NO_LIST]))
+    out = {"by_provider": {p: {"listed": int(len(x)), "left_out": int(x["gone"].sum())}
+                           for p, x in d.groupby("provider")}, "example": None, "unlisted": {}}
+    for p, x in d.groupby("provider"):
+        models = (set(x.loc[x["excluded"] == ON_NO_LIST, "gpu_model"])
+                  - set(x.loc[~x["gone"], "gpu_model"]))
+        if models:
+            out["unlisted"][p] = sorted(models)
+    g = d[d["provider"] == "GCP"]
+    priced = g.groupby("gpu_model")["region"].nunique()
+    there = g[~g["gone"]].groupby("gpu_model")["region"].nunique()
+    both = pd.DataFrame({"priced": priced, "there": there}).dropna()
+    if len(both):
+        model = "L4" if "L4" in both.index else (both["priced"] - both["there"]).idxmax()
+        out["example"] = {"model": model, "priced": int(both.loc[model, "priced"]),
+                          "there": int(both.loc[model, "there"])}
+    return out
 
 
-def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame) -> dict:
-    hist, n_excluded = _prepare(raw)
+def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame,
+                everything: pd.DataFrame | None = None) -> dict:
+    """The GPU pages' data. `raw` is the consolidated history; pass its `audited` form as
+    `everything` when it is already at hand."""
+    everything = audited(raw) if everything is None else everything
+    hist = compared(everything)
     latest = latest_by_provider(hist)
+    collected = latest_by_provider(everything)
     ann = regions.annotate(latest)
     newest = hist["week_of"].max()
     weeks = latest.groupby("provider")["week_of"].first()
@@ -79,14 +105,17 @@ def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame) -> dict:
     class_meta = [{
         "id": c.id, "label": c.label, "label_zh": i18n.class_label_zh(c.label), "model": c.model,
         "machines": {p: {"name": m.name, "gpus": m.gpus, "vcpus": m.vcpus,
-                         "ram_gib": m.ram_gib, "gpu": m.gpu}
+                         "ram_gib": m.ram_gib, "ssd_gib": m.ssd_gib, "gpu": m.gpu,
+                         "sold": list(m.sold)}
                      for p, m in c.machines.items()},
     } for c in classes.CLASSES]
 
     # Every full region selling GPUs, with what it sells.
     prim = regions.primary(ann)
-    od = prim[prim["price_type"] == "ondemand"]
-    stats = od.groupby(["provider", "region"]).agg(
+    sold = prim[prim["price_type"].isin(SOLD_AS)]
+    sold = sold.assign(sku=[labels.ondemand_sku(p, s)
+                            for p, s in zip(sold["provider"], sold["sku"])])
+    stats = sold.groupby(["provider", "region"]).agg(
         skus=("sku", "nunique"), models=("gpu_model", "nunique"),
         model_list=("gpu_model", lambda s: ", ".join(sorted(s.dropna().unique())))).reset_index()
     geo = prim.drop_duplicates(["provider", "region"])[["provider", "region"] + GEO]
@@ -108,6 +137,7 @@ def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame) -> dict:
                        for m in [None] + insights.INDEX_MODELS], ignore_index=True)
 
     hp = regions.primary(regions.annotate(cp))
+    hp = hp[hp["price_type"].isin(PRICE_TYPES)]
     class_history = (hp.groupby(["week_of", "class_id", "provider", "price_type"])
                        .agg(floor=("price_per_gpu", "min"), median=("price_per_gpu", "median"),
                             regions=("region", "nunique"),
@@ -121,9 +151,11 @@ def gpu_payload(raw: pd.DataFrame, general_df: pd.DataFrame) -> dict:
         "newest_week": newest,
         "first_week": hist["week_of"].min(),
         "weeks": int(hist["week_of"].nunique()),
-        "history_points": int(len(hist)),
-        "latest_points": int(len(latest)),
-        "excluded": n_excluded,
+        "history_points": int(len(everything)),    # collected, whether or not compared
+        "collected_points": int(len(collected)),
+        "latest_points": int(len(latest)),         # compared
+        "excluded": int((everything["excluded"] == IMPLAUSIBLE).sum()),
+        "no_machine": no_machine_note(collected),
         "at_par": insights.at_par_skus(latest),
         "providers": providers,
         "classes": class_meta,
@@ -174,10 +206,11 @@ def cloud_payload(general_df: pd.DataFrame) -> dict:
     }
 
 
-def export(raw_history: pd.DataFrame, general_df: pd.DataFrame) -> dict:
+def export(raw_history: pd.DataFrame, general_df: pd.DataFrame,
+           everything: pd.DataFrame | None = None) -> dict:
     """Write docs/data/gpu.json and docs/data/cloud.json; return the GPU payload."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    gpu = gpu_payload(raw_history, general_df)
+    gpu = gpu_payload(raw_history, general_df, everything)
     cloud = cloud_payload(general_df)
     for name, payload in (("gpu", gpu), ("cloud", cloud)):
         path = DATA_DIR / f"{name}.json"

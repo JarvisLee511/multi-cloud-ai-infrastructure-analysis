@@ -11,6 +11,8 @@ H100_DWS = "Nvidia H100 80GB GPU attached to DWS Defined Duration VMs running in
 B200_CAL = "DWS Calendar Mode A4 Nvidia B200 (1 gpu slice) running in Americas"
 B200_SPOT_ODD = "Spot Preemptible A4 Nvidia B200 (1 gpu slice) running in Americas"
 H100_SPOT = "Nvidia H100 80GB GPU attached to Spot Preemptible VMs running in Americas"
+B200 = "A4 Nvidia B200 (1 gpu slice) running in Americas"
+H200 = "H200 141GB GPU running in Americas"
 
 
 @pytest.mark.parametrize("desc, usage, expected", [
@@ -19,6 +21,15 @@ H100_SPOT = "Nvidia H100 80GB GPU attached to Spot Preemptible VMs running in Am
     (B200_CAL, "OnDemand", "dws_calendar"),
     (B200_SPOT_ODD, "OnDemand", "spot"),        # description says spot, usageType does not
     (H100_SPOT, "Preemptible", "spot"),
+    # Filed as OnDemand, but Google only sells these at Spot, through DWS or on a reservation.
+    (B200, "OnDemand", "reserved"),
+    (H200, "OnDemand", "reserved"),
+    ("A4X Max Nvidia GB300 (1 gpu slice) no lssd running in Iowa", "OnDemand", "reserved"),
+    ("H200 141GB GPU attached to DWS Defined Duration VMs running in Americas", "OnDemand",
+     "dws_duration"),
+    ("H200 141GB GPU attached to Spot Preemptible VMs running in Americas", "Preemptible", "spot"),
+    ("Nvidia Tesla A100 80GB GPU running in Americas", "OnDemand", "ondemand"),
+    ("RTX 6000 96GB running in Americas", "OnDemand", "ondemand"),
     ("Commitment v1: Nvidia H100 80GB GPU in Americas for 1 Year", "Commit1Yr", None),
 ])
 def test_gcp_price_type(desc, usage, expected):
@@ -34,6 +45,12 @@ def test_gcp_price_type(desc, usage, expected):
     ("g7.2xlarge", "unknown", "RTX PRO 4500"),
     ("p6-b300.48xlarge", "NVIDIA B300", "B300"),
     ("p5.48xlarge", "NVIDIA H100", "H100"),
+    ("p4d.24xlarge", "NVIDIA A100", "A100"),
+    ("p4de.24xlarge", "NVIDIA A100", "A100-80GB"),     # same upstream name, twice the memory
+    ("p4de.24xlarge", "A100-80GB", "A100-80GB"),       # and still so when labelled again
+    ("trn3.48xlarge", None, "Trainium3"),
+    ("p6e-gb200.36xlarge", "NVIDIA B200", "GB200"),    # upstream names the GPU half only
+    ("p7-rubin.48xlarge", "NVIDIA Rubin", "Rubin"),
     ("dl2q.24xlarge", "Qualcomm AI 100 Accelerators", "Qualcomm AI 100"),
 ])
 def test_aws_model(itype, raw, expected):
@@ -61,9 +78,19 @@ def test_normalise_relabels_history_and_is_idempotent():
          "ondemand", 21.5, 21.5 / 16, "x"),
         ("2026-06-10", "Azure", "eastus", "Standard_ND96is_flex_H100_v5", "H100", None,
          "ondemand", 80.0, None, "x"),
+        ("2026-06-10", "Azure", "eastus", "Standard_NC24ads_A100_v4", "A100", None,
+         "ondemand", 3.67, None, "x"),
+        ("2026-06-10", "Azure", "eastus", "Standard_ND96asr_v4", "A100", None,
+         "ondemand", 27.2, None, "x"),
+        ("2026-06-10", "GCP", "us-central1", B200, "B200", 1.0, "ondemand", 16.1, 16.1, "x"),
+        ("2026-06-10", "Azure", "eastus", "Standard_ND40s_v2", "P40", None, "ondemand", 22.0, None,
+         "x"),
     ])
     once = labels.normalise(df)
-    assert once["price_type"].tolist() == ["dws_duration", "ondemand", "ondemand", "ondemand"]
+    assert once["price_type"].tolist() == ["dws_duration", "ondemand", "ondemand", "ondemand",
+                                           "ondemand", "ondemand", "reserved", "ondemand"]
+    assert once["gpu_model"].tolist()[4:6] == ["A100-80GB", "A100"]
+    assert once["gpu_model"].iloc[-1] == "V100"            # NDv2, not the P40 of the first ND
     assert once.loc[2, "gpu_model"] == "Trainium"
     assert once.loc[3, "gpu_count"] == 8
     assert once.loc[3, "price_usd_per_gpu_hour"] == pytest.approx(10.0)
@@ -96,3 +123,4 @@ def test_history_on_disk_has_no_discounted_gcp_rows_left_as_ondemand():
     df = pd.read_csv(path)
     gcp_od = df[(df["provider"] == "GCP") & (df["price_type"] == "ondemand")]
     assert not gcp_od["sku"].str.contains("DWS|Spot").any()
+    assert not gcp_od["gpu_model"].isin(["H200", "B200", "GB200", "GB300"]).any()

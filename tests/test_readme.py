@@ -4,7 +4,7 @@ import build_report as br
 
 G = {
     "history_points": 144589, "weeks": 28, "first_week": "2026-06-08",
-    "newest_week": "2026-12-21", "latest_points": 5755,
+    "newest_week": "2026-12-21", "collected_points": 6718, "latest_points": 6079,
     "providers": {"AWS": {"full_regions": 30}, "Azure": {"full_regions": 55},
                   "GCP": {"full_regions": 46}},
     "class_prices": {
@@ -22,7 +22,8 @@ def test_facts_come_from_the_page_data():
     f = br.readme_facts(G)
     assert f["history"] == ("**144,589 price points across 28 weekly snapshots** "
                             "(weeks of 2026-06-08 to 2026-12-21)")
-    assert f["week"] == "5,755 price points in 131 full regions"
+    assert f["week"] == ("6,718 price points, 6,079 of them used in the comparisons, across "
+                         "131 full regions")
     assert f["h100"] == ("$6.88 per GPU-hour at AWS, $10.98 at Google Cloud and $12.29 at Azure "
                          "(week of 2026-12-21)")
 

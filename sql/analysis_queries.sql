@@ -4,8 +4,9 @@
 --
 -- Prices are weekly: week_of is the Monday of the ISO week. Like the published pages, the
 -- queries compare full regions only (dim_region.is_full_region), leave out the prices
--- flagged in fact_gpu_price.excluded, and take each cloud's own latest week, since a
--- cloud whose collection failed can be a week behind the others.
+-- flagged in fact_gpu_price.excluded (excluded_reason says why), and take each cloud's own
+-- latest week, since a cloud whose collection failed can be a week behind the others.
+-- Google's 'reserved' prices are for machines it does not sell on demand.
 -- tests/test_sql.py runs every query and checks 1, 2, 4, 9 and 10 against the pages' numbers.
 -- Needs SQLite 3.35+ (ln, exp).
 

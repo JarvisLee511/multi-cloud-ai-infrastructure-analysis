@@ -11,7 +11,7 @@
   const typeName = (t) => (t === "spot" ? L("spot", "Spot") : L("on-demand", "隨需"));
   const PER_HOUR = () => L(" per GPU-hour", " 每 GPU 小時");
   const MODEL_ORDER = ["GB300", "GB200", "B300", "B200", "H200", "H100", "MI300X", "A100-80GB",
-    "A100", "RTX PRO 6000", "L40S", "L4", "A10G", "A10", "T4", "V100"];
+    "A100", "RTX PRO 6000", "RTX PRO 4500", "L40S", "L4", "A10G", "A10", "T4", "V100"];
   const US_ORDER = { "US East": 0, "US Central": 1, "US West": 2 };
   const JITTER = { AWS: [0.9, -1.6], Azure: [-0.9, 0], GCP: [0.9, 1.6] };
   const VIEW = {
@@ -108,6 +108,17 @@
     return parts.join(" · ");
   }
 
+  /* Why a cloud that has the machine shows no on-demand price: Google starts some of its machines
+   * only at Spot, through its queue (DWS) or against a reservation (`sold` in classes.py). */
+  function notOnDemand(p) {
+    const m = D.cls.get(st.cls).machines[p];
+    if (st.type !== "ondemand" || !m || m.sold.includes("ondemand")) return null;
+    if (!m.sold.includes("reserved")) return L("No on-demand sale: Spot or queued (DWS) only", "沒有隨需販售：只能用 Spot 或排隊取得（DWS）");
+    const r = floors(D.prices.filter((x) => x.class_id === st.cls && x.price_type === "reserved" && inCont(x)))[p];
+    return L("No on-demand sale: Spot, queued (DWS) or reserved" + (r ? " at " + fmt.usd(r.price_per_gpu) : "") + " only",
+      "沒有隨需販售：只能用 Spot、排隊取得（DWS）或預留" + (r ? "（預留價 " + fmt.usd(r.price_per_gpu) + "）" : ""));
+  }
+
   /* ---------------------------------------------------------------- figures (stat tiles) */
   function renderKpis(rows) {
     el.kpis.textContent = "";
@@ -130,8 +141,8 @@
         h("p", { class: "stat__label" }, dot(p), NAME[p] + L(" floor", " 最低價")),
         h("p", { class: "stat__value" }, r ? fmt.usd(r.price_per_gpu) : "—"),
         h("p", { class: "stat__sub", text: r
-          ? r.region + " · " + L(n + " region" + (n === 1 ? "" : "s") + " sell it", n + " 個區域有販售")
-          : L("Not sold" + (st.cont ? " in " + st.cont : "") + " at " + type, (st.cont ? geo(st.cont) : "") + "沒有以" + type + "販售") }),
+          ? r.region + " · " + L(n + " region" + (n === 1 ? "" : "s"), n + " 個區域")
+          : notOnDemand(p) || L("Not sold" + (st.cont ? " in " + st.cont : "") + " at " + type, (st.cont ? geo(st.cont) : "") + "沒有以" + type + "販售") }),
         h("p", { class: "stat__sub", text: machine(p) || L("No equivalent machine", "沒有對應的機型") })));
     }
   }
@@ -333,10 +344,12 @@
     }));
   }
 
-  /* ---------------------------------------------------------------- every accelerator */
-  function catalog() {
+  /* ---------------------------------------------------------------- GPU by GPU */
+  /* The chart keeps to MODEL_ORDER; the table lists every accelerator with a price. */
+  function catalog(all) {
     const rows = D.models.filter((r) => r.price_type === st.type && inCont(r));
-    const models = MODEL_ORDER.filter((m) => rows.some((r) => r.gpu_model === m));
+    const others = all ? [...new Set(rows.map((r) => r.gpu_model))].filter((m) => !MODEL_ORDER.includes(m)).sort() : [];
+    const models = MODEL_ORDER.filter((m) => rows.some((r) => r.gpu_model === m)).concat(others);
     const best = {};
     for (const r of rows) {
       const k = r.gpu_model + "|" + r.provider;
@@ -399,7 +412,7 @@
       ],
     }));
     S.tableView($("p-catalog"), () => {
-      const { models, best } = catalog();
+      const { models, best } = catalog(true);
       return {
         rows: models.map((m) => ({ model: m, ...Object.fromEntries(P.map((p) => [p, best[m + "|" + p] || null])) })),
         cols: [{ key: "model", label: L("Accelerator", "加速器") }].concat(P.map((p) => ({

@@ -9,11 +9,15 @@ Snapshots are files named by the UTC day they were collected. Reports work in we
 one snapshot per week (see `weekly`). That keeps the series evenly spaced when GitHub
 starts a scheduled run hours late, and lets a provider that failed on Monday be collected
 later in the same week without displacing the others.
+
+Nothing is ever deleted from the snapshots. What the comparisons leave out, and why, is decided
+in one place (`audited`), which the pages, the SQL layer and the tests all go through.
 """
 from __future__ import annotations
 
 import datetime as dt
 import email.utils
+import os
 import random
 import sys
 import time
@@ -29,6 +33,7 @@ HISTORY_DIR = REPO_ROOT / "data" / "pricing_history"
 CONSOLIDATED_CSV = REPO_ROOT / "data" / "gpu_price_history.csv"
 GENERAL_DIR = REPO_ROOT / "data" / "general_history"
 GENERAL_CSV = REPO_ROOT / "data" / "general_price_history.csv"
+MACHINE_DIR = REPO_ROOT / "data" / "machine_history"
 DOCS_DIR = REPO_ROOT / "docs"
 
 SCHEMA = [
@@ -38,7 +43,7 @@ SCHEMA = [
     "sku",             # instance type / ARM SKU / billing SKU description
     "gpu_model",       # normalized accelerator model (H100, A100, T4, ...)
     "gpu_count",       # GPUs per instance (float; fractional for partial GPUs)
-    "price_type",      # ondemand | spot | dws_duration | dws_calendar (see labels.py)
+    "price_type",      # ondemand | spot | reserved | dws_duration | dws_calendar (labels.py)
     "price_usd_hour",  # instance price per hour, USD
     "price_usd_per_gpu_hour",  # price_usd_hour / gpu_count when known
     "source",          # data source identifier
@@ -49,14 +54,38 @@ GENERAL_SCHEMA = [
     "snapshot_date",   # YYYY-MM-DD (UTC) the prices were collected
     "provider",        # AWS | Azure | GCP
     "region",          # provider-native region code
-    "product",         # vm | host_cpu | host_ram | storage | egress
+    "product",         # vm | host_cpu | host_ram | host_ssd | storage | egress
     "sku",             # m6i.xlarge, Standard_D4s_v5, a Google family (A3, N2), S3 Standard, ...
     "price_type",      # ondemand | spot
-    "unit",            # hour | vcpu_hour | gib_hour | gb_month | gb
+    "unit",            # hour | vcpu_hour | gib_hour | gib_month | gb_month | gb
     "tier_start",      # volume (GB or GB-month) where this price starts; 0 when untiered
     "price_usd",       # USD per unit
     "source",
 ]
+
+# Which regions have which GPU machine (fetch_machines.py).
+MACHINE_SCHEMA = [
+    "snapshot_date",   # the day the list was in force
+    "provider",        # AWS | Azure | GCP
+    "region",          # provider-native region code
+    "machine",         # as the list names it: a3-highgpu or n1 + T4 at Google, the family at AWS
+                       # (p5), the series at Azure (NDsr H100 v5-Series)
+    "zones",           # Google: the zones that have it, space separated
+    "sizes",           # AWS: the sizes offered there, space separated; empty where the source
+                       # names only the family
+    "status",          # Azure: GA, Preview or Closing Down, as Microsoft words it
+    "list_date",       # the day the list itself was last rebuilt, or read when it does not say
+    "source",
+]
+
+def warn(message: str) -> None:
+    """Something to look at that is no reason to fail the run. In GitHub Actions it also shows
+    as an annotation on the run's page, where a line in the log would go unread."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::warning::{message}")
+    else:
+        print(f"WARNING: {message}", file=sys.stderr)
+
 
 # --------------------------------------------------------------------------- HTTP
 
@@ -170,10 +199,14 @@ def weekly(history: pd.DataFrame) -> pd.DataFrame:
     """One snapshot per provider per ISO week, with a `week_of` column.
 
     When a provider was collected twice in one week (a manual re-run, or 2026-07-27 and
-    2026-07-30), the first collection of the week is kept, the one nearest the schedule."""
+    2026-07-30), the first collection of the week is kept, the one nearest the schedule. The
+    choice is made for each GPU model or product on its own, so something the tracker learned to
+    collect in mid-week (Google's G4 machines and Azure's RTX PRO 6000 sizes on 2026-12-24)
+    counts from that week without replacing the prices already taken."""
     df = history.copy()
     df["week_of"] = df["snapshot_date"].map(week_of)
-    first = df.groupby(["provider", "week_of"])["snapshot_date"].transform("min")
+    keys = ["provider", "week_of"] + [c for c in ("gpu_model", "product") if c in df.columns]
+    first = df.groupby(keys, dropna=False)["snapshot_date"].transform("min")
     return df.loc[df["snapshot_date"] == first].reset_index(drop=True)
 
 
@@ -188,10 +221,63 @@ def latest(history: pd.DataFrame) -> pd.DataFrame:
     return wk.loc[wk["week_of"] == last].reset_index(drop=True)
 
 
+IMPLAUSIBLE, NO_MACHINE = "implausible", "no machine listed"
+RETIRED, ON_NO_LIST = "retired", "on no list"
+
+
+def audited(history: pd.DataFrame, machines: pd.DataFrame | None = None) -> pd.DataFrame:
+    """The weekly history with nothing removed and two columns added:
+
+    machine   what a buyer would start to pay the price (labels.offered_as)
+    excluded  why no comparison uses the price, or None when they do:
+              "implausible"        under 5% of the week's median for its peers
+              "no machine listed"  the provider prices it in that region, and the list of the
+                                   region's machines (fetch_machines.py) shows none there
+              "retired"            Azure had already retired the series
+              "on no list"         no list covers the machine in any region, so nothing public
+                                   says where it is (labels.on_no_list)"""
+    flags = labels.implausible(history).map({True: IMPLAUSIBLE, False: None})
+    df = weekly(history.assign(excluded=flags))
+    ended = labels.retired(df)
+    found = labels.offered_as(df, load_machines() if machines is None else machines)
+    unknown = {pair: labels.on_no_list(*pair) for pair in set(zip(df["provider"], df["sku"]))}
+    reasons = [reason if isinstance(reason, str) else RETIRED if gone
+               else None if name is not None else ON_NO_LIST if unknown[pair] else NO_MACHINE
+               for reason, gone, name, pair in zip(df["excluded"], ended, found,
+                                                   zip(df["provider"], df["sku"]))]
+    # object, so that "none" stays None instead of becoming a string column's NaN
+    df["machine"] = found.where(~ended).astype(object).where(lambda s: s.notna(), None)
+    df["excluded"] = pd.Series(reasons, index=df.index, dtype=object)
+    return df
+
+
+def compared(audited_history: pd.DataFrame) -> pd.DataFrame:
+    """The prices every comparison uses: `audited` rows with no reason to leave them out."""
+    keep = audited_history["excluded"].isna()
+    return audited_history.loc[keep].drop(columns="excluded").reset_index(drop=True)
+
+
 def load_history() -> pd.DataFrame:
-    """The consolidated history, one snapshot per provider-week, minus prices that fail the
-    plausibility check."""
-    return weekly(labels.plausible(pd.read_csv(CONSOLIDATED_CSV)))
+    """The consolidated history as the pages compare it."""
+    return compared(audited(pd.read_csv(CONSOLIDATED_CSV)))
+
+
+# --------------------------------------------------------------------------- machines by region
+
+
+def save_machines(df: pd.DataFrame, provider: str) -> Path:
+    MACHINE_DIR.mkdir(parents=True, exist_ok=True)
+    path = MACHINE_DIR / f"{today_utc()}_{provider.lower()}-machines.csv"
+    df.to_csv(path, index=False)
+    return path
+
+
+def load_machines() -> pd.DataFrame:
+    """The lists of GPU machines by region, one per provider and week (empty before the first)."""
+    files = sorted(MACHINE_DIR.glob("*-machines.csv"))
+    if not files:
+        return pd.DataFrame(columns=MACHINE_SCHEMA + ["week_of"])
+    return weekly(pd.concat([pd.read_csv(f) for f in files], ignore_index=True))
 
 
 # --------------------------------------------------------------------------- general prices

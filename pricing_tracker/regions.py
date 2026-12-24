@@ -1,13 +1,16 @@
 """Where a cloud region is, which market it competes in, and whether it is a full region.
 
-region_geo.csv holds one row per full region the tracker has seen, plus government regions
-and Azure's few edge and extended zones. AWS Local Zones and Wavelength Zones are recognised
-from the zone code itself (`aws_zone_type`), so a new AWS zone never needs a row to be kept
-out of region comparisons.
+region_geo.csv holds one row per full region the tracker has seen, plus government regions,
+Azure's few edge and extended zones, and the codes that are only priced: a billing catalog can
+carry a region its provider does not list (`unlisted`: Google's asia-southeast4, Azure's
+eastus3) or lists as coming soon (`preview`). AWS Local Zones and Wavelength Zones are
+recognised from the zone code itself (`aws_zone_type`), so a new AWS zone never needs a row to
+be kept out of region comparisons.
 
 Why this matters: until 2026-12 the pages counted "97 AWS regions", 67 of which were AWS edge
 zones (a few city blocks of capacity hanging off a parent region), against Azure and Google
-counts that had almost none. Comparisons now use `primary()`: full commercial regions only.
+counts that had almost none. Comparisons now use `primary()`: full commercial regions only,
+the ones a customer can pick from the provider's own public list.
 
 `market` is where a buyer would shop: the country, except that the United States is split into
 US East, US Central and US West, because the three providers name and place their US regions
@@ -25,7 +28,7 @@ GEO_COLUMNS = ["city", "country", "continent", "lat", "lon", "market", "region_t
 
 PRIMARY = "region"
 REGION_TYPES = (PRIMARY, "government", "local zone", "wavelength zone", "extended zone",
-                "edge zone", "sovereign")
+                "edge zone", "sovereign", "unlisted", "preview")
 
 # AWS zone codes: us-east-1-bos-1 (Local Zone), ap-southeast-1-sggov-sin-1 (Local Zone),
 # us-east-1-wl1-atl1 and us-east-1-wl1 (Wavelength). Checked against AWS's own
@@ -71,7 +74,8 @@ def annotate(df: pd.DataFrame, geo: pd.DataFrame | None = None) -> pd.DataFrame:
 
 
 def primary(df: pd.DataFrame, geo: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Rows in full commercial regions: no edge, extended, government or sovereign zones."""
+    """Rows in full commercial regions: no edge, extended, government or sovereign zones, and
+    no region its provider prices without listing."""
     d = df if "region_type" in df.columns else annotate(df, geo)
     return d.loc[d["region_type"] == PRIMARY]
 

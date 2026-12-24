@@ -14,8 +14,34 @@ import labels
 import regions
 from common import latest
 
-INDEX_MODELS = ["H100", "H200", "B200", "A100", "L4", "T4"]
+INDEX_MODELS = ["H100", "H200", "B200", "A100-80GB", "A100", "L4", "T4"]
 LAUNCH_MODELS = {"GB300", "GB200", "B300", "B200", "H200", "H100", "MI300X", "RTX PRO 6000"}
+
+# Accelerators that were already on sale when the tracker first learned to read them, and the
+# week it did. Their first appearance starts the count; it is not a launch. Trainium2 has been
+# on sale since December 2024, but the AWS dataset gives AWS's own chips no GPU count, so it was
+# unseen until labels.py counted them by instance family. The others were missing from the
+# fetchers' lists until 2026-12-24 (the V710 was added after that day's Azure run).
+#
+# UNDATED: machines on no list yet (labels.on_no_list). The week a list first carries one is not the
+# week it arrived; put that week here when it happens, and what follows it is dated.
+UNDATED = "9999-12-31"
+COUNTED_FROM = {
+    ("AWS", "Trainium2"): "2026-11-09",
+    ("AWS", "Trainium3"): "2026-12-21",
+    ("Azure", "RTX PRO 6000"): "2026-12-21",
+    ("Azure", "V710"): "2026-12-28",
+    ("GCP", "RTX PRO 6000"): "2026-12-21",
+    ("Azure", "GB200"): UNDATED,
+    ("GCP", "GB200"): UNDATED,
+    ("GCP", "GB300"): UNDATED,
+}
+
+# Whether a price counts depends on the list of machines each region had (fetch_machines.py).
+# Azure's is saved weekly from this week on; before it there are five archived copies, 5 to 15
+# weeks apart. What such a copy adds happened at some point in between, so Azure's regions as of
+# this week are its starting inventory, and only what comes later is dated.
+REGIONS_DATED_FROM = {"Azure": "2026-12-21"}
 
 
 # --------------------------------------------------------------------------- like for like
@@ -156,20 +182,26 @@ def price_index(history: pd.DataFrame, model: str | None = None) -> pd.DataFrame
 def timeline(history: pd.DataFrame) -> pd.DataFrame:
     """Launches and exits seen in the weekly snapshots: an accelerator model appearing at a
     provider, a frontier model reaching a new full region, a region starting or stopping GPU
-    sales. Events in a provider's first collected week are the starting inventory, not
-    launches, and are left out. An exit is a model or region absent from the provider's
-    latest week after being priced before."""
-    d = history[history["price_type"].isin(["ondemand", "spot"])]
+    sales. What was there when counting started, in a provider's first collected week or in the
+    first week the tracker could read a model (COUNTED_FROM) or date a region
+    (REGIONS_DATED_FROM), is the starting inventory, not a launch, and is left out. An exit is a
+    model or region absent from the provider's latest week after being there before."""
+    d = history[history["price_type"].isin(["ondemand", "spot", "reserved"])]
     d = regions.annotate(d[["provider", "region", "gpu_model", "week_of"]].drop_duplicates())
     first_week = d.groupby("provider")["week_of"].transform("min")
     last_week = d.groupby("provider")["week_of"].transform("max")
-    d = d.assign(first_week=first_week, last_week=last_week)
+    counted = pd.Series([COUNTED_FROM.get(k, "") for k in zip(d["provider"], d["gpu_model"])],
+                        index=d.index, dtype=object)
+    d = d.assign(start=first_week.where(first_week >= counted, counted), last_week=last_week)
     events = []
 
     def add(frame, keys, kind_in, kind_out, subject):
-        span = frame.groupby(keys).agg(first=("week_of", "min"), last=("week_of", "max"),
-                                       start=("first_week", "first"),
-                                       end=("last_week", "first")).reset_index()
+        # A region that opens with a newly readable model and a known one is still an opening, so
+        # the start is the earliest among the rows of the group's own first week.
+        opening = frame[frame["week_of"] == frame.groupby(keys)["week_of"].transform("min")]
+        span = (frame.groupby(keys).agg(first=("week_of", "min"), last=("week_of", "max"),
+                                        end=("last_week", "first"))
+                     .join(opening.groupby(keys)["start"].min()).reset_index())
         for r in span.itertuples(index=False):
             rec = r._asdict()
             if rec["first"] > rec["start"]:
@@ -182,6 +214,8 @@ def timeline(history: pd.DataFrame) -> pd.DataFrame:
     add(d, ["provider", "gpu_model"], "model launch", "model exit",
         lambda r: r["gpu_model"])
     prim = d[d["region_type"] == regions.PRIMARY]
+    dated = prim["provider"].map(REGIONS_DATED_FROM).fillna("")
+    prim = prim.assign(start=prim["start"].where(prim["start"] >= dated, dated))
     add(prim, ["provider", "region"], "region launch", "region exit", lambda r: r["region"])
     frontier = prim[prim["gpu_model"].isin(LAUNCH_MODELS)]
     add(frontier, ["provider", "gpu_model", "region"], "model reaches region",

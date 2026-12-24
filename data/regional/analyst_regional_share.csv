@@ -5,7 +5,7 @@ period,region,firm,provider,share_pct,market_size_busd,source_url
 2021Q3,China,Canalys,Alibaba Cloud,38.3,,https://www.theregister.com/2021/12/09/china_cloud_market/
 2021Q3,China,Canalys,Huawei Cloud,17.0,,https://www.theregister.com/2021/12/09/china_cloud_market/
 2021Q3,China,Canalys,Tencent Cloud,16.6,,https://www.theregister.com/2021/12/09/china_cloud_market/
-2021Q3,China,Canalys,Baidu AI Cloud,8.8,,https://www.theregister.com/2021/12/09/china_cloud_market/
+2021Q3,China,Canalys,Baidu AI Cloud,8.2,,https://finance.yahoo.com/news/alibaba-baidu-continue-gain-cloud-112725781.html
 2021Q3,China,Canalys,Others (incl. AWS & Azure),19.9,,https://www.theregister.com/2021/12/09/china_cloud_market/
 2023Q3,China,Canalys,Alibaba Cloud,39,9.2,https://www.cloudcomputing-news.net/news/china-cloud-infrastructure-spend-hits-9-2bn-in-q3-with-relentless-ai-focus/
 2023Q3,China,Canalys,Huawei Cloud,19,9.2,https://www.cloudcomputing-news.net/news/china-cloud-infrastructure-spend-hits-9-2bn-in-q3-with-relentless-ai-focus/
@@ -28,6 +28,6 @@ FY2017,Europe,Synergy,European providers combined,29,,https://www.srgresearch.co
 2022Q2,Europe,Synergy,European providers combined,13,10.9,https://www.srgresearch.com/articles/european-cloud-providers-continue-to-grow-but-still-lose-market-share
 FY2024,Europe,Synergy,Amazon+Microsoft+Google combined,70,70,https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15
 FY2024,Europe,Synergy,European providers combined,15,70,https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15
-2024Q2,Worldwide ex-China,Synergy,AWS,32,,https://www.srgresearch.com/articles/cloud-is-a-global-market-apart-from-china
-2024Q2,Worldwide ex-China,Synergy,Microsoft,23,,https://www.srgresearch.com/articles/cloud-is-a-global-market-apart-from-china
-2024Q2,Worldwide ex-China,Synergy,Google,12,,https://www.srgresearch.com/articles/cloud-is-a-global-market-apart-from-china
+2024Q2,Worldwide,Synergy,AWS,32,,https://www.srgresearch.com/articles/cloud-is-a-global-market-apart-from-china
+2024Q2,Worldwide,Synergy,Microsoft,23,,https://www.srgresearch.com/articles/cloud-is-a-global-market-apart-from-china
+2024Q2,Worldwide,Synergy,Google,12,,https://www.srgresearch.com/articles/cloud-is-a-global-market-apart-from-china

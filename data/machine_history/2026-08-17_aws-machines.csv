@@ -1,0 +1,286 @@
+snapshot_date,provider,region,machine,zones,sizes,status,list_date,source
+2026-08-17,AWS,eu-central-1,dl2q,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,dl2q,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-west-1,g3,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-gov-west-1,g3s,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ap-northeast-1,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-1,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g4ad,,16xlarge 2xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,af-south-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-east-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-3,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,cn-north-1,g4dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,cn-northwest-1,g4dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,eu-central-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-3,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,me-south-1,g4dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,sa-east-1,g4dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-east-1,g4dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-gov-west-1,g4dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-1,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g4dn,,12xlarge 16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-east-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-3,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,cn-north-1,g5,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,cn-northwest-1,g5,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,eu-central-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-3,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,il-central-1,g5,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,me-central-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,g5,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g5,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,g5g,,16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,g5g,,16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-1,g5g,,16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-3,g5g,,metal,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,g5g,,16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,g5g,,16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,g5g,,16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g5g,,16xlarge 2xlarge 4xlarge 8xlarge metal xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-2,g6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ap-southeast-2,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-5,g6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ca-central-1,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-2,g6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,eu-north-1,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-3,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eusc-de-east-1,g6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,me-central-1,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,g6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-east-1,g6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-gov-west-1,g6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-2,g6,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-3,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-2,g6e,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,eu-central-1,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,me-central-1,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g6e,,12xlarge 16xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,g6f,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g6f,,2xlarge 4xlarge large xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,g7,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,g7,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,g7,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g7,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g7,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-5,g7e,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ap-southeast-7,g7e,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,eu-central-1,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,g7e,,12xlarge 24xlarge 2xlarge 48xlarge 4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-5,gr6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ca-central-1,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-2,gr6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,eu-north-1,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-3,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,gr6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-east-1,gr6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-gov-west-1,gr6,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-2,gr6,,4xlarge 8xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,gr6f,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,gr6f,,4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,af-south-1,inf1,,24xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-east-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,cn-north-1,inf1,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,cn-northwest-1,inf1,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,eu-central-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-3,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,me-south-1,inf1,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,sa-east-1,inf1,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-east-1,inf1,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-gov-west-1,inf1,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-1,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,inf1,,24xlarge 2xlarge 6xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,inf2,,xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-1,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-1,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-3,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,inf2,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,inf2,,24xlarge 48xlarge 8xlarge xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-west-1,p2,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ap-northeast-1,p3dn,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-1,p3dn,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,p3dn,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-east-1,p3dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-gov-west-1,p3dn,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-2,p3dn,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-1,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,p4d,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-west-1,p4d,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-2,p4d,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,p4de,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-1,p4de,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-central-1,p4de,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,il-central-1,p4de,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,p4de,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,p4de,,24xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,p5,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-3,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ca-central-1,p5,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,p5,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,p5,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-west-1,p5,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-1,p5,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,p5,,48xlarge 4xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,p5e,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-3,p5e,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,p5e,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-west-2,p5e,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,p5e,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-2,p5e,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,p5e,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-1,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-northeast-2,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-3,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-north-1,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,eu-south-2,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,me-central-1,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-west-1,p5en,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-1,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,p5en,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,p6-b200,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-2,p6-b200,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,p6-b200,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,p6-b200,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-east-1,p6-b200,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-gov-west-1,p6-b200,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-2,p6-b200,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-2,p6-b300,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ap-southeast-5,p6-b300,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,sa-east-1,p6-b300,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-1,p6-b300,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-gov-east-1,p6-b300,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-west-2,p6-b300,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-1,trn1,,32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-2,trn1,,32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-southeast-4,trn1,,32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,trn1,,2xlarge 32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,trn1,,2xlarge 32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,trn1,,2xlarge 32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-1,trn1n,,32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-east-2,trn1n,,32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,us-west-2,trn1n,,32xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-2,trn2,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,ap-southeast-4,trn2,,3xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,sa-east-1,trn2,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"
+2026-08-17,AWS,us-east-2,trn2,,48xlarge,,2026-08-17,SkyPilot catalog v8 @ 65b8615930c0 (EC2 API)
+2026-08-17,AWS,ap-south-2,trn2u,,,,2026-12-24,"AWS documentation, EC2 instance types by Region"

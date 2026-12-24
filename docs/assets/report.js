@@ -18,7 +18,8 @@
 
   /* ---------------------------------------------------------------- shared arithmetic */
   const mean = (xs) => xs.reduce((s, x) => s + x, 0) / xs.length;
-  /* Least squares y = a + b·x, with R² and the residuals' sample sd (ddof = 2, as numpy). */
+  /* Least squares y = a + b·x, with R², the residuals' sample sd (ddof = 2, as numpy) and what a
+   * prediction interval needs: n, the mean of x and its sum of squares. */
   function ols(xs, ys) {
     const mx = mean(xs), my = mean(ys);
     let sxy = 0, sxx = 0, syy = 0;
@@ -28,7 +29,7 @@
     const rm = mean(resid);
     const ssr = resid.reduce((s, r) => s + (r - rm) ** 2, 0);
     return { a, b, r2: syy ? 1 - resid.reduce((s, r) => s + r * r, 0) / syy : 1,
-      sigma: xs.length > 2 ? Math.sqrt(ssr / (xs.length - 2)) : 0 };
+      sigma: xs.length > 2 ? Math.sqrt(ssr / (xs.length - 2)) : 0, n: xs.length, mx, sxx };
   }
   /* Quarter index t = (year - 2016)·4 + quarter - 1, as the builders number it. */
   const tQuarter = (t) => (2016 + Math.floor(t / 4)) + "Q" + ((t % 4) + 1);
@@ -229,13 +230,14 @@
       const rows = D.series[p].slice(-st.w);
       const f = ols(rows.map((r) => r[1]), rows.map((r) => Math.log(r[2])));
       const lastT = rows[rows.length - 1][1];
-      const band = 1.96 * f.sigma;
       const fc = [];
       for (let i = 1; i <= D.horizon; i++) {
         const t = lastT + i, point = Math.exp(f.a + f.b * t);
+        /* build_outlook.half_width: scatter around the line plus the line's own uncertainty */
+        const band = D.t95[f.n - 2] * f.sigma * Math.sqrt(1 + 1 / f.n + (t - f.mx) ** 2 / f.sxx);
         fc.push({ t, q: tQuarter(t), point, lo: point * Math.exp(-band), hi: point * Math.exp(band) });
       }
-      return { ...f, n: rows.length, lastT, fc };
+      return { ...f, lastT, fc };
     }
     function crossover(fits) {
       const { a: a1, b: b1 } = fits.AWS, { a: a2, b: b2 } = fits.GCP;

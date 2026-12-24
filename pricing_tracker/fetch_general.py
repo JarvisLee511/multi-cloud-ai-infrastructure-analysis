@@ -1,5 +1,5 @@
 """Fetch general cloud prices by region: a 4 vCPU / 16 GiB VM, standard object storage,
-internet egress, and Google's per-family host vCPU and RAM rates.
+internet egress, and what Google bills a GPU machine's host at: vCPU, RAM and Local SSD.
 
 One dataset per provider (aws-general, azure-general, gcp-general), collected weekly like the
 GPU prices and saved as data/general_history/YYYY-MM-DD_<provider>-general.csv. Rows are long:
@@ -13,6 +13,8 @@ Products
             A3Ultra, G2, G4, N1, N2). Google bills a GPU VM as GPU + vCPUs + RAM, so these
             rates complete its like-for-like GPU prices (classes.py).
   host_ram  Google only, USD per GiB-hour, same families.
+  host_ssd  Google only, USD per GiB-month of the Local SSD that comes attached to its A2 Ultra
+            and A3 machines (from 2026-12-24). G4's own SSD is listed at $0, so it needs no row.
   storage   standard-class object storage, USD per GB-month, by volume tier: Amazon S3
             Standard, Azure Blob Storage Hot LRS (general-purpose v2), Google Cloud Storage
             Standard (regional buckets).
@@ -163,6 +165,7 @@ def fetch_azure_general() -> pd.DataFrame:
 GCP_STORAGE_API = "https://cloudbilling.googleapis.com/v1/services/95FF-2EF5-5EA1/skus"
 GCP_HOST = re.compile(r"^(Spot Preemptible )?(A2|A3|A3Plus|A3Ultra|G2|G4|N1 Predefined|N2) "
                       r"Instance (Core|Ram) running in ")
+GCP_LOCAL_SSD = re.compile(r"^SSD backed Local Storage( attached to Spot Preemptible VMs)?( in .+)?$")
 GCP_EGRESS = re.compile(r"^Network Internet Data Transfer Out from (.+) to (.+)$")
 # Premium-tier egress destination kept for each source continent (first one priced wins).
 GCP_DESTINATIONS = {
@@ -204,6 +207,14 @@ def gcp_compute_rows(skus: list, continent_of: dict[str, str]) -> list[dict]:
                 rows.append({"region": region, "product": product, "sku": family,
                              "price_type": "spot" if spot else "ondemand", "unit": unit,
                              "tier_start": 0, "price_usd": tiers[-1][1]})
+            continue
+        ssd = GCP_LOCAL_SSD.match(desc)
+        if ssd:
+            tiers = _tiers(sku)
+            for region in (sku.get("serviceRegions") or []) if tiers else []:
+                rows.append({"region": region, "product": "host_ssd", "sku": "Local SSD",
+                             "price_type": "spot" if ssd.group(1) else "ondemand",
+                             "unit": "gib_month", "tier_start": 0, "price_usd": tiers[-1][1]})
             continue
         if cat.get("resourceGroup") == "PremiumInternetEgress":
             m = GCP_EGRESS.match(desc)

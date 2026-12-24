@@ -193,8 +193,10 @@
           const s = D.history.filter((r) => r.class_id === c.id && r.provider === p && r.price_type === st.type)
             .sort((a, b) => (a.week_of < b.week_of ? -1 : 1));
           return {
-            type: "scatter", mode: "lines", name: NAME[p], meta: { provider: p }, showlegend: false,
+            // One week is a point, not a line, and would not show without a marker.
+            type: "scatter", mode: s.length > 1 ? "lines" : "markers", name: NAME[p], meta: { provider: p }, showlegend: false,
             x: s.map((r) => r.week_of), y: s.map((r) => r.floor), line: { color: S.PROVIDER_TOKEN[p], width: 2 },
+            marker: { color: S.PROVIDER_TOKEN[p], size: 8, line: { color: "@panel", width: 2 } },
             hovertemplate: NAME[p] + " <b>$%{y:.2f}</b><extra></extra>",
           };
         }),
@@ -215,11 +217,12 @@
   }
   function drawTimeline() {
     const ev = events();
-    const launches = ev.filter((e) => LAUNCH.has(e.kind)).length;
+    const launches = ev.filter((e) => LAUNCH.has(e.kind)).length, exits = ev.length - launches;
     const none = L("No events for this selection.", "這個條件下沒有事件。");
     el.tlSub.textContent = ev.length
-      ? L(`${ev.length} events: ${launches} launches, ${ev.length - launches} exits, since ${D.weeks[0]}`,
-        `自 ${D.weeks[0]} 起共 ${ev.length} 個事件：上架 ${launches} 個、下架 ${ev.length - launches} 個`)
+      ? L(`${ev.length} event${ev.length === 1 ? "" : "s"}: ${launches} launch${launches === 1 ? "" : "es"}, `
+          + `${exits} exit${exits === 1 ? "" : "s"}, since ${D.weeks[0]}`,
+        `自 ${D.weeks[0]} 起共 ${ev.length} 個事件：上架 ${launches} 個、下架 ${exits} 個`)
       : none;
     S.plot(el.timeline, () => {
       const groups = new Map();

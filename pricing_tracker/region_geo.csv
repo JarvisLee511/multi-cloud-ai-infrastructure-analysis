@@ -56,7 +56,7 @@ Azure,denmarkeast,Copenhagen,Denmark,Europe,55.68,12.57,Denmark,region,
 Azure,eastasia,Hong Kong,Hong Kong,Asia,22.32,114.17,Hong Kong,region,
 Azure,eastus,Virginia,United States,North America,37.37,-79.82,US East,region,
 Azure,eastus2,Virginia,United States,North America,36.67,-78.39,US East,region,
-Azure,eastus3,,United States,North America,,,US East,region,location not published; market from the region name
+Azure,eastus3,,United States,North America,,,US East,unlisted,"location not published; market from the region name; priced, but not a row in Microsoft's public region list (checked 2026-12-23)"
 Azure,francecentral,Paris,France,Europe,48.86,2.35,France,region,
 Azure,francesouth,Marseille,France,Europe,43.30,5.37,France,region,
 Azure,germanynorth,Berlin,Germany,Europe,52.52,13.40,Germany,region,
@@ -64,12 +64,12 @@ Azure,germanywestcentral,Frankfurt,Germany,Europe,50.11,8.68,Germany,region,
 Azure,indiasouthcentral,Hyderabad,India,Asia,17.39,78.49,India,region,
 Azure,indonesiacentral,Jakarta,Indonesia,Asia,-6.21,106.85,Indonesia,region,
 Azure,israelcentral,Tel Aviv,Israel,Middle East,32.08,34.78,Israel,region,
-Azure,israelnorthwest,,Israel,Middle East,,,Israel,region,location not published; country from the region name
+Azure,israelnorthwest,,Israel,Middle East,,,Israel,unlisted,"location not published; country from the region name; priced, but not a row in Microsoft's public region list (checked 2026-12-23)"
 Azure,italynorth,Milan,Italy,Europe,45.46,9.19,Italy,region,
 Azure,japaneast,Tokyo,Japan,Asia,35.68,139.69,Japan,region,
 Azure,japanwest,Osaka,Japan,Asia,34.69,135.50,Japan,region,
-Azure,jioindiacentral,Nagpur,India,Asia,21.15,79.09,India,region,
-Azure,jioindiawest,Jamnagar,India,Asia,22.47,70.06,India,region,
+Azure,jioindiacentral,Nagpur,India,Asia,21.15,79.09,India,unlisted,"priced, but not a row in Microsoft's public region list (checked 2026-12-23)"
+Azure,jioindiawest,Jamnagar,India,Asia,22.47,70.06,India,unlisted,"priced, but not a row in Microsoft's public region list (checked 2026-12-23)"
 Azure,koreacentral,Seoul,South Korea,Asia,37.57,126.98,South Korea,region,
 Azure,koreasouth,Busan,South Korea,Asia,35.18,129.08,South Korea,region,
 Azure,losangeles,Los Angeles,United States,North America,34.05,-118.24,US West,extended zone,Azure Extended Zone (named in Microsoft's extended-zone docs)
@@ -84,23 +84,23 @@ Azure,norwaywest,Stavanger,Norway,Europe,58.97,5.73,Norway,region,
 Azure,perth,Perth,Australia,Oceania,-31.95,115.86,Australia,extended zone,"first priced 2026-12-14 with only NVads A10 v5, like losangeles; treated as an Extended Zone"
 Azure,polandcentral,Warsaw,Poland,Europe,52.23,21.01,Poland,region,
 Azure,qatarcentral,Doha,Qatar,Middle East,25.29,51.53,Qatar,region,
-Azure,saudiarabiaeast,Dammam,Saudi Arabia,Middle East,26.43,50.10,Saudi Arabia,region,
+Azure,saudiarabiaeast,Dammam,Saudi Arabia,Middle East,26.43,50.10,Saudi Arabia,preview,priced; listed by Microsoft as coming soon (checked 2026-12-23)
 Azure,sgxsingapore1,Singapore,Singapore,Asia,1.35,103.82,Singapore,edge zone,edge zone
 Azure,southafricanorth,Johannesburg,South Africa,Africa,-26.20,28.05,South Africa,region,
 Azure,southafricawest,Cape Town,South Africa,Africa,-33.92,18.42,South Africa,region,
 Azure,southcentralus,San Antonio,United States,North America,29.42,-98.49,US Central,region,
-Azure,southcentralus2,,United States,North America,,,US Central,region,location not published; market from the region name
+Azure,southcentralus2,,United States,North America,,,US Central,unlisted,"location not published; market from the region name; priced, but not a row in Microsoft's public region list (checked 2026-12-23)"
 Azure,southeastasia,Singapore,Singapore,Asia,1.35,103.82,Singapore,region,
-Azure,southeastasia3,Senai,Malaysia,Asia,1.60,103.65,Malaysia,region,listed by Microsoft as coming soon
-Azure,southeastus,,United States,North America,,,US East,region,location not published; market from the region name
+Azure,southeastasia3,Senai,Malaysia,Asia,1.60,103.65,Malaysia,preview,priced; listed by Microsoft as coming soon (checked 2026-12-23)
+Azure,southeastus,,United States,North America,,,US East,unlisted,"location not published; market from the region name; priced, but not a row in Microsoft's public region list (checked 2026-12-23)"
 Azure,southindia,Chennai,India,Asia,13.08,80.27,India,region,
 Azure,spaincentral,Madrid,Spain,Europe,40.42,-3.70,Spain,region,
 Azure,swedencentral,Gavle,Sweden,Europe,60.67,17.14,Sweden,region,
-Azure,swedensouth,,Sweden,Europe,,,Sweden,region,location not published; country from the region name
+Azure,swedensouth,,Sweden,Europe,,,Sweden,unlisted,location not published; country from the region name; priced; Microsoft's public region list shows it only as an access-restricted pair (checked 2026-12-23)
 Azure,switzerlandnorth,Zurich,Switzerland,Europe,47.37,8.54,Switzerland,region,
 Azure,switzerlandwest,Geneva,Switzerland,Europe,46.20,6.14,Switzerland,region,
 Azure,taiwannorth,Taipei,Taiwan,Asia,25.03,121.57,Taiwan,region,
-Azure,taiwannorthwest,,Taiwan,Asia,,,Taiwan,region,location not published; country from the region name
+Azure,taiwannorthwest,,Taiwan,Asia,,,Taiwan,unlisted,location not published; country from the region name; priced; Microsoft's public region list shows it only as an access-restricted pair (checked 2026-12-23)
 Azure,uaecentral,Abu Dhabi,United Arab Emirates,Middle East,24.45,54.38,United Arab Emirates,region,
 Azure,uaenorth,Dubai,United Arab Emirates,Middle East,25.20,55.27,United Arab Emirates,region,
 Azure,uksouth,London,United Kingdom,Europe,51.51,-0.13,United Kingdom,region,
@@ -125,7 +125,7 @@ GCP,asia-south2,Delhi,India,Asia,28.61,77.21,India,region,
 GCP,asia-southeast1,Jurong West,Singapore,Asia,1.35,103.82,Singapore,region,
 GCP,asia-southeast2,Jakarta,Indonesia,Asia,-6.21,106.85,Indonesia,region,
 GCP,asia-southeast3,Bangkok,Thailand,Asia,13.76,100.50,Thailand,region,
-GCP,asia-southeast4,Kuala Lumpur,Malaysia,Asia,3.14,101.69,Malaysia,region,
+GCP,asia-southeast4,Kuala Lumpur,Malaysia,Asia,3.14,101.69,Malaysia,unlisted,"priced, but not in Google's public region list (checked 2026-12-23)"
 GCP,australia-southeast1,Sydney,Australia,Oceania,-33.87,151.21,Australia,region,
 GCP,australia-southeast2,Melbourne,Australia,Oceania,-37.81,144.96,Australia,region,
 GCP,europe-central2,Warsaw,Poland,Europe,52.23,21.01,Poland,region,
@@ -138,7 +138,7 @@ GCP,europe-west12,Turin,Italy,Europe,45.07,7.69,Italy,region,
 GCP,europe-west2,London,United Kingdom,Europe,51.51,-0.13,United Kingdom,region,
 GCP,europe-west3,Frankfurt,Germany,Europe,50.11,8.68,Germany,region,
 GCP,europe-west4,Eemshaven,Netherlands,Europe,53.44,6.83,Netherlands,region,
-GCP,europe-west5,Frankfurt,Germany,Europe,50.11,8.68,Germany,region,billed as 'Frankfurt West' / 'Galaxy Frankfurt'
+GCP,europe-west5,Frankfurt,Germany,Europe,50.11,8.68,Germany,unlisted,"billed as 'Frankfurt West' / 'Galaxy Frankfurt'; priced, but not in Google's public region list (checked 2026-12-23)"
 GCP,europe-west6,Zurich,Switzerland,Europe,47.37,8.54,Switzerland,region,
 GCP,europe-west8,Milan,Italy,Europe,45.46,9.19,Italy,region,
 GCP,europe-west9,Paris,France,Europe,48.86,2.35,France,region,
@@ -154,10 +154,10 @@ GCP,us-central1,Council Bluffs (Iowa),United States,North America,41.26,-95.86,U
 GCP,us-east1,Moncks Corner (South Carolina),United States,North America,33.20,-80.01,US East,region,
 GCP,us-east4,Ashburn (Virginia),United States,North America,39.04,-77.49,US East,region,
 GCP,us-east5,Columbus (Ohio),United States,North America,39.96,-83.00,US East,region,
-GCP,us-east7,Alabama,United States,North America,32.80,-86.79,US East,region,billed as 'Alabama'; map dot at the state centre
+GCP,us-east7,Alabama,United States,North America,32.80,-86.79,US East,unlisted,"billed as 'Alabama'; map dot at the state centre; priced, but not in Google's public region list (checked 2026-12-23)"
 GCP,us-south1,Dallas,United States,North America,32.78,-96.80,US Central,region,
 GCP,us-west1,The Dalles (Oregon),United States,North America,45.59,-121.18,US West,region,
 GCP,us-west2,Los Angeles,United States,North America,34.05,-118.24,US West,region,
 GCP,us-west3,Salt Lake City,United States,North America,40.76,-111.89,US West,region,
 GCP,us-west4,Las Vegas,United States,North America,36.17,-115.14,US West,region,
-GCP,us-west8,Phoenix,United States,North America,33.45,-112.07,US West,region,
+GCP,us-west8,Phoenix,United States,North America,33.45,-112.07,US West,unlisted,"priced, but not in Google's public region list (checked 2026-12-23)"

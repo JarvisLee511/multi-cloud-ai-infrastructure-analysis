@@ -9,6 +9,7 @@ import pytest
 
 import export_data as ex
 from common import GENERAL_SCHEMA, load_general
+from regions import load_geo
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,3 +60,33 @@ def test_class_prices_name_only_known_classes_and_providers(payload):
         assert prov in known[cid], (cid, prov)
     assert (cp["price_per_gpu"] > 0).all()
     assert np.allclose(cp["gpu_part"] + cp["host_part"], cp["price_per_gpu"], atol=1e-3)
+
+
+def test_google_machines_it_does_not_sell_on_demand_are_not_shown_on_demand(payload):
+    cp = pd.DataFrame(payload["class_prices"]["rows"], columns=payload["class_prices"]["cols"])
+    od = cp[(cp["provider"] == "GCP") & (cp["price_type"] == "ondemand")]
+    no_sale = {"1x-h100", "8x-h200", "8x-b200"}
+    assert len(od) and not set(od["class_id"]) & no_sale
+    # ... and the page is told so, because it explains the gap to the reader.
+    sold = {c["id"]: c["machines"]["GCP"]["sold"] for c in payload["classes"]}
+    assert {c for c, how in sold.items() if "ondemand" not in how} == no_sale
+
+
+def test_the_page_counts_what_it_uses_and_what_it_leaves_out(payload):
+    assert payload["latest_points"] <= payload["collected_points"] <= payload["history_points"]
+    gone = payload["no_machine"]
+    assert set(gone["by_provider"]) == {"AWS", "Azure", "GCP"}
+    assert all(0 <= p["left_out"] < p["listed"] for p in gone["by_provider"].values())
+    assert 0 < gone["example"]["there"] <= gone["example"]["priced"]
+    shown = set(zip(*[[r[payload["model_region"]["cols"].index(c)]
+                       for r in payload["model_region"]["rows"]] for c in ("provider", "gpu_model")]))
+    assert not shown & {(p, m) for p, models in gone["unlisted"].items() for m in models}
+
+
+def test_only_open_regions_reach_the_page(payload):
+    table = pd.DataFrame(payload["regions"]["rows"], columns=payload["regions"]["cols"])
+    geo = load_geo()
+    full = geo[geo["region_type"] == "region"]
+    known = set(zip(full["provider"], full["region"]))
+    closed = {(p, r) for p, r in zip(geo["provider"], geo["region"])} - known
+    assert not set(zip(table["provider"], table["region"])) & closed

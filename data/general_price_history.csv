@@ -2273,3 +2273,1283 @@ snapshot_date,provider,region,product,sku,price_type,unit,tier_start,price_usd,s
 2026-12-23,GCP,us-west3,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
 2026-12-23,GCP,us-west4,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
 2026-12-23,GCP,us-west8,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,egress,Premium tier to Africa,ondemand,gb,0.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,egress,Premium tier to Africa,ondemand,gb,1024.0,0.13,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,egress,Premium tier to Africa,ondemand,gb,10240.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.19,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.18,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.19,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.18,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast3,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast3,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast3,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast4,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast4,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast4,egress,Premium tier to Apac(Excluding Korea and Indonesia),ondemand,gb,10240.0,0.085,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,egress,Premium tier to Australia,ondemand,gb,0.0,0.19,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,egress,Premium tier to Australia,ondemand,gb,1024.0,0.18,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,egress,Premium tier to Australia,ondemand,gb,10240.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,egress,Premium tier to Australia,ondemand,gb,0.0,0.19,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,egress,Premium tier to Australia,ondemand,gb,1024.0,0.18,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,egress,Premium tier to Australia,ondemand,gb,10240.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,egress,Premium tier to EMEA,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,egress,Premium tier to EMEA,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,egress,Premium tier to EMEA,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,egress,Premium tier to Middle East,ondemand,gb,0.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,egress,Premium tier to Middle East,ondemand,gb,1024.0,0.13,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,egress,Premium tier to Middle East,ondemand,gb,10240.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,egress,Premium tier to Middle East,ondemand,gb,0.0,0.19,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,egress,Premium tier to Middle East,ondemand,gb,1024.0,0.18,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,egress,Premium tier to Middle East,ondemand,gb,10240.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,egress,Premium tier to Middle East,ondemand,gb,0.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,egress,Premium tier to Middle East,ondemand,gb,1024.0,0.13,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,egress,Premium tier to Middle East,ondemand,gb,10240.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,egress,Premium tier to South America,ondemand,gb,0.0,0.19,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,egress,Premium tier to South America,ondemand,gb,1024.0,0.18,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,egress,Premium tier to South America,ondemand,gb,10240.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,egress,Premium tier to South America,ondemand,gb,0.0,0.19,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,egress,Premium tier to South America,ondemand,gb,1024.0,0.18,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,egress,Premium tier to South America,ondemand,gb,10240.0,0.15,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,egress,Premium tier to Americas,ondemand,gb,0.0,0.0,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,egress,Premium tier to Americas,ondemand,gb,1.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,egress,Premium tier to Americas,ondemand,gb,0.0,0.0,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,egress,Premium tier to Americas,ondemand,gb,1.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,egress,Premium tier to Americas,ondemand,gb,0.0,0.0,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,egress,Premium tier to Americas,ondemand,gb,1.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,egress,Premium tier to Americas,ondemand,gb,0.0,0.0,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,egress,Premium tier to Americas,ondemand,gb,1.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,egress,Premium tier to Americas,ondemand,gb,0.0,0.0,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,egress,Premium tier to Americas,ondemand,gb,1.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,egress,Premium tier to Americas,ondemand,gb,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,egress,Premium tier to Americas,ondemand,gb,1024.0,0.11,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,egress,Premium tier to Americas,ondemand,gb,10240.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.04134719,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,A2,spot,vcpu_hour,0.0,0.0045,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03335139,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,A3,spot,vcpu_hour,0.0,0.00363,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03268458,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,G2,spot,vcpu_hour,0.0,0.00355,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.034773,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,N1,spot,vcpu_hour,0.0,0.00378,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.034773,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_cpu,N2,spot,vcpu_hour,0.0,0.01191,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.036602,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,A2,spot,vcpu_hour,0.0,0.00403,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02952414,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,A3,spot,vcpu_hour,0.0,0.01682,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02893385,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,G2,spot,vcpu_hour,0.0,0.01647,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.063583,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,G4,spot,vcpu_hour,0.0,0.02651,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.036602,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,N1,spot,vcpu_hour,0.0,0.00813,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.036602,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_cpu,N2,spot,vcpu_hour,0.0,0.01758,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.044231,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,A2,spot,vcpu_hour,0.0,0.00482,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03566916,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,A3,spot,vcpu_hour,0.0,0.00389,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03495601,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,G2,spot,vcpu_hour,0.0,0.00381,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.044231,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,N1,spot,vcpu_hour,0.0,0.00864,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.044231,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_cpu,N2,spot,vcpu_hour,0.0,0.01353,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.040618,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,A2,spot,vcpu_hour,0.0,0.02424,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03274454,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,A3,spot,vcpu_hour,0.0,0.00604,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.03457528,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.0102,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03208986,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,G2,spot,vcpu_hour,0.0,0.01824,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.063583,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,G4,spot,vcpu_hour,0.0,0.02181,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.040618,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,N1,spot,vcpu_hour,0.0,0.01604,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.040618,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_cpu,N2,spot,vcpu_hour,0.0,0.01224,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.040618,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,A2,spot,vcpu_hour,0.0,0.00447,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03274454,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,A3,spot,vcpu_hour,0.0,0.0036,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03208986,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,G2,spot,vcpu_hour,0.0,0.0035,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.040618,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,N1,spot,vcpu_hour,0.0,0.01956,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.040595,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_cpu,N2,spot,vcpu_hour,0.0,0.01181,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,A2,ondemand,vcpu_hour,0.0,0.040618,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,A2,spot,vcpu_hour,0.0,0.02431,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03274454,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,A3,spot,vcpu_hour,0.0,0.01644,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03208986,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,G2,spot,vcpu_hour,0.0,0.01123,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,G4,ondemand,vcpu_hour,0.0,0.063583,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,G4,spot,vcpu_hour,0.0,0.02925,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,N1,ondemand,vcpu_hour,0.0,0.040618,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,N1,spot,vcpu_hour,0.0,0.02069,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,N2,ondemand,vcpu_hour,0.0,0.040595,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_cpu,N2,spot,vcpu_hour,0.0,0.01275,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,A2,spot,vcpu_hour,0.0,0.00414,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02651792,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,A3,spot,vcpu_hour,0.0,0.01419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02701,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.01524,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.026011561,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,G2,spot,vcpu_hour,0.0,0.0138,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.06358,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,G4,spot,vcpu_hour,0.0,0.02777,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,N1,spot,vcpu_hour,0.0,0.01202,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_cpu,N2,spot,vcpu_hour,0.0,0.01303,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,A2,spot,vcpu_hour,0.0,0.00414,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03062565,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,A3,spot,vcpu_hour,0.0,0.00973,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02601256,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,G2,spot,vcpu_hour,0.0,0.00351,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,G4,ondemand,vcpu_hour,0.0,0.063583,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,G4,spot,vcpu_hour,0.0,0.02722,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,N1,spot,vcpu_hour,0.0,0.00985,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_cpu,N2,spot,vcpu_hour,0.0,0.00395,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.038999,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,A2,spot,vcpu_hour,0.0,0.02334,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03145689,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,A3,spot,vcpu_hour,0.0,0.01381,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.03500068,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.02074,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03082796,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,G2,spot,vcpu_hour,0.0,0.0185,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.058692,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,G4,spot,vcpu_hour,0.0,0.02411,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.038999,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,N1,spot,vcpu_hour,0.0,0.0097,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.038999,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_cpu,N2,spot,vcpu_hour,0.0,0.01622,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.0425089,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,A2,spot,vcpu_hour,0.0,0.00463,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03428717,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,A3,spot,vcpu_hour,0.0,0.00377,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03360165,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,G2,spot,vcpu_hour,0.0,0.00366,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,G4,ondemand,vcpu_hour,0.0,0.06358,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,G4,spot,vcpu_hour,0.0,0.0326,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.04250891,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,N1,spot,vcpu_hour,0.0,0.00503,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.04250891,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_cpu,N2,spot,vcpu_hour,0.0,0.02548,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.044856,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,A2,spot,vcpu_hour,0.0,0.00493,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.0318725,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,A3,spot,vcpu_hour,0.0,0.01054,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.0336545,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01408,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.031224269,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,G2,spot,vcpu_hour,0.0,0.00341,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.044856,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,N1,spot,vcpu_hour,0.0,0.02075,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.044856,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_cpu,N2,spot,vcpu_hour,0.0,0.02141,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.044856,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,A2,spot,vcpu_hour,0.0,0.00491,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.0331474,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,A3,spot,vcpu_hour,0.0,0.003,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03247324,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,G2,spot,vcpu_hour,0.0,0.00353,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,G4,ondemand,vcpu_hour,0.0,0.063583,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,G4,spot,vcpu_hour,0.0,0.02526,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.044856,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,N1,spot,vcpu_hour,0.0,0.00588,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.038128,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_cpu,N2,spot,vcpu_hour,0.0,0.01237,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.04073,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,A2,spot,vcpu_hour,0.0,0.00444,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03285163,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,A3,spot,vcpu_hour,0.0,0.00359,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03023415,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,G2,spot,vcpu_hour,0.0,0.00332,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03825,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,N1,spot,vcpu_hour,0.0,0.01303,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03825,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_cpu,N2,spot,vcpu_hour,0.0,0.01738,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.034806,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,A2,spot,vcpu_hour,0.0,0.00381,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02807585,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,A3,spot,vcpu_hour,0.0,0.00306,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02751452,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,G2,spot,vcpu_hour,0.0,0.003,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.053801,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,G4,spot,vcpu_hour,0.0,0.02325,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.034806,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,N1,spot,vcpu_hour,0.0,0.00606,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.034806,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_cpu,N2,spot,vcpu_hour,0.0,0.01761,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,host_cpu,N1,spot,vcpu_hour,0.0,0.006636,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03730098,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,A2,spot,vcpu_hour,0.0,0.00407,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03008764,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,A3,spot,vcpu_hour,0.0,0.00328,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02948609,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,G2,spot,vcpu_hour,0.0,0.00322,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03730098,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,N1,spot,vcpu_hour,0.0,0.00408,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03730098,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_cpu,N2,spot,vcpu_hour,0.0,0.01002,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.034773,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A2,spot,vcpu_hour,0.0,0.00723,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02807585,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A3,spot,vcpu_hour,0.0,0.01428,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.02964557,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01016,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02479,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.01487,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02751452,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,G2,spot,vcpu_hour,0.0,0.01642,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.053801,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,G4,spot,vcpu_hour,0.0,0.0231,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.034773,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,N1,spot,vcpu_hour,0.0,0.01953,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.034773,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_cpu,N2,spot,vcpu_hour,0.0,0.00779,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,A2,ondemand,vcpu_hour,0.0,0.04868094,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,A2,spot,vcpu_hour,0.0,0.00531,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03926693,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,A3,spot,vcpu_hour,0.0,0.00428,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02945016,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,G2,spot,vcpu_hour,0.0,0.00323,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,G4,ondemand,vcpu_hour,0.0,0.05869,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,G4,spot,vcpu_hour,0.0,0.02336,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,N1,ondemand,vcpu_hour,0.0,0.04073134,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,N1,spot,vcpu_hour,0.0,0.00367,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,N2,ondemand,vcpu_hour,0.0,0.04073134,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_cpu,N2,spot,vcpu_hour,0.0,0.00659,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,A2,ondemand,vcpu_hour,0.0,0.04077819,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,A2,spot,vcpu_hour,0.0,0.00446,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03289242,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,A3,spot,vcpu_hour,0.0,0.00362,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03223479,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,G2,spot,vcpu_hour,0.0,0.00351,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,N1,ondemand,vcpu_hour,0.0,0.04077819,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,N1,spot,vcpu_hour,0.0,0.00444,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,N2,ondemand,vcpu_hour,0.0,0.04077819,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_cpu,N2,spot,vcpu_hour,0.0,0.00644,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.04073,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,A2,spot,vcpu_hour,0.0,0.00444,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02906772,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,A3,spot,vcpu_hour,0.0,0.00908,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.028451227,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,G2,spot,vcpu_hour,0.0,0.01707,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,G4,ondemand,vcpu_hour,0.0,0.058692,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,G4,spot,vcpu_hour,0.0,0.0241,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.04073,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,N1,spot,vcpu_hour,0.0,0.0151,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.04073,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_cpu,N2,spot,vcpu_hour,0.0,0.00846,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,A2,ondemand,vcpu_hour,0.0,0.04073,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,A2,spot,vcpu_hour,0.0,0.00444,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03008764,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,A3,spot,vcpu_hour,0.0,0.01805,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.03176984,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01794,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,G2,ondemand,vcpu_hour,0.0,0.029449516,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,G2,spot,vcpu_hour,0.0,0.01767,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,N1,ondemand,vcpu_hour,0.0,0.04073,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,N1,spot,vcpu_hour,0.0,0.01959,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,N2,ondemand,vcpu_hour,0.0,0.04073,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_cpu,N2,spot,vcpu_hour,0.0,0.02005,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A2,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A2,spot,vcpu_hour,0.0,0.01688,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A3,ondemand,vcpu_hour,0.0,0.0267729,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A3,spot,vcpu_hour,0.0,0.01606,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.03500068,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.02098,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02476,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.01486,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02626386,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,G2,spot,vcpu_hour,0.0,0.01576,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,G4,ondemand,vcpu_hour,0.0,0.053801,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,G4,spot,vcpu_hour,0.0,0.02412,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,N1,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,N1,spot,vcpu_hour,0.0,0.02083,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,N2,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_cpu,N2,spot,vcpu_hour,0.0,0.01223,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,A2,ondemand,vcpu_hour,0.0,0.044231,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,A2,spot,vcpu_hour,0.0,0.00482,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03566916,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,A3,spot,vcpu_hour,0.0,0.00392,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,G2,ondemand,vcpu_hour,0.0,0.0327363,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,G2,spot,vcpu_hour,0.0,0.01959,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,N1,ondemand,vcpu_hour,0.0,0.041409,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,N1,spot,vcpu_hour,0.0,0.01334,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,N2,ondemand,vcpu_hour,0.0,0.041409,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_cpu,N2,spot,vcpu_hour,0.0,0.01575,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03666876,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,A2,spot,vcpu_hour,0.0,0.00399,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02957768,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,A3,spot,vcpu_hour,0.0,0.00322,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02898633,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,G2,spot,vcpu_hour,0.0,0.00317,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,G4,ondemand,vcpu_hour,0.0,0.058692,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,G4,spot,vcpu_hour,0.0,0.02633,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03666876,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,N1,spot,vcpu_hour,0.0,0.00402,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03666876,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_cpu,N2,spot,vcpu_hour,0.0,0.00607,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03666876,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,A2,spot,vcpu_hour,0.0,0.00399,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02957768,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,A3,spot,vcpu_hour,0.0,0.01005,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02898633,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,G2,spot,vcpu_hour,0.0,0.00316,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03666876,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,N1,spot,vcpu_hour,0.0,0.00332,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03666876,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_cpu,N2,spot,vcpu_hour,0.0,0.00874,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03840737,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,A2,spot,vcpu_hour,0.0,0.0042,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03098007,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,A3,spot,vcpu_hour,0.0,0.00338,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03036068,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,G2,spot,vcpu_hour,0.0,0.0033,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03840737,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,N1,spot,vcpu_hour,0.0,0.00421,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03840737,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_cpu,N2,spot,vcpu_hour,0.0,0.01004,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.0505776,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,A2,spot,vcpu_hour,0.0,0.01157,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.04079681,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,A3,spot,vcpu_hour,0.0,0.00448,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03998114,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,G2,spot,vcpu_hour,0.0,0.02397,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,G4,ondemand,vcpu_hour,0.0,0.05869,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,G4,spot,vcpu_hour,0.0,0.03132,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.0505776,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,N1,spot,vcpu_hour,0.0,0.0055,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.0505776,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_cpu,N2,spot,vcpu_hour,0.0,0.00874,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.0347721,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,A2,spot,vcpu_hour,0.0,0.02086,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.0280478,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,A3,spot,vcpu_hour,0.0,0.00305,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02748703,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,G2,spot,vcpu_hour,0.0,0.00301,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.0347721,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,N1,spot,vcpu_hour,0.0,0.02086,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.0347721,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_cpu,N2,spot,vcpu_hour,0.0,0.01877,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,A2,spot,vcpu_hour,0.0,0.00381,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02807585,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,A3,spot,vcpu_hour,0.0,0.00307,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02751452,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,G2,spot,vcpu_hour,0.0,0.01638,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,N1,spot,vcpu_hour,0.0,0.01778,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_cpu,N2,spot,vcpu_hour,0.0,0.01913,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,A2,spot,vcpu_hour,0.0,0.00378,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.02807585,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,A3,spot,vcpu_hour,0.0,0.00737,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02751452,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,G2,spot,vcpu_hour,0.0,0.01642,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,N1,spot,vcpu_hour,0.0,0.01666,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.034802,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_cpu,N2,spot,vcpu_hour,0.0,0.00313,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,host_cpu,N1,spot,vcpu_hour,0.0,0.00872,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.05018,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,A2,spot,vcpu_hour,0.0,0.00547,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.04048828,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,A3,spot,vcpu_hour,0.0,0.0044,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03967878,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,G2,spot,vcpu_hour,0.0,0.00432,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.06994,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,G4,spot,vcpu_hour,0.0,0.03573,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.05018,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,N1,spot,vcpu_hour,0.0,0.01428,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.05018,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_cpu,N2,spot,vcpu_hour,0.0,0.0127,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.04520373,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,A2,spot,vcpu_hour,0.0,0.00493,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03646215,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,A3,spot,vcpu_hour,0.0,0.00397,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03573314,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,G2,spot,vcpu_hour,0.0,0.00389,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.04520373,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,N1,spot,vcpu_hour,0.0,0.00493,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.04520373,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_cpu,N2,spot,vcpu_hour,0.0,0.01208,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A2,spot,vcpu_hour,0.0,0.01897,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.025498003,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A3,spot,vcpu_hour,0.0,0.0152,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.026923597,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01516,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02251,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.0135,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.024988212,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,G2,spot,vcpu_hour,0.0,0.01495,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.04891,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,G4,spot,vcpu_hour,0.0,0.01826,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,N1,spot,vcpu_hour,0.0,0.01694,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_cpu,N2,spot,vcpu_hour,0.0,0.01896,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A2,spot,vcpu_hour,0.0,0.01897,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.025498003,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A3,spot,vcpu_hour,0.0,0.0152,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.026923597,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01516,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02251,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.0135,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.024988212,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,G2,spot,vcpu_hour,0.0,0.01495,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.04891,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,G4,spot,vcpu_hour,0.0,0.01326,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,N1,spot,vcpu_hour,0.0,0.01694,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_cpu,N2,spot,vcpu_hour,0.0,0.01896,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A2,ondemand,vcpu_hour,0.0,0.035605,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A2,spot,vcpu_hour,0.0,0.0213,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A3,ondemand,vcpu_hour,0.0,0.025498,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A3,spot,vcpu_hour,0.0,0.0153,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.0269236,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01136,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02251,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.01037,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,G2,ondemand,vcpu_hour,0.0,0.024906389,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,G2,spot,vcpu_hour,0.0,0.01385,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,G4,ondemand,vcpu_hour,0.0,0.04891,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,G4,spot,vcpu_hour,0.0,0.01629,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,N1,ondemand,vcpu_hour,0.0,0.035605,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,N1,spot,vcpu_hour,0.0,0.01734,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,N2,ondemand,vcpu_hour,0.0,0.035605,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_cpu,N2,spot,vcpu_hour,0.0,0.00969,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,A2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,A2,spot,vcpu_hour,0.0,0.01694,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,A3,ondemand,vcpu_hour,0.0,0.0287184,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,A3,spot,vcpu_hour,0.0,0.01034,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.0269236,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01068,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02814422,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,G2,spot,vcpu_hour,0.0,0.00307,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,G4,ondemand,vcpu_hour,0.0,0.053801,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,G4,spot,vcpu_hour,0.0,0.02431,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,N1,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,N1,spot,vcpu_hour,0.0,0.00346,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,N2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_cpu,N2,spot,vcpu_hour,0.0,0.01883,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03730098,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,A2,spot,vcpu_hour,0.0,0.00407,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03008764,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,A3,spot,vcpu_hour,0.0,0.00716,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02656,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.0159,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02948609,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,G2,spot,vcpu_hour,0.0,0.00322,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.04891,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,G4,spot,vcpu_hour,0.0,0.0229,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03730098,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,N1,spot,vcpu_hour,0.0,0.00407,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03730098,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_cpu,N2,spot,vcpu_hour,0.0,0.0084,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A2,spot,vcpu_hour,0.0,0.01897,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A3,ondemand,vcpu_hour,0.0,0.025498003,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A3,spot,vcpu_hour,0.0,0.0152,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.026923597,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.01516,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A3Ultra,ondemand,vcpu_hour,0.0,0.02251,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,A3Ultra,spot,vcpu_hour,0.0,0.0135,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,G2,ondemand,vcpu_hour,0.0,0.024988212,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,G2,spot,vcpu_hour,0.0,0.01495,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,G4,ondemand,vcpu_hour,0.0,0.04891,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,G4,spot,vcpu_hour,0.0,0.01326,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,N1,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,N1,spot,vcpu_hour,0.0,0.01694,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,N2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_cpu,N2,spot,vcpu_hour,0.0,0.01896,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,A2,spot,vcpu_hour,0.0,0.00414,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03065115,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,A3,spot,vcpu_hour,0.0,0.00334,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03003833,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,G2,spot,vcpu_hour,0.0,0.00327,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,N1,spot,vcpu_hour,0.0,0.01816,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_cpu,N2,spot,vcpu_hour,0.0,0.01335,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,A2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,A2,spot,vcpu_hour,0.0,0.02277,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,A3,ondemand,vcpu_hour,0.0,0.03065115,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,A3,spot,vcpu_hour,0.0,0.00334,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,G2,ondemand,vcpu_hour,0.0,0.03003833,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,G2,spot,vcpu_hour,0.0,0.00327,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,G4,ondemand,vcpu_hour,0.0,0.053801,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,G4,spot,vcpu_hour,0.0,0.02203,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,N1,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,N1,spot,vcpu_hour,0.0,0.01585,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,N2,ondemand,vcpu_hour,0.0,0.03797,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_cpu,N2,spot,vcpu_hour,0.0,0.01514,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,A2,ondemand,vcpu_hour,0.0,0.035605,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,A2,spot,vcpu_hour,0.0,0.01638,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,A3,ondemand,vcpu_hour,0.0,0.0287184,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,A3,spot,vcpu_hour,0.0,0.01275,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,A3Plus,ondemand,vcpu_hour,0.0,0.03032405,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,A3Plus,spot,vcpu_hour,0.0,0.0079,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02814422,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,G2,spot,vcpu_hour,0.0,0.01684,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,G4,ondemand,vcpu_hour,0.0,0.053801,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,G4,spot,vcpu_hour,0.0,0.02408,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,N1,ondemand,vcpu_hour,0.0,0.035605,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,N1,spot,vcpu_hour,0.0,0.01016,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,N2,ondemand,vcpu_hour,0.0,0.035603,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_cpu,N2,spot,vcpu_hour,0.0,0.02058,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,A2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,A2,spot,vcpu_hour,0.0,0.00344,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,A3,ondemand,vcpu_hour,0.0,0.025498,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,A3,spot,vcpu_hour,0.0,0.00364,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,G2,ondemand,vcpu_hour,0.0,0.02498821,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,G2,spot,vcpu_hour,0.0,0.00273,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,G4,ondemand,vcpu_hour,0.0,0.04891,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,G4,spot,vcpu_hour,0.0,0.01803,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,N1,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,N1,spot,vcpu_hour,0.0,0.00345,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,N2,ondemand,vcpu_hour,0.0,0.031611,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_cpu,N2,spot,vcpu_hour,0.0,0.00286,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,A2,ondemand,gib_hour,0.0,0.005541996,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,A2,spot,gib_hour,0.0,0.000604,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,A3,ondemand,gib_hour,0.0,0.002904205,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,A3,spot,gib_hour,0.0,0.000316,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,G2,ondemand,gib_hour,0.0,0.003829103,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,G2,spot,gib_hour,0.0,0.000417,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,N1,ondemand,gib_hour,0.0,0.004661,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,N1,spot,gib_hour,0.0,0.000507,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,N2,ondemand,gib_hour,0.0,0.004661,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ram,N2,spot,gib_hour,0.0,0.001601,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,A2,ondemand,gib_hour,0.0,0.004906,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,A2,spot,gib_hour,0.0,0.000539,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,A3,ondemand,gib_hour,0.0,0.002570932,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,A3,spot,gib_hour,0.0,0.001466,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,G2,ondemand,gib_hour,0.0,0.003389693,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,G2,spot,gib_hour,0.0,0.001929,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,G4,ondemand,gib_hour,0.0,0.007631,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,G4,spot,gib_hour,0.0,0.003189,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,N1,ondemand,gib_hour,0.0,0.004906,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,N1,spot,gib_hour,0.0,0.001089,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,N2,ondemand,gib_hour,0.0,0.004906,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ram,N2,spot,gib_hour,0.0,0.00236,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,A2,ondemand,gib_hour,0.0,0.005928,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,A2,spot,gib_hour,0.0,0.000646,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,A3,ondemand,gib_hour,0.0,0.003106034,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,A3,spot,gib_hour,0.0,0.000339,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,G2,ondemand,gib_hour,0.0,0.004095208,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,G2,spot,gib_hour,0.0,0.000447,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,N1,ondemand,gib_hour,0.0,0.005928,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,N1,spot,gib_hour,0.0,0.001161,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,N2,ondemand,gib_hour,0.0,0.005928,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ram,N2,spot,gib_hour,0.0,0.001813,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,A2,ondemand,gib_hour,0.0,0.005419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,A2,spot,gib_hour,0.0,0.003234,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,A3,ondemand,gib_hour,0.0,0.002851361,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,A3,spot,gib_hour,0.0,0.000528,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,A3Plus,ondemand,gib_hour,0.0,0.00301078,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,A3Plus,spot,gib_hour,0.0,0.000886,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,G2,ondemand,gib_hour,0.0,0.003759429,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,G2,spot,gib_hour,0.0,0.002138,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,G4,ondemand,gib_hour,0.0,0.007631,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,G4,spot,gib_hour,0.0,0.002624,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,N1,ondemand,gib_hour,0.0,0.005419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,N1,spot,gib_hour,0.0,0.002141,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,N2,ondemand,gib_hour,0.0,0.005419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ram,N2,spot,gib_hour,0.0,0.001635,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,A2,ondemand,gib_hour,0.0,0.005419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,A2,spot,gib_hour,0.0,0.000595,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,A3,ondemand,gib_hour,0.0,0.002851361,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,A3,spot,gib_hour,0.0,0.000314,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,G2,ondemand,gib_hour,0.0,0.003759429,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,G2,spot,gib_hour,0.0,0.000409,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,N1,ondemand,gib_hour,0.0,0.005419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,N1,spot,gib_hour,0.0,0.002611,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,N2,ondemand,gib_hour,0.0,0.005441,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ram,N2,spot,gib_hour,0.0,0.001579,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,A2,ondemand,gib_hour,0.0,0.005419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,A2,spot,gib_hour,0.0,0.003242,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,A3,ondemand,gib_hour,0.0,0.002851361,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,A3,spot,gib_hour,0.0,0.001431,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,G2,ondemand,gib_hour,0.0,0.003759429,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,G2,spot,gib_hour,0.0,0.001315,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,G4,ondemand,gib_hour,0.0,0.007631,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,G4,spot,gib_hour,0.0,0.003518,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,N1,ondemand,gib_hour,0.0,0.005419,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,N1,spot,gib_hour,0.0,0.002759,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,N2,ondemand,gib_hour,0.0,0.005441,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ram,N2,spot,gib_hour,0.0,0.001707,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,A2,ondemand,gib_hour,0.0,0.005088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,A2,spot,gib_hour,0.0,0.000554,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,A3,ondemand,gib_hour,0.0,0.002309154,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,A3,spot,gib_hour,0.0,0.001235,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00161,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,A3Ultra,spot,gib_hour,0.0,0.00091,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,G2,ondemand,gib_hour,0.0,0.003047337,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,G2,spot,gib_hour,0.0,0.001617,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,G4,ondemand,gib_hour,0.0,0.00763,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,G4,spot,gib_hour,0.0,0.003332,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,N1,ondemand,gib_hour,0.0,0.005088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,N1,spot,gib_hour,0.0,0.00161,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,N2,ondemand,gib_hour,0.0,0.005088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ram,N2,spot,gib_hour,0.0,0.001744,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,A2,ondemand,gib_hour,0.0,0.005088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,A2,spot,gib_hour,0.0,0.000554,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,A3,ondemand,gib_hour,0.0,0.00266685,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,A3,spot,gib_hour,0.0,0.000845,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,G2,ondemand,gib_hour,0.0,0.003047455,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,G2,spot,gib_hour,0.0,0.000411,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,G4,ondemand,gib_hour,0.0,0.007631,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,G4,spot,gib_hour,0.0,0.003268,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,N1,ondemand,gib_hour,0.0,0.005088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,N1,spot,gib_hour,0.0,0.001323,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,N2,ondemand,gib_hour,0.0,0.005088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ram,N2,spot,gib_hour,0.0,0.000529,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,A2,ondemand,gib_hour,0.0,0.005226,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,A2,spot,gib_hour,0.0,0.003128,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,A3,ondemand,gib_hour,0.0,0.002739233,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,A3,spot,gib_hour,0.0,0.001203,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,A3Plus,ondemand,gib_hour,0.0,0.003047823,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,A3Plus,spot,gib_hour,0.0,0.001806,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,G2,ondemand,gib_hour,0.0,0.003611593,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,G2,spot,gib_hour,0.0,0.002167,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,G4,ondemand,gib_hour,0.0,0.007044,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,G4,spot,gib_hour,0.0,0.002894,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,N1,ondemand,gib_hour,0.0,0.005226,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,N1,spot,gib_hour,0.0,0.001303,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,N2,ondemand,gib_hour,0.0,0.005226,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ram,N2,spot,gib_hour,0.0,0.002175,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,A2,ondemand,gib_hour,0.0,0.0056963,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,A2,spot,gib_hour,0.0,0.00062,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,A3,ondemand,gib_hour,0.0,0.002985691,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,A3,spot,gib_hour,0.0,0.000328,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,G2,ondemand,gib_hour,0.0,0.00393654,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,G2,spot,gib_hour,0.0,0.000428,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,G4,ondemand,gib_hour,0.0,0.00763,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,G4,spot,gib_hour,0.0,0.003913,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,N1,ondemand,gib_hour,0.0,0.00569634,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,N1,spot,gib_hour,0.0,0.000674,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,N2,ondemand,gib_hour,0.0,0.00569634,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ram,N2,spot,gib_hour,0.0,0.003418,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,A2,ondemand,gib_hour,0.0,0.006011,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,A2,spot,gib_hour,0.0,0.00066,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,A3,ondemand,gib_hour,0.0,0.002775425,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,A3,spot,gib_hour,0.0,0.000918,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002930599,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,A3Plus,spot,gib_hour,0.0,0.001225,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,G2,ondemand,gib_hour,0.0,0.003658022,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,G2,spot,gib_hour,0.0,0.000398,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,N1,ondemand,gib_hour,0.0,0.006011,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,N1,spot,gib_hour,0.0,0.002782,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,N2,ondemand,gib_hour,0.0,0.006011,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ram,N2,spot,gib_hour,0.0,0.002868,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,A2,ondemand,gib_hour,0.0,0.006011,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,A2,spot,gib_hour,0.0,0.000655,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,A3,ondemand,gib_hour,0.0,0.002886442,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,A3,spot,gib_hour,0.0,0.000262,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,G2,ondemand,gib_hour,0.0,0.003804342,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,G2,spot,gib_hour,0.0,0.000414,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,G4,ondemand,gib_hour,0.0,0.007631,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,G4,spot,gib_hour,0.0,0.003038,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,N1,ondemand,gib_hour,0.0,0.006011,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,N1,spot,gib_hour,0.0,0.000788,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,N2,ondemand,gib_hour,0.0,0.005109,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ram,N2,spot,gib_hour,0.0,0.001657,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,A2,ondemand,gib_hour,0.0,0.005458,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,A2,spot,gib_hour,0.0,0.000595,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,A3,ondemand,gib_hour,0.0,0.002860686,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,A3,spot,gib_hour,0.0,0.000311,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,G2,ondemand,gib_hour,0.0,0.003542027,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,G2,spot,gib_hour,0.0,0.000388,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,N1,ondemand,gib_hour,0.0,0.005127,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,N1,spot,gib_hour,0.0,0.001741,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,N2,ondemand,gib_hour,0.0,0.005127,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ram,N2,spot,gib_hour,0.0,0.002332,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,A2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,A2,spot,gib_hour,0.0,0.00051,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,A3,ondemand,gib_hour,0.0,0.002444816,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,A3,spot,gib_hour,0.0,0.000266,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,G2,ondemand,gib_hour,0.0,0.003223414,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,G2,spot,gib_hour,0.0,0.000351,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,G4,ondemand,gib_hour,0.0,0.006457,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,G4,spot,gib_hour,0.0,0.002793,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,N1,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,N1,spot,gib_hour,0.0,0.000814,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,N2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ram,N2,spot,gib_hour,0.0,0.00236,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,host_ram,N1,ondemand,gib_hour,0.0,0.00444885,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,host_ram,N1,spot,gib_hour,0.0,0.00088935,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,A2,ondemand,gib_hour,0.0,0.00499966,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,A2,spot,gib_hour,0.0,0.000545,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,A3,ondemand,gib_hour,0.0,0.002620001,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,A3,spot,gib_hour,0.0,0.000288,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,G2,ondemand,gib_hour,0.0,0.003454389,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,G2,spot,gib_hour,0.0,0.000376,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,N1,ondemand,gib_hour,0.0,0.00499966,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,N1,spot,gib_hour,0.0,0.000546,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,N2,ondemand,gib_hour,0.0,0.00499966,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ram,N2,spot,gib_hour,0.0,0.001342,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A2,ondemand,gib_hour,0.0,0.004661,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A2,spot,gib_hour,0.0,0.00097,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A3,ondemand,gib_hour,0.0,0.002444816,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A3,spot,gib_hour,0.0,0.001241,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002581506,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A3Plus,spot,gib_hour,0.0,0.000884,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00148,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,A3Ultra,spot,gib_hour,0.0,0.000888,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,G2,ondemand,gib_hour,0.0,0.003223414,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,G2,spot,gib_hour,0.0,0.001925,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,G4,ondemand,gib_hour,0.0,0.006457,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,G4,spot,gib_hour,0.0,0.002772,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,N1,ondemand,gib_hour,0.0,0.004661,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,N1,spot,gib_hour,0.0,0.002619,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,N2,ondemand,gib_hour,0.0,0.004661,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ram,N2,spot,gib_hour,0.0,0.001041,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,A2,ondemand,gib_hour,0.0,0.00652498,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,A2,spot,gib_hour,0.0,0.000711,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,A3,ondemand,gib_hour,0.0,0.003419324,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,A3,spot,gib_hour,0.0,0.000373,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,G2,ondemand,gib_hour,0.0,0.00345018,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,G2,spot,gib_hour,0.0,0.00038,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,G4,ondemand,gib_hour,0.0,0.00704,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,G4,spot,gib_hour,0.0,0.002806,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,N1,ondemand,gib_hour,0.0,0.00545815,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,N1,spot,gib_hour,0.0,0.000491,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,N2,ondemand,gib_hour,0.0,0.00545815,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ram,N2,spot,gib_hour,0.0,0.000879,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,A2,ondemand,gib_hour,0.0,0.00546573,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,A2,spot,gib_hour,0.0,0.000595,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,A3,ondemand,gib_hour,0.0,0.002864239,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,A3,spot,gib_hour,0.0,0.000312,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,G2,ondemand,gib_hour,0.0,0.003776409,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,G2,spot,gib_hour,0.0,0.000411,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,N1,ondemand,gib_hour,0.0,0.00546573,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,N1,spot,gib_hour,0.0,0.000595,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,N2,ondemand,gib_hour,0.0,0.00546573,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ram,N2,spot,gib_hour,0.0,0.000863,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,A2,ondemand,gib_hour,0.0,0.005458,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,A2,spot,gib_hour,0.0,0.000595,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,A3,ondemand,gib_hour,0.0,0.002531188,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,A3,spot,gib_hour,0.0,0.000794,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,G2,ondemand,gib_hour,0.0,0.003333152,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,G2,spot,gib_hour,0.0,0.002,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,G4,ondemand,gib_hour,0.0,0.007044,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,G4,spot,gib_hour,0.0,0.002893,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,N1,ondemand,gib_hour,0.0,0.005458,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,N1,spot,gib_hour,0.0,0.002023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,N2,ondemand,gib_hour,0.0,0.005458,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ram,N2,spot,gib_hour,0.0,0.001135,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,A2,ondemand,gib_hour,0.0,0.005458,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,A2,spot,gib_hour,0.0,0.000594,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,A3,ondemand,gib_hour,0.0,0.002620001,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,A3,spot,gib_hour,0.0,0.001572,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002766485,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,A3Plus,spot,gib_hour,0.0,0.001563,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,G2,ondemand,gib_hour,0.0,0.003450105,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,G2,spot,gib_hour,0.0,0.00207,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,N1,ondemand,gib_hour,0.0,0.005458,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,N1,spot,gib_hour,0.0,0.002625,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,N2,ondemand,gib_hour,0.0,0.005458,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ram,N2,spot,gib_hour,0.0,0.002687,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A2,spot,gib_hour,0.0,0.002262,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A3,ondemand,gib_hour,0.0,0.002331357,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A3,spot,gib_hour,0.0,0.001399,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A3Plus,ondemand,gib_hour,0.0,0.003047823,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A3Plus,spot,gib_hour,0.0,0.001827,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00147,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,A3Ultra,spot,gib_hour,0.0,0.000882,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,G2,ondemand,gib_hour,0.0,0.003076895,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,G2,spot,gib_hour,0.0,0.001846,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,G4,ondemand,gib_hour,0.0,0.006457,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,G4,spot,gib_hour,0.0,0.002899,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,N1,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,N1,spot,gib_hour,0.0,0.002791,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,N2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ram,N2,spot,gib_hour,0.0,0.001639,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,A2,ondemand,gib_hour,0.0,0.005928,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,A2,spot,gib_hour,0.0,0.000646,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,A3,ondemand,gib_hour,0.0,0.003106034,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,A3,spot,gib_hour,0.0,0.000341,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,G2,ondemand,gib_hour,0.0,0.003835162,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,G2,spot,gib_hour,0.0,0.002295,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,N1,ondemand,gib_hour,0.0,0.00555,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,N1,spot,gib_hour,0.0,0.001788,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,N2,ondemand,gib_hour,0.0,0.005551,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ram,N2,spot,gib_hour,0.0,0.00211,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,A2,ondemand,gib_hour,0.0,0.00491492,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,A2,spot,gib_hour,0.0,0.000535,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,A3,ondemand,gib_hour,0.0,0.002575594,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,A3,spot,gib_hour,0.0,0.000281,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,G2,ondemand,gib_hour,0.0,0.00339584,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,G2,spot,gib_hour,0.0,0.000371,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,G4,ondemand,gib_hour,0.0,0.007044,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,G4,spot,gib_hour,0.0,0.003161,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,N1,ondemand,gib_hour,0.0,0.00491492,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,N1,spot,gib_hour,0.0,0.000537,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,N2,ondemand,gib_hour,0.0,0.00491492,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ram,N2,spot,gib_hour,0.0,0.000812,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,A2,ondemand,gib_hour,0.0,0.00491492,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,A2,spot,gib_hour,0.0,0.000535,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,A3,ondemand,gib_hour,0.0,0.002575594,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,A3,spot,gib_hour,0.0,0.000876,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,G2,ondemand,gib_hour,0.0,0.00339584,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,G2,spot,gib_hour,0.0,0.000371,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,N1,ondemand,gib_hour,0.0,0.00491492,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,N1,spot,gib_hour,0.0,0.000444,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,N2,ondemand,gib_hour,0.0,0.00491492,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ram,N2,spot,gib_hour,0.0,0.001175,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,A2,ondemand,gib_hour,0.0,0.005147955,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,A2,spot,gib_hour,0.0,0.000561,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,A3,ondemand,gib_hour,0.0,0.002697713,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,A3,spot,gib_hour,0.0,0.000294,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,G2,ondemand,gib_hour,0.0,0.00355685,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,G2,spot,gib_hour,0.0,0.000387,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,N1,ondemand,gib_hour,0.0,0.005147955,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,N1,spot,gib_hour,0.0,0.000564,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,N2,ondemand,gib_hour,0.0,0.005147955,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ram,N2,spot,gib_hour,0.0,0.001342,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,A2,ondemand,gib_hour,0.0,0.0067792,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,A2,spot,gib_hour,0.0,0.00155,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,A3,ondemand,gib_hour,0.0,0.003552544,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,A3,spot,gib_hour,0.0,0.000387,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,G2,ondemand,gib_hour,0.0,0.004683918,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,G2,spot,gib_hour,0.0,0.00281,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,G4,ondemand,gib_hour,0.0,0.00704,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,G4,spot,gib_hour,0.0,0.003757,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,N1,ondemand,gib_hour,0.0,0.0067792,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,N1,spot,gib_hour,0.0,0.000738,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,N2,ondemand,gib_hour,0.0,0.0067792,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ram,N2,spot,gib_hour,0.0,0.00117,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,A2,ondemand,gib_hour,0.0,0.0046607,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,A2,spot,gib_hour,0.0,0.002796,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,A3,ondemand,gib_hour,0.0,0.002442374,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,A3,spot,gib_hour,0.0,0.000266,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,G2,ondemand,gib_hour,0.0,0.003220193,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,G2,spot,gib_hour,0.0,0.000351,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,N1,ondemand,gib_hour,0.0,0.0046607,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,N1,spot,gib_hour,0.0,0.002796,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,N2,ondemand,gib_hour,0.0,0.0046607,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ram,N2,spot,gib_hour,0.0,0.002517,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,A2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,A2,spot,gib_hour,0.0,0.00051,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,A3,ondemand,gib_hour,0.0,0.002444816,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,A3,spot,gib_hour,0.0,0.000268,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,G2,ondemand,gib_hour,0.0,0.003223414,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,G2,spot,gib_hour,0.0,0.00192,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,N1,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,N1,spot,gib_hour,0.0,0.002382,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,N2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ram,N2,spot,gib_hour,0.0,0.002562,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,A2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,A2,spot,gib_hour,0.0,0.000508,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,A3,ondemand,gib_hour,0.0,0.002444816,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,A3,spot,gib_hour,0.0,0.000638,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,G2,ondemand,gib_hour,0.0,0.003223414,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,G2,spot,gib_hour,0.0,0.001925,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,N1,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,N1,spot,gib_hour,0.0,0.002235,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,N2,ondemand,gib_hour,0.0,0.004664,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ram,N2,spot,gib_hour,0.0,0.00042,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,host_ram,N1,ondemand,gib_hour,0.0,0.00461833,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,host_ram,N1,spot,gib_hour,0.0,0.00111725,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,A2,ondemand,gib_hour,0.0,0.006725,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,A2,spot,gib_hour,0.0,0.000734,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,A3,ondemand,gib_hour,0.0,0.003525678,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,A3,spot,gib_hour,0.0,0.000386,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,G2,ondemand,gib_hour,0.0,0.004648496,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,G2,spot,gib_hour,0.0,0.000506,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,G4,ondemand,gib_hour,0.0,0.00839,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,G4,spot,gib_hour,0.0,0.004287,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,N1,ondemand,gib_hour,0.0,0.006725,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,N1,spot,gib_hour,0.0,0.001911,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,N2,ondemand,gib_hour,0.0,0.006725,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ram,N2,spot,gib_hour,0.0,0.001699,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,A2,ondemand,gib_hour,0.0,0.00605891,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,A2,spot,gib_hour,0.0,0.00066,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,A3,ondemand,gib_hour,0.0,0.003175086,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,A3,spot,gib_hour,0.0,0.000349,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,G2,ondemand,gib_hour,0.0,0.004186251,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,G2,spot,gib_hour,0.0,0.000457,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,N1,ondemand,gib_hour,0.0,0.00605891,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,N1,spot,gib_hour,0.0,0.000661,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,N2,ondemand,gib_hour,0.0,0.00605891,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ram,N2,spot,gib_hour,0.0,0.001617,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A2,spot,gib_hour,0.0,0.002542,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A3,ondemand,gib_hour,0.0,0.00222034,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A3,spot,gib_hour,0.0,0.001322,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002344479,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A3Plus,spot,gib_hour,0.0,0.001321,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00134,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,A3Ultra,spot,gib_hour,0.0,0.000804,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,G2,ondemand,gib_hour,0.0,0.002927448,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,G2,spot,gib_hour,0.0,0.001751,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,G4,ondemand,gib_hour,0.0,0.00587,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,G4,spot,gib_hour,0.0,0.00219,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,N1,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,N1,spot,gib_hour,0.0,0.002269,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,N2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ram,N2,spot,gib_hour,0.0,0.002542,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A2,spot,gib_hour,0.0,0.002542,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A3,ondemand,gib_hour,0.0,0.00222034,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A3,spot,gib_hour,0.0,0.001322,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002344479,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A3Plus,spot,gib_hour,0.0,0.001321,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00134,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,A3Ultra,spot,gib_hour,0.0,0.000804,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,G2,ondemand,gib_hour,0.0,0.002927448,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,G2,spot,gib_hour,0.0,0.001751,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,G4,ondemand,gib_hour,0.0,0.00587,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,G4,spot,gib_hour,0.0,0.001593,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,N1,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,N1,spot,gib_hour,0.0,0.002269,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,N2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ram,N2,spot,gib_hour,0.0,0.002542,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A2,ondemand,gib_hour,0.0,0.004771,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A2,spot,gib_hour,0.0,0.002856,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A3,ondemand,gib_hour,0.0,0.00222034,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A3,spot,gib_hour,0.0,0.001332,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002344479,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A3Plus,spot,gib_hour,0.0,0.000991,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00134,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,A3Ultra,spot,gib_hour,0.0,0.000618,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,G2,ondemand,gib_hour,0.0,0.002917862,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,G2,spot,gib_hour,0.0,0.001622,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,G4,ondemand,gib_hour,0.0,0.00587,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,G4,spot,gib_hour,0.0,0.00196,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,N1,ondemand,gib_hour,0.0,0.004771,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,N1,spot,gib_hour,0.0,0.002326,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,N2,ondemand,gib_hour,0.0,0.004771,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ram,N2,spot,gib_hour,0.0,0.001299,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,A2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,A2,spot,gib_hour,0.0,0.002271,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,A3,ondemand,gib_hour,0.0,0.002500769,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,A3,spot,gib_hour,0.0,0.0009,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002344479,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,A3Plus,spot,gib_hour,0.0,0.000931,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,G2,ondemand,gib_hour,0.0,0.003297185,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,G2,spot,gib_hour,0.0,0.000361,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,G4,ondemand,gib_hour,0.0,0.006457,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,G4,spot,gib_hour,0.0,0.002919,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,N1,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,N1,spot,gib_hour,0.0,0.000461,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,N2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ram,N2,spot,gib_hour,0.0,0.002523,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,A2,ondemand,gib_hour,0.0,0.00499966,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,A2,spot,gib_hour,0.0,0.000545,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,A3,ondemand,gib_hour,0.0,0.002620001,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,A3,spot,gib_hour,0.0,0.000624,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00158,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,A3Ultra,spot,gib_hour,0.0,0.000946,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,G2,ondemand,gib_hour,0.0,0.003454389,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,G2,spot,gib_hour,0.0,0.000376,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,G4,ondemand,gib_hour,0.0,0.00587,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,G4,spot,gib_hour,0.0,0.002749,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,N1,ondemand,gib_hour,0.0,0.00499966,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,N1,spot,gib_hour,0.0,0.000546,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,N2,ondemand,gib_hour,0.0,0.00499966,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ram,N2,spot,gib_hour,0.0,0.001125,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A2,spot,gib_hour,0.0,0.002542,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A3,ondemand,gib_hour,0.0,0.00222034,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A3,spot,gib_hour,0.0,0.001322,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002344479,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A3Plus,spot,gib_hour,0.0,0.001321,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A3Ultra,ondemand,gib_hour,0.0,0.00134,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,A3Ultra,spot,gib_hour,0.0,0.000804,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,G2,ondemand,gib_hour,0.0,0.002927448,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,G2,spot,gib_hour,0.0,0.001751,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,G4,ondemand,gib_hour,0.0,0.00587,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,G4,spot,gib_hour,0.0,0.001593,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,N1,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,N1,spot,gib_hour,0.0,0.002269,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,N2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ram,N2,spot,gib_hour,0.0,0.002542,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,A2,ondemand,gib_hour,0.0,0.005089,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,A2,spot,gib_hour,0.0,0.000554,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,A3,ondemand,gib_hour,0.0,0.002669071,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,A3,spot,gib_hour,0.0,0.00029,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,G2,ondemand,gib_hour,0.0,0.003519086,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,G2,spot,gib_hour,0.0,0.000384,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,N1,ondemand,gib_hour,0.0,0.005089,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,N1,spot,gib_hour,0.0,0.00243,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,N2,ondemand,gib_hour,0.0,0.005089,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ram,N2,spot,gib_hour,0.0,0.001791,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,A2,ondemand,gib_hour,0.0,0.005089,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,A2,spot,gib_hour,0.0,0.003053,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,A3,ondemand,gib_hour,0.0,0.002669071,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,A3,spot,gib_hour,0.0,0.00029,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,G2,ondemand,gib_hour,0.0,0.003519086,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,G2,spot,gib_hour,0.0,0.000384,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,G4,ondemand,gib_hour,0.0,0.006457,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,G4,spot,gib_hour,0.0,0.002646,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,N1,ondemand,gib_hour,0.0,0.005089,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,N1,spot,gib_hour,0.0,0.002126,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,N2,ondemand,gib_hour,0.0,0.005089,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ram,N2,spot,gib_hour,0.0,0.002032,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,A2,ondemand,gib_hour,0.0,0.004771,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,A2,spot,gib_hour,0.0,0.002194,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,A3,ondemand,gib_hour,0.0,0.002500769,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,A3,spot,gib_hour,0.0,0.001109,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,A3Plus,ondemand,gib_hour,0.0,0.002640587,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,A3Plus,spot,gib_hour,0.0,0.000688,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,G2,ondemand,gib_hour,0.0,0.003297185,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,G2,spot,gib_hour,0.0,0.001973,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,G4,ondemand,gib_hour,0.0,0.006457,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,G4,spot,gib_hour,0.0,0.002889,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,N1,ondemand,gib_hour,0.0,0.004771,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,N1,spot,gib_hour,0.0,0.001362,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,N2,ondemand,gib_hour,0.0,0.004771,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ram,N2,spot,gib_hour,0.0,0.002758,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,A2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,A2,spot,gib_hour,0.0,0.000461,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,A3,ondemand,gib_hour,0.0,0.00222034,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,A3,spot,gib_hour,0.0,0.000317,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,G2,ondemand,gib_hour,0.0,0.002927449,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,G2,spot,gib_hour,0.0,0.000318,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,G4,ondemand,gib_hour,0.0,0.00587,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,G4,spot,gib_hour,0.0,0.002164,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,N1,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,N1,spot,gib_hour,0.0,0.000461,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,N2,ondemand,gib_hour,0.0,0.004237,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ram,N2,spot,gib_hour,0.0,0.000381,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,host_ssd,Local SSD,spot,gib_month,0.0,0.0101,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,host_ssd,Local SSD,spot,gib_month,0.0,0.0478,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,host_ssd,Local SSD,spot,gib_month,0.0,0.0112,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.104,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,host_ssd,Local SSD,spot,gib_month,0.0,0.0622,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.104,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,host_ssd,Local SSD,spot,gib_month,0.0,0.0223,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ssd,Local SSD,ondemand,gib_month,0.0,0.104,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,host_ssd,Local SSD,spot,gib_month,0.0,0.0349,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,host_ssd,Local SSD,spot,gib_month,0.0,0.0301,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,host_ssd,Local SSD,spot,gib_month,0.0,0.052,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,host_ssd,Local SSD,spot,gib_month,0.0,0.051,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.09592,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,host_ssd,Local SSD,spot,gib_month,0.0,0.0167,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast3,host_ssd,Local SSD,ondemand,gib_month,0.0,0.084,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast3,host_ssd,Local SSD,spot,gib_month,0.0,0.0089,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.108,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,host_ssd,Local SSD,spot,gib_month,0.0,0.0645,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.108,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,host_ssd,Local SSD,spot,gib_month,0.0,0.0548,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,host_ssd,Local SSD,spot,gib_month,0.0,0.0576,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,host_ssd,Local SSD,spot,gib_month,0.0,0.0527,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.084,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,host_ssd,Local SSD,spot,gib_month,0.0,0.0129,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.0944,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,host_ssd,Local SSD,spot,gib_month,0.0,0.025,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,host_ssd,Local SSD,spot,gib_month,0.0,0.0478,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,host_ssd,Local SSD,spot,gib_month,0.0,0.0214,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,host_ssd,Local SSD,spot,gib_month,0.0,0.0144,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,host_ssd,Local SSD,spot,gib_month,0.0,0.0482,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,host_ssd,Local SSD,spot,gib_month,0.0,0.0572,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,host_ssd,Local SSD,spot,gib_month,0.0,0.0528,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ssd,Local SSD,ondemand,gib_month,0.0,0.104,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,host_ssd,Local SSD,spot,gib_month,0.0,0.0197,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ssd,Local SSD,ondemand,gib_month,0.0,0.0928,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,host_ssd,Local SSD,spot,gib_month,0.0,0.0499,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ssd,Local SSD,ondemand,gib_month,0.0,0.0928,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,host_ssd,Local SSD,spot,gib_month,0.0,0.0553,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.0972,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,host_ssd,Local SSD,spot,gib_month,0.0,0.0087,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.128,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,host_ssd,Local SSD,spot,gib_month,0.0,0.0292,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,host_ssd,Local SSD,spot,gib_month,0.0,0.0489,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,host_ssd,Local SSD,spot,gib_month,0.0,0.037,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,host_ssd,Local SSD,spot,gib_month,0.0,0.0526,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.0872,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,host_ssd,Local SSD,spot,gib_month,0.0,0.0133,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.12,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,host_ssd,Local SSD,spot,gib_month,0.0,0.038,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.1144,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,host_ssd,Local SSD,spot,gib_month,0.0,0.0238,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,host_ssd,Local SSD,spot,gib_month,0.0,0.0478,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,host_ssd,Local SSD,spot,gib_month,0.0,0.0478,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,host_ssd,Local SSD,spot,gib_month,0.0,0.0528,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,host_ssd,Local SSD,spot,gib_month,0.0,0.048,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.0944,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,host_ssd,Local SSD,spot,gib_month,0.0,0.0564,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,host_ssd,Local SSD,spot,gib_month,0.0,0.0478,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,host_ssd,Local SSD,spot,gib_month,0.0,0.0576,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ssd,Local SSD,ondemand,gib_month,0.0,0.096,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,host_ssd,Local SSD,spot,gib_month,0.0,0.0576,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ssd,Local SSD,ondemand,gib_month,0.0,0.088,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,host_ssd,Local SSD,spot,gib_month,0.0,0.0528,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ssd,Local SSD,ondemand,gib_month,0.0,0.08,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,host_ssd,Local SSD,spot,gib_month,0.0,0.0276,Cloud Billing Catalog API
+2026-12-24,GCP,africa-south1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,asia-east2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast1,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,asia-northeast3,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south1,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,asia-south2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast3,storage,GCS Standard,ondemand,gb_month,0.0,0.021,Cloud Billing Catalog API
+2026-12-24,GCP,asia-southeast4,storage,GCS Standard,ondemand,gb_month,0.0,0.021,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast1,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,australia-southeast2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-central2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,europe-north2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-southwest1,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west10,storage,GCS Standard,ondemand,gb_month,0.0,0.025,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west12,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west3,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west4,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west6,storage,GCS Standard,ondemand,gb_month,0.0,0.025,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west8,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,europe-west9,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,me-central1,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,me-central2,storage,GCS Standard,ondemand,gb_month,0.0,0.03,Cloud Billing Catalog API
+2026-12-24,GCP,me-west1,storage,GCS Standard,ondemand,gb_month,0.0,0.021,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast1,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-northeast2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,northamerica-south1,storage,GCS Standard,ondemand,gb_month,0.0,0.026,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-east1,storage,GCS Standard,ondemand,gb_month,0.0,0.035,Cloud Billing Catalog API
+2026-12-24,GCP,southamerica-west1,storage,GCS Standard,ondemand,gb_month,0.0,0.03,Cloud Billing Catalog API
+2026-12-24,GCP,us-central1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,us-east1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,us-east4,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,us-east5,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,us-east7,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,us-south1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,us-west1,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API
+2026-12-24,GCP,us-west2,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,us-west3,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,us-west4,storage,GCS Standard,ondemand,gb_month,0.0,0.023,Cloud Billing Catalog API
+2026-12-24,GCP,us-west8,storage,GCS Standard,ondemand,gb_month,0.0,0.02,Cloud Billing Catalog API

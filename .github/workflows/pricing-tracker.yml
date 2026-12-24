@@ -49,25 +49,39 @@ jobs:
 
       - name: Install dependencies
         if: steps.plan.outputs.datasets != ''
-        run: pip install -r pricing_tracker/requirements.txt
+        run: pip install -r pricing_tracker/requirements.txt pytest==8.4.2
 
       - name: Fetch prices and rebuild report
         if: steps.plan.outputs.datasets != ''
         working-directory: pricing_tracker
         env:
           GCP_API_KEY: ${{ secrets.GCP_API_KEY }}   # optional; GCP is skipped if absent
+          GITHUB_TOKEN: ${{ github.token }}         # which version of the machine list is newest
           DATASETS: ${{ steps.plan.outputs.datasets }}
         run: python run_all.py --datasets "$DATASETS"
 
+      - name: Test the rebuilt pages
+        id: tests
+        if: always() && steps.plan.outputs.datasets != ''
+        run: python -m pytest -q tests
+
       - name: Commit snapshot and report
-        # commit whatever fetched OK even when validation flags the run red
+        # The snapshot is committed whatever happened: a week that is not kept is gone for good.
+        # The pages are committed, which publishes them, only when the tests pass on them.
         if: always() && steps.plan.outputs.datasets != ''
         env:
           DATASETS: ${{ steps.plan.outputs.datasets }}
+          TESTS: ${{ steps.tests.outcome }}
         run: |
           git config user.name "Che-Wei Lee"
           git config user.email "lee.chew@northeastern.edu"
-          git add data docs README.md   # README: only its marked live numbers change
+          git add data
+          if [ "$TESTS" = "success" ]; then
+            git add docs README.md   # README: only its marked live numbers change
+          else
+            echo "::warning::The tests did not pass on the rebuilt pages, so last week's stay up."
+            git restore docs README.md
+          fi
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0

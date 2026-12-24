@@ -2,8 +2,9 @@
 
 Each test pins down a way the comparison pages were wrong before 2026-12: edge zones counted
 as regions, Google missing from every spot comparison, and Google GPU prices compared without
-the host VM that AWS and Azure include."""
+the host VM and Local SSD that AWS and Azure include."""
 import pandas as pd
+import pytest
 
 import classes
 import common
@@ -30,6 +31,19 @@ def test_primary_keeps_full_regions_only():
     got = regions.primary(regions.annotate(df))
     assert list(got["region"]) == ["us-east-1", "us-central1"]
     assert list(got["market"]) == ["US East", "US Central"]
+
+
+def test_region_codes_that_are_priced_but_not_open_are_not_full_regions():
+    df = pd.DataFrame({"provider": ["Azure", "Azure", "GCP", "GCP"],
+                       "region": ["eastus3", "saudiarabiaeast", "us-east7", "us-east4"]})
+    got = regions.annotate(df).set_index("region")["region_type"]
+    assert got.to_dict() == {"eastus3": "unlisted", "saudiarabiaeast": "preview",
+                             "us-east7": "unlisted", "us-east4": "region"}
+    assert list(regions.primary(regions.annotate(df))["region"]) == ["us-east4"]
+    assert regions.unmapped(df) == []          # known codes, so nothing to warn about
+    geo = regions.load_geo()                   # every such code says why, and when it was checked
+    held_back = geo[geo["region_type"].isin(["unlisted", "preview"])]
+    assert held_back["note"].str.contains(r"20\d\d-\d\d-\d\d").all()
 
 
 def test_every_full_region_in_the_table_has_a_market():
@@ -73,14 +87,21 @@ def _gpu(week, provider, region, sku, price_type, price):
             "price_type": price_type, "price_usd_hour": price}
 
 
-def _host(week, region, family, price_type, cpu, ram):
+def _host(week, region, family, price_type, cpu, ram, ssd=None):
     base = {"week_of": week, "snapshot_date": week, "provider": "GCP", "region": region,
             "sku": family, "price_type": price_type, "tier_start": 0, "source": "x"}
-    return [{**base, "product": "host_cpu", "unit": "vcpu_hour", "price_usd": cpu},
+    rows = [{**base, "product": "host_cpu", "unit": "vcpu_hour", "price_usd": cpu},
             {**base, "product": "host_ram", "unit": "gib_hour", "price_usd": ram}]
+    if ssd is not None:
+        rows.append({**base, "product": "host_ssd", "sku": "Local SSD", "unit": "gib_month",
+                     "price_usd": ssd})
+    return rows
 
 
-def test_google_class_price_adds_the_host_vm():
+A3_RATES = ("us-east4", "A3", "ondemand", 0.025498, 0.00222, 0.08)
+
+
+def test_google_class_price_adds_the_host_vm_and_its_local_ssd():
     history = pd.DataFrame([
         _gpu("2026-12-21", "GCP", "us-east4", "Nvidia H100 80GB GPU running in Virginia",
              "ondemand", 9.796551),
@@ -88,12 +109,12 @@ def test_google_class_price_adds_the_host_vm():
              "ondemand", 10.34428),      # A3 Mega: a different machine, not this class
         _gpu("2026-12-21", "AWS", "us-east-1", "p5.48xlarge", "ondemand", 55.04),
     ])
-    general = pd.DataFrame(_host("2026-12-21", "us-east4", "A3", "ondemand", 0.025498, 0.00222))
+    general = pd.DataFrame(_host("2026-12-21", *A3_RATES))
     got = classes.class_prices(history, general)
     h = got[got["class_id"] == "8x-h100"].set_index("provider")
-    # 9.796551 + (208 x 0.025498 + 1872 x 0.00222) / 8 = 10.98
-    assert round(h.loc["GCP", "price_per_gpu"], 2) == 10.98
-    assert round(h.loc["GCP", "host_part"], 2) == 1.18
+    # 9.796551 + (208 x 0.025498 + 1872 x 0.00222 + 6000 x 0.08 / 730) / 8 = 11.06
+    assert round(h.loc["GCP", "price_per_gpu"], 2) == 11.06
+    assert round(h.loc["GCP", "host_part"], 2) == 1.26
     assert h.loc["AWS", "price_per_gpu"] == 55.04 / 8
     assert not h.loc["GCP", "host_backfilled"]
 
@@ -105,7 +126,7 @@ def test_weeks_before_host_collection_are_backfilled_and_flagged():
         _gpu("2026-12-21", "GCP", "us-east4", "Nvidia H100 80GB GPU running in Virginia",
              "ondemand", 9.796551),
     ])
-    general = pd.DataFrame(_host("2026-12-21", "us-east4", "A3", "ondemand", 0.025498, 0.00222))
+    general = pd.DataFrame(_host("2026-12-21", *A3_RATES))
     got = classes.class_prices(history, general)
     got = got[got["class_id"] == "8x-h100"].set_index("week_of")
     assert got.loc["2026-11-30", "host_backfilled"]
@@ -128,10 +149,35 @@ def test_google_spot_class_uses_spot_host_rates():
 def test_slice_priced_machines_need_no_host_rates():
     history = pd.DataFrame([_gpu("2026-12-21", "GCP", "us-central1",
                                  "A4 Nvidia B200 (1 gpu slice) running in Americas",
-                                 "ondemand", 16.11)])
+                                 "reserved", 16.11)])
     got = classes.class_prices(history, pd.DataFrame(columns=common.GENERAL_SCHEMA + ["week_of"]))
     b200 = got[got["class_id"] == "8x-b200"].iloc[0]
     assert b200["price_per_gpu"] == 16.11 and b200["host_part"] == 0
+    assert b200["price_type"] == "reserved"
+
+
+def test_machines_google_does_not_sell_on_demand_get_no_on_demand_price():
+    """The H100 SKU is shared by the eight-GPU A3 High, sold on demand, and the one-GPU size,
+    which is not. The H200 machine starts at Spot or on a reservation, billed at the on-demand
+    rates of its host."""
+    h100 = "Nvidia H100 80GB GPU running in Virginia"
+    history = pd.DataFrame([
+        _gpu("2026-12-21", "GCP", "us-east4", h100, "ondemand", 9.796551),
+        _gpu("2026-12-21", "GCP", "us-east4", h100.replace(
+            "running", "attached to Spot Preemptible VMs running"), "spot", 1.0),
+        _gpu("2026-12-21", "GCP", "us-east4", "H200 141GB GPU running in Virginia",
+             "reserved", 9.0),
+    ])
+    general = pd.DataFrame(
+        _host("2026-12-21", *A3_RATES)
+        + _host("2026-12-21", "us-east4", "A3", "spot", 0.004, 0.0005, 0.02)
+        + _host("2026-12-21", "us-east4", "A3Ultra", "ondemand", 0.02, 0.002))
+    got = classes.class_prices(history, general)
+    sold = got.groupby("class_id")["price_type"].agg(set).to_dict()
+    assert sold == {"8x-h100": {"ondemand", "spot"}, "1x-h100": {"spot"},
+                    "8x-h200": {"reserved"}}
+    h200 = got.loc[got["class_id"] == "8x-h200", "host_part"].iloc[0]
+    assert h200 == pytest.approx((224 * 0.02 + 2952 * 0.002 + 12000 * 0.08 / 730) / 8)
 
 
 def test_every_class_names_machines_the_tracker_can_price():
@@ -140,6 +186,8 @@ def test_every_class_names_machines_the_tracker_can_price():
     gcp = [m for c in classes.CLASSES for p, m in c.machines.items() if p == "GCP"]
     assert all(m.gpu_sku for m in gcp)
     assert all((m.host is None) or (m.vcpus and m.ram_gib) for m in gcp)
+    families = {f for _, fs in labels.GCP_MACHINES for f in fs}
+    assert {m.family for m in gcp} <= families      # or the region check would drop the class
 
 
 # --------------------------------------------------------------------------- general prices
@@ -195,6 +243,11 @@ def test_gcp_general_rows_read_host_rates_and_local_egress():
         _sku("Spot Preemptible A3 Instance Ram running in Americas", ["us-central1"],
              [(0, 0.0009)], usage="Preemptible", group="RAM"),
         _sku("DWS Defined Duration A3 Core running in Americas", ["us-central1"], [(0, 0.02)]),
+        _sku("SSD backed Local Storage", ["us-central1"], [(0, 0.08)], group="LocalSSD"),
+        _sku("SSD backed Local Storage attached to Spot Preemptible VMs", ["us-central1"],
+             [(0, 0.0478)], usage="Preemptible", group="LocalSSD"),
+        _sku("SSD backed Local Storage attached to DWS Defined Duration VMs", ["us-central1"],
+             [(0, 0.05)], group="LocalSSD"),
         _sku("Network Internet Data Transfer Out from Americas to Americas", ["us-central1"],
              [(0, 0.0), (1, 0.12), (1024, 0.11)], group="PremiumInternetEgress"),
         _sku("Network Internet Data Transfer Out from Americas to EMEA", ["us-central1"],
@@ -202,7 +255,8 @@ def test_gcp_general_rows_read_host_rates_and_local_egress():
     ]
     rows = fetch_general.gcp_compute_rows(skus, {"us-central1": "North America"})
     host = [(r["product"], r["sku"], r["price_type"]) for r in rows if r["product"] != "egress"]
-    assert host == [("host_cpu", "A3", "ondemand"), ("host_ram", "A3", "spot")]
+    assert host == [("host_cpu", "A3", "ondemand"), ("host_ram", "A3", "spot"),
+                    ("host_ssd", "Local SSD", "ondemand"), ("host_ssd", "Local SSD", "spot")]
     egress = [(r["sku"], r["tier_start"], round(r["price_usd"], 2)) for r in rows
               if r["product"] == "egress"]
     assert egress == [("Premium tier to Americas", 0.0, 0.0),
