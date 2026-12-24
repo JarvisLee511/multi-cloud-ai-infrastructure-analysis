@@ -149,6 +149,13 @@
     };
   }
 
+  /* A chart under 300px wide (a 320px phone): the legend steps down a size, and the labels of
+   * dated events take turns on two lines, since side by side they would touch. */
+  function tighten(layout) {
+    layout.legend.font.size = 10;
+    (layout.annotations || []).forEach((a, i) => { if (a.yref === "paper" && a.yanchor === "top") a.yshift = -14 * (i % 2); });
+  }
+
   const charts = new Map();
   const observed = new WeakSet();
   const drawn = new WeakMap(); // chart -> the language pass it was last drawn in
@@ -164,7 +171,7 @@
   }
   function draw(el) {
     const build = charts.get(el);
-    if (!build || !window.Plotly) return;
+    if (!build || !window.Plotly || !fontsIn) return;
     if (!el.isConnected) { charts.delete(el); return; } // a small multiple drawn over by a new filter
     drawn.set(el, pass);
     let spec = build();
@@ -176,6 +183,7 @@
     }
     if (!layout.xaxis) layout.xaxis = ax;
     if (!layout.yaxis) layout.yaxis = ax;
+    if (el.clientWidth && el.clientWidth < 300) tighten(layout);
     const config = { displayModeBar: false, responsive: true, scrollZoom: false, locale: plotLocale(), ...(spec.config || {}) };
     window.Plotly.react(el, resolve(spec.data), layout, config);
     if (!observed.has(el) && "ResizeObserver" in window) {
@@ -189,6 +197,15 @@
     draw(el);
   }
   function redrawAll() { for (const el of charts.keys()) draw(el); }
+  /* Plotly measures a legend's text once and keeps the result, so nothing is drawn before the web
+   * fonts are in: in the narrower fallback type the last letters of a legend would be cut off.
+   * With the font host slow or blocked, the charts are drawn after 1.5s all the same. */
+  let fontsIn = !document.fonts;
+  function drawOnce() { if (!fontsIn) { fontsIn = true; redrawAll(); } }
+  if (!fontsIn) {
+    Promise.all(["font-mono", "font-sans"].map((f) => document.fonts.load("12px " + tok(f)))).then(drawOnce, drawOnce);
+    setTimeout(drawOnce, 1500);
+  }
 
   /* ---------------------------------------------------------------- theme toggle */
   function setTheme(t) {
@@ -311,7 +328,8 @@
   function table(container, spec) {
     container.textContent = "";
     let sort = spec.sort || null;
-    const wrap = h("div", { class: "tablewrap" + (spec.free ? " tablewrap--free" : "") });
+    // A free table has no sort buttons: the frame takes focus, so the arrow keys can scroll it.
+    const wrap = h("div", { class: "tablewrap" + (spec.free ? " tablewrap--free" : ""), tabindex: spec.free ? "0" : null });
     const tbl = h("table", { class: "dt" });
     if (spec.caption) tbl.append(h("caption", { class: "sr-only", text: spec.caption }));
     const thead = h("thead");
@@ -385,7 +403,7 @@
         panel.dataset.view = toTable ? "table" : "chart";
         btn.setAttribute("aria-pressed", String(toTable));
         if (toTable) fillTable(panel);
-        else panel.querySelectorAll(".chart").forEach((c) => window.Plotly && window.Plotly.Plots.resize(c));
+        else panel.querySelectorAll(".chart").forEach((c) => c.data && window.Plotly.Plots.resize(c));
       });
     }
     if (panel.dataset.view === "table") fillTable(panel);

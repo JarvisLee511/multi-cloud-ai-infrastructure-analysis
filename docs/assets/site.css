@@ -553,7 +553,7 @@ th[aria-sort] { color: var(--color-ink); }
   .brief li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
   .sliders--stack .slider { grid-template-columns: minmax(0, 1fr) 2.5rem; }
   .sliders--stack .slider label { grid-column: 1 / -1; }
-  .chart { height: 18rem; } .chart--lg, .chart--tall { height: 24rem; } .chart--map { height: 16rem; }
+  .chart { height: 18rem; } .chart--lg, .chart--tall, .chart--phone-tall { height: 24rem; } .chart--map { height: 16rem; }
   .foot__inner { grid-template-columns: minmax(0, 1fr); padding-inline: var(--space-sm); }
   .foot__right { text-align: left; }
   .events li { grid-template-columns: 6rem minmax(0, 1fr); }

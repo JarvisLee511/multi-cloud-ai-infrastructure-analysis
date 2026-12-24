@@ -141,7 +141,7 @@ def fig_share():
                 line=dict(color=COLORS[provider], dash=dash, width=theme.LINE),
                 marker=dict(color=COLORS[provider], **theme.MARKER),
                 hovertemplate=NAMED + "<b>%{y:.0f}%</b><extra></extra>"))
-    return _style(fig, tr("share of worldwide cloud infrastructure", "全球雲端基礎設施市占率"),
+    return _style(fig, tr("market share", "市占率"),
                   ticksuffix="%", rangemode="tozero")
 
 
@@ -207,7 +207,7 @@ def build() -> None:
     if share is not None:
         panes.append(theme.figure_panel(
             share, title=bi("Worldwide market share, analyst estimates", "全球市占率（研調機構估計）"),
-            span=12,
+            span=12, size="phone-tall",
             sub=bi("Solid lines are Synergy, dotted are Canalys; the two firms measure differently "
                    "and are never mixed.",
                    "實線是 Synergy，點線是 Canalys；兩家的衡量方式不同，從不混用。"),

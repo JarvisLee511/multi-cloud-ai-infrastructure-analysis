@@ -123,7 +123,7 @@
   function drawNaive() {
     S.plot(el.naive, () => {
       const data = [], annotations = [];
-      const layout = { hovermode: "x unified", showlegend: false, margin: { l: 8, r: 12, t: 8, b: 8 } };
+      const layout = { hovermode: "x unified", showlegend: false, margin: { l: 8, r: 12, t: 12, b: 8 } };
       P.forEach((p, i) => {
         const s = series(p);
         const ax = i === 0 ? "" : String(i + 1);

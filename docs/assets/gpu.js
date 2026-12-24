@@ -278,30 +278,41 @@
     }
     return out;
   }
+  /* Nine names on one level axis need about 60px each. In a narrower pane the chart lies on its
+   * side, where every name has a line to itself. The width reads 0 while the table view is open. */
+  let sideways = false;
+  const wantsSideways = () => (el.classes.clientWidth ? el.classes.clientWidth < 600 : sideways);
   function drawClasses() {
     S.plot(el.classes, () => {
+      sideways = wantsSideways();
+      el.classes.classList.toggle("chart--phone-tall", sideways);
       const fl = classFloors();
       // Two lines from the third word on ("8x A100<br>80GB"), so nine labels fit level.
-      const x = fl.map((o) => {
+      const names = fl.map((o) => {
         const w = shortLabel(o.c).split(" ");
-        return w.length > 2 ? w.slice(0, 2).join(" ") + "<br>" + w.slice(2).join(" ") : w.join(" ");
+        return w.length > 2 && !sideways ? w.slice(0, 2).join(" ") + "<br>" + w.slice(2).join(" ") : w.join(" ");
       });
-      const data = P.map((p) => ({
-        type: "bar", name: NAME[p], meta: { provider: p }, x,
-        y: fl.map((o) => (o.f[p] ? o.f[p].price_per_gpu : null)),
-        customdata: fl.map((o) => (o.f[p] ? [o.c.machines[p] ? o.c.machines[p].name : "", o.f[p].region] : ["", ""])),
-        hovertemplate: "<b>$%{y:.2f}</b>" + PER_HOUR() + "<br>" + NAME[p] + L(" %{customdata[0]} in %{customdata[1]}", " %{customdata[0]}，位於 %{customdata[1]}") + "<extra></extra>",
-        marker: { color: S.PROVIDER_TOKEN[p], cornerradius: 4,
-          opacity: fl.map((o) => (o.c.id === st.cls ? 1 : 0.45)) },
-      }));
+      const data = P.map((p) => {
+        const price = fl.map((o) => (o.f[p] ? o.f[p].price_per_gpu : null));
+        return {
+          type: "bar", name: NAME[p], meta: { provider: p }, orientation: sideways ? "h" : "v",
+          x: sideways ? price : names, y: sideways ? names : price,
+          customdata: fl.map((o) => (o.f[p] ? [o.c.machines[p] ? o.c.machines[p].name : "", o.f[p].region] : ["", ""])),
+          hovertemplate: "<b>$%{" + (sideways ? "x" : "y") + ":.2f}</b>" + PER_HOUR() + "<br>" + NAME[p] + L(" %{customdata[0]} in %{customdata[1]}", " %{customdata[0]}，位於 %{customdata[1]}") + "<extra></extra>",
+          marker: { color: S.PROVIDER_TOKEN[p], cornerradius: 4,
+            opacity: fl.map((o) => (o.c.id === st.cls ? 1 : 0.45)) },
+        };
+      });
+      const prices = { title: { text: L("per GPU-hour", "每 GPU 小時") }, tickprefix: "$", rangemode: "tozero" };
+      const classes = { showgrid: false, tickangle: 0, tickfont: { family: S.tok("font-mono"), size: 11 } };
       return {
         data,
         layout: {
           barmode: "group", bargap: 0.3, bargroupgap: 0.12,
           margin: { l: 8, r: 8, t: 28, b: 8 },
-          yaxis: { title: { text: L("per GPU-hour", "每 GPU 小時") }, tickprefix: "$", rangemode: "tozero" },
-          xaxis: { showgrid: false, tickangle: 0, tickfont: { family: S.tok("font-mono"), size: 11 } },
-          hovermode: "x unified",
+          xaxis: sideways ? prices : classes,
+          yaxis: sideways ? { ...classes, autorange: "reversed" } : prices,
+          hovermode: sideways ? "y unified" : "x unified",
         },
       };
     });
@@ -338,7 +349,7 @@
       }),
       layout: {
         margin: { l: 8, r: 16, t: 8, b: 8 },
-        xaxis: { title: { text: L("spot discount vs the same machine on demand (%)", "Spot 相對同一機器隨需價格的折扣（%）") }, ticksuffix: "%", range: [0, 100] },
+        xaxis: { title: { text: L("spot discount on the same machine", "Spot 相對同一機器隨需價格的折扣（%）") }, ticksuffix: "%", range: [0, 100] },
         yaxis: { showgrid: false, categoryorder: "array", categoryarray: P.map((p) => NAME[p]).reverse(), tickfont: { family: S.tok("font-sans"), size: 12 } },
       },
     }));
@@ -469,6 +480,9 @@
     S.seg(el.type, (v) => { st.type = v; render(); });
     bindTables();
     render();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => { if (wantsSideways() !== sideways) drawClasses(); }).observe(el.classes);
+    }
     S.onLang(render);
   }
   start();

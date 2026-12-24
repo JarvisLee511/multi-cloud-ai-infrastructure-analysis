@@ -324,13 +324,14 @@ def data_script(sid: str, payload) -> str:
 
 def static_table(cols: list[tuple[str, bool]], rows: list[list[str]], *, caption: str) -> str:
     """A plain data table: cols are (label, numeric); labels, cells and the caption are
-    trusted HTML (bi() where they have words)."""
+    trusted HTML (bi() where they have words). The frame takes focus, so the arrow keys can
+    scroll it on a narrow screen."""
     head = "".join(f'<th scope="col"{" class=num" if num else ""}>{label}</th>'
                    for label, num in cols)
     body = "".join(
         "<tr>" + "".join(f'<td{" class=num" if num else ""}>{cell}</td>'
                          for (_, num), cell in zip(cols, row)) + "</tr>" for row in rows)
-    return (f'<div class="tablewrap tablewrap--free"><table class="dt"><caption class="sr-only">'
+    return (f'<div class="tablewrap tablewrap--free" tabindex="0"><table class="dt"><caption class="sr-only">'
             f'{caption}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody>'
             f'</table></div>')
 

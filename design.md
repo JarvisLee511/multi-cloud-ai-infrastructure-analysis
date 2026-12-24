@@ -51,6 +51,9 @@ Every text pair clears WCAG 4.5:1 in both themes (lowest: muted on raised, light
 - Marks: 2px lines, markers ≥ 8px with a 2px panel ring, bars ≤ 24px with 4px corners,
   reference lines 1.5px dashed ink-2, one y-axis per chart, index axes with a minimum span.
 - Charts name tokens (`"@aws"`, `"@ink2/0.12"`), never colours; site.js resolves them per theme.
+- The first drawing waits for the web fonts (1.5s at most), since Plotly measures a legend once.
+- Narrow panes: a grouped bar chart whose names no longer fit side by side lies on its side
+  (`.chart--phone-tall` gives it the height); under 300px legends step down to 10px.
 
 ## Layout
 - Bento: 12 columns, 1px hairline gaps on the rule colour; a stats row takes as many columns as
